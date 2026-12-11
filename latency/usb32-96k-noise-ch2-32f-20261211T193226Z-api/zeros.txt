@@ -1,0 +1,2 @@
+   nonzero span 902..2491199 (2490298 samples), zeros inside span 0.0%, zero runs>=4: 1, mean run 290.0, run-length histogram (top 8): [(290, 1)]
+   zero-run start offsets mod 32 (top 6): [(14, 1)]

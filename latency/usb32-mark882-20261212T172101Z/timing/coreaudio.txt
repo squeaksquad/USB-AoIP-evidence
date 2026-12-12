@@ -1,0 +1,5 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-12 12:28:45.697 Df coreaudiod[438:1aa9822] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 47240 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2): starting
+2026-12-12 12:28:46.503 E  coreaudiod[438:13a8] [com.apple.coreaudio:AMCP]         HALS_OverloadMessage.cpp:247   HALS_OverloadMessage: Overload possibly due to HAL client proc exceeding io cycle budget.
+2026-12-12 12:28:46.503 E  coreaudiod[438:13a8] [com.apple.coreaudio:AMCP]         HALS_OverloadMessage.cpp:254   HALS_OverloadMessage: Overload possibly due to safety violation.
+2026-12-12 12:28:46.509 Df coreaudiod[438:13a8] (CoreAudio)  HALS_OverloadMessage.cpp:186    Audio IO Overload thread: 1aa9822 inputs: '<private>' outputs: '<private>' cause: '<private>' prewarming: no recovering: no

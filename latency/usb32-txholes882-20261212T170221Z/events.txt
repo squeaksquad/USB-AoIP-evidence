@@ -1,0 +1,16 @@
+ARGS --seconds 0 --wait-tx-summary --log-every 10 --prime-return --tie-pitch --starve-floor 41 --flow-trace --event-trace --chan-holes 8 --chan-holes-out 8 --rate 88200 --rx-queue 192 --rx-slack 192 --buffer 2048 --tx-lead 256 --guard 512 --usb-period 96 --usb-buffer 960 --prime-drop 72 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32 --usb-channels 32 --dante-tx-file /var/lib/usb16x16-dante-candidate/files/1-tx-identity --usb-return-file /var/lib/usb16x16-dante-candidate/files/2-ret-identity
+FLOWTRACE dir=out kind=prime t=23.667129 wall=1797095075.423422 since_prime_ms=0.887 frames=99 depth=178 interval_us=886 count=198
+CHANHOLE n=1 wall=1797095075.938220 point=back ch=2 frame=2107910 frames=80
+CHANHOLE n=2 wall=1797095075.938220 point=back ch=3 frame=2107910 frames=80
+CHANHOLE n=3 wall=1797095075.938220 point=back ch=4 frame=2107910 frames=80
+CHANHOLE n=4 wall=1797095075.938220 point=back ch=5 frame=2107910 frames=80
+CHANHOLE n=5 wall=1797095075.938220 point=back ch=6 frame=2107910 frames=80
+CHANHOLE n=6 wall=1797095075.938220 point=back ch=7 frame=2107910 frames=80
+CHANHOLE n=7 wall=1797095075.938220 point=back ch=8 frame=2107910 frames=80
+CHANHOLE n=1 wall=1797095075.933940 point=out ch=2 frame=45125 frames=80
+CHANHOLE n=2 wall=1797095075.933940 point=out ch=3 frame=45125 frames=80
+CHANHOLE n=3 wall=1797095075.933940 point=out ch=4 frame=45125 frames=80
+CHANHOLE n=4 wall=1797095075.933940 point=out ch=5 frame=45125 frames=80
+CHANHOLE n=5 wall=1797095075.933940 point=out ch=6 frame=45125 frames=80
+CHANHOLE n=6 wall=1797095075.933940 point=out ch=7 frame=45125 frames=80
+CHANHOLE n=7 wall=1797095075.933940 point=out ch=8 frame=45125 frames=80

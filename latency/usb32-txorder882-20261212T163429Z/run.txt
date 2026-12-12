@@ -1,0 +1,37 @@
+2026-12-12T16:35:22.770015+00:00 state=ok rate=6012 restarts=0 invocation=ed632e44e3934ba399eadfaacf734dd2 time=2026-12-12T16:35:21Z
+2026-12-12T16:35:22.770621+00:00 switch 88200
+2026-12-12T16:35:56.277515+00:00 88.2k: 4 changed
+2026-12-12T16:36:51.871311+00:00 state=ok rate=11040 restarts=0 invocation=ac33d6b457a34577b7f09c0e526c8126 time=2026-12-12T16:36:51Z
+2026-12-12T16:36:51.871531+00:00 stop service
+back to the service's gadget: sudo /bin/bash rollback
+2026-12-12T16:37:22.208235+00:00 START 20261212T163707Z seconds=candidate owner=dd87533a plugin=c6b012ae config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-12T16:37:30.958506+00:00 start control-1.json
+2026-12-12T16:37:57.510690+00:00 control-1.json [(659, 99), (651, 1)] 0.99498743710662 1 1
+2026-12-12T16:37:59.703734+00:00 start control-2.json
+2026-12-12T16:38:26.268040+00:00 control-2.json [(658, 100)] 1 0 0
+2026-12-12T16:38:28.495010+00:00 start control-3.json
+2026-12-12T16:38:55.025037+00:00 control-3.json [(659, 100)] 1 0 0
+2026-12-12T16:38:57.248103+00:00 start control-4.json
+2026-12-12T16:39:23.807992+00:00 control-4.json [(658, 100)] 1 0 0
+2026-12-12T16:39:26.041666+00:00 start control-5.json
+2026-12-12T16:39:52.579181+00:00 control-5.json [(658, 100)] 1 0 0
+2026-12-12T16:40:12.140173+00:00 START 20261212T163957Z seconds=candidate owner=dd87533a plugin=15df5101 config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-12T16:40:20.800878+00:00 start ordered-1.json
+2026-12-12T16:40:47.356123+00:00 ordered-1.json [(658, 100)] 1 0 0
+2026-12-12T16:40:49.545644+00:00 start ordered-2.json
+2026-12-12T16:41:16.081641+00:00 ordered-2.json [(658, 100)] 1 0 0
+2026-12-12T16:41:18.296607+00:00 start ordered-3.json
+2026-12-12T16:41:44.849756+00:00 ordered-3.json [(658, 100)] 1 0 0
+2026-12-12T16:41:47.083223+00:00 start ordered-4.json
+2026-12-12T16:42:13.650669+00:00 ordered-4.json [(658, 100)] 1 0 0
+2026-12-12T16:42:15.889152+00:00 start ordered-5.json
+2026-12-12T16:42:42.448415+00:00 ordered-5.json [(658, 100)] 1 0 0
+2026-12-12T16:42:47.217492+00:00 rollback
+Sat Dec 12 16:42:50 UTC 2026
+2026-12-12T16:43:57.228279+00:00 state=ok rate=11039 restarts=0 invocation=b2a278943b55469fa1bfafc3a90bb189 time=2026-12-12T16:43:55Z
+2026-12-12T16:43:57.229122+00:00 switch 48000
+2026-12-12T16:44:21.267903+00:00 48k: 4 changed
+2026-12-12T16:45:26.522177+00:00 state=ok rate=6012 restarts=0 invocation=76ebb0bf2ad543f198daa1940f00786a time=2026-12-12T16:45:25Z
+2026-12-12T16:45:26.770721+00:00 experiment: not active
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)

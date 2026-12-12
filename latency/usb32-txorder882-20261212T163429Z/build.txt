@@ -1,0 +1,17 @@
+Sat Dec 12 16:32:26 UTC 2026
+Sat Dec 12 16:32:26 UTC 2026
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+applied 0001-alsa-plugin-xrun-report-option.patch 04c6832e
+applied 0002-subscriber-retry-after-1s.patch 4fad88cf
+applied 0003-tx-confirm-neighbour-on-keepalive.patch 02f420e4
+applied 0004-sample-rate-status.patch 25adf7e7
+applied 0005-sample-rate-request-to-arbiter.patch 31211d3a
+applied 0006-tx-oldest-first.patch 33bd749e
+start 2026-12-12T16:32:32Z
+inferno rc=0 2026-12-12T16:34:12Z
+source restored to the pin
+target/release:  ca99efd703bbf1d0dbed531aefe60f5d97401050f0278bf05a8c56d933c9a570
+15df510139a8651b7ac16bc435529c691b01a9ca1f804e572bbc074998069032  /home/bdimaio/usb-16x16-work/dante-mode/plugins/txorder-YFX2aR/libasound_module_pcm_inferno.so
+BUILD_EXIT 0
+Sat Dec 12 16:34:15 UTC 2026

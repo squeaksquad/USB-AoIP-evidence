@@ -1,0 +1,5 @@
+✔ Test run with 33 tests in 0 suites passed after 27.120 seconds.
+124fa76be8877f2a0c55a597a63e589f3a83df6754a668a86df5c40af19642cd  /private/tmp/mark882.j5w487/.build/USB16x16 Latency.app/Contents/MacOS/usb16x16-latency
+773143b67a3b64082c35c854f5e8055923ebad51b0edda07414ed87e120dbede  /private/tmp/mark882.j5w487/Sources/USB16x16LatencyCore/ImpulseTiming.swift
+8bb572f4b78d2c2de8ed2177d774e2993a78d21543039115469b87db6534b3ac  /private/tmp/mark882.j5w487/Sources/USB16x16LatencyCore/LiveImpulseMeasurement.swift
+75fd5626f3504df7f35845a0207ee884691274efd9bcc033ea7c3dc84269cd86  /private/tmp/mark882.j5w487/Sources/usb16x16-latency/main.swift

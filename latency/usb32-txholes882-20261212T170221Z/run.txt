@@ -1,0 +1,42 @@
+outputs/latency/usb32-txholes882-20261212T170221Z
+2026-12-12T17:02:26.966955+00:00 state=ok rate=6012 restarts=0 invocation=12409344b527432c828629aead75aa7f time=2026-12-12T16:57:07Z
+2026-12-12T17:02:26.967469+00:00 switch 88200
+2026-12-12T17:03:00.298758+00:00 88.2k: 4 changed
+2026-12-12T17:03:55.677440+00:00 state=ok rate=11041 restarts=0 invocation=7e9707edc9ff4367a58188b3ce16a54b time=2026-12-12T17:03:55Z
+2026-12-12T17:03:55.677741+00:00 stop service
+2026-12-12T17:03:57.247747+00:00 Sat Dec 12 17:03:56 UTC 2026
+USB-AoIP 32 bound: 32 in / 32 out, rates=48000,44100,88200,96000, bInterval 1 (2 x 624 bytes a microframe expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo /bin/bash rollback
+2026-12-12T17:04:13.723359+00:00 /dev/shm/dante-owner-20261212T170411Z.log
+2026-12-12T17:04:25.905584+00:00 USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=96 buffer=960 playback period=96 buffer=960 rate=88200 host_rate=match host_capture=88200 host_playback=88200 channels=32
+2026-12-12T17:04:26.075570+00:00 START 20261212T170411Z seconds=candidate owner=d898b2d7 plugin=15df5101 config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-12T17:04:31.864296+00:00 trace 88200 1.0 [(14337, 1000000), (14340, 1000000), (14341, 1000000), (14343, 1000000), (14345, 1000000)]
+2026-12-12T17:04:34.870563+00:00 start trace-1.json
+2026-12-12T17:05:01.419711+00:00 trace-1.json [(657, 99), (649, 1)] 0.99498743710662 1 1
+2026-12-12T17:05:03.619261+00:00 CHANHOLE n=4 wall=1797095075.938220 point=back ch=5 frame=2107910 frames=80
+CHANHOLE n=5 wall=1797095075.938220 point=back ch=6 frame=2107910 frames=80
+CHANHOLE n=6 wall=1797095075.938220 point=back ch=7 frame=2107910 frames=80
+CHANHOLE n=7 wall=1797095075.938220 point=back ch=8 frame=2107910 frames=80
+2026-12-12T17:05:06.075418+00:00 SUMMARY seconds=51.86 exit=0 tx_frames=4570199 rx_frames=4569944 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=4569431 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=2289722 usb_rx=2294036 tx_links=1 tx_reprimes=0 rx_primes=3 rx_overflow=115 rx_idle_discards=2274193 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-15.96 rx_integral_ppm=15.96 out_holes=2/1029 back_holes=1/80
+[2026-12-12T17:05:03.904316Z WARN  inferno_aoip::device_server::flows_tx] TXORDER TxTiming { due_wakes: 131009, late_wakes: 23378, catchup_wakes: 0, peak_lag_samples: 2 }
+TXWAIT tid=93709 state=exited drop=0 waited_us=27102
+2026-12-12T17:05:06.076706+00:00 rollback
+2026-12-12T17:05:09.546177+00:00 service gadget back: u_audio 681145C2E4636CAF77983DE, usb_f_uac2 3373101B95DBCD81E04F33F, UDC configured/high-speed, usb-16x16.service active
+usb16x16-dante is inactive; start it with: sudo systemctl start usb16x16-dante
+Sat Dec 12 17:05:09 UTC 2026
+2026-12-12T17:06:15.911104+00:00 state=ok rate=11039 restarts=0 invocation=c2b154ef59f845a78608eae2476fe6f1 time=2026-12-12T17:06:14Z
+2026-12-12T17:06:15.915150+00:00 switch 48000
+2026-12-12T17:06:39.866858+00:00 48k: 4 changed
+2026-12-12T17:07:44.008286+00:00 state=ok rate=6012 restarts=0 invocation=f3808bfd3705459f90a762242489e548 time=2026-12-12T17:07:43Z
+2026-12-12T17:07:44.271966+00:00 experiment: not active
+gadget usb-aoip-32: absent (gadgets: usb-aoip )
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+2026-12-12T17:07:44.751639+00:00 trace b00db3e04783384f8a1f0bea393ea9d24409d6f2ec098467d41fe0fa05be7a09
+2026-12-12T17:07:44.944443+00:00 done

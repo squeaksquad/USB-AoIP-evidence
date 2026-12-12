@@ -1,0 +1,59 @@
+outputs/latency/usb32-txwait882-20261212T164939Z
+2026-12-12T16:49:44.379858+00:00 state=ok rate=6012 restarts=0 invocation=76ebb0bf2ad543f198daa1940f00786a time=2026-12-12T16:45:25Z
+2026-12-12T16:49:44.380394+00:00 switch 88200
+2026-12-12T16:50:01.989525+00:00 88.2k: 4 changed
+2026-12-12T16:50:57.332008+00:00 state=ok rate=11041 restarts=0 invocation=0bf85d7319ed4d27b4d05e6904b743ef time=2026-12-12T16:50:56Z
+2026-12-12T16:50:57.332370+00:00 stop service
+2026-12-12T16:50:58.940501+00:00 Sat Dec 12 16:50:57 UTC 2026
+USB-AoIP 32 bound: 32 in / 32 out, rates=48000,44100,88200,96000, bInterval 1 (2 x 624 bytes a microframe expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo /bin/bash rollback
+2026-12-12T16:51:15.319136+00:00 /dev/shm/dante-owner-20261212T165113Z.log
+2026-12-12T16:51:27.504031+00:00 USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=96 buffer=960 playback period=96 buffer=960 rate=88200 host_rate=match host_capture=88200 host_playback=88200 channels=32
+2026-12-12T16:51:27.665249+00:00 START 20261212T165113Z seconds=candidate owner=7e75bc67 plugin=15df5101 config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-12T16:51:33.406780+00:00 gate 88200 1.0 [(14337, 1000000), (14340, 1000000), (14341, 1000000), (14343, 1000000), (14345, 1000000)]
+2026-12-12T16:51:36.417062+00:00 start gate-1.json
+2026-12-12T16:52:02.964829+00:00 gate-1.json [(660, 99), (652, 1)] 0.99498743710662 1 1
+2026-12-12T16:52:05.154323+00:00 CHANHOLE n=11 wall=1797094297.481653 point=back ch=5 frame=2102226 frames=44
+CHANHOLE n=12 wall=1797094297.481653 point=back ch=6 frame=2102226 frames=44
+CHANHOLE n=13 wall=1797094297.481653 point=back ch=7 frame=2102226 frames=44
+CHANHOLE n=14 wall=1797094297.481653 point=back ch=8 frame=2102226 frames=44
+2026-12-12T16:52:07.616746+00:00 SUMMARY seconds=51.82 exit=0 tx_frames=4563538 rx_frames=4563282 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=4562770 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=2289821 usb_rx=2293792 tx_links=1 tx_reprimes=0 rx_primes=3 rx_overflow=94 rx_idle_discards=2267798 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-13.77 rx_integral_ppm=13.77 out_holes=3/1013 back_holes=2/44
+[2026-12-12T16:52:05.474863Z WARN  inferno_aoip::device_server::flows_tx] TXORDER TxTiming { due_wakes: 130641, late_wakes: 50996, catchup_wakes: 0, peak_lag_samples: 2 }
+TXWAIT tid=89511 state=exited drop=0 waited_us=24090
+2026-12-12T16:52:10.112676+00:00 /dev/shm/dante-owner-20261212T165208Z.log
+2026-12-12T16:52:22.287935+00:00 USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=96 buffer=960 playback period=96 buffer=960 rate=88200 host_rate=match host_capture=88200 host_playback=88200 channels=32
+2026-12-12T16:52:22.453162+00:00 START 20261212T165208Z seconds=candidate owner=7e75bc67 plugin=15df5101 config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-12T16:52:28.090579+00:00 repeat 88200 1.0 [(14337, 1000000), (14340, 1000000), (14341, 1000000), (14343, 1000000), (14345, 1000000)]
+2026-12-12T16:52:31.096673+00:00 start repeat-1.json
+2026-12-12T16:52:57.644450+00:00 repeat-1.json [(660, 100)] 1 0 0
+2026-12-12T16:52:59.842494+00:00 start repeat-2.json
+2026-12-12T16:53:26.349600+00:00 repeat-2.json [(660, 100)] 1 0 0
+2026-12-12T16:53:28.562502+00:00 start repeat-3.json
+2026-12-12T16:53:55.095268+00:00 repeat-3.json [(660, 100)] 1 0 0
+2026-12-12T16:53:57.317025+00:00 start repeat-4.json
+2026-12-12T16:54:23.877105+00:00 repeat-4.json [(660, 100)] 1 0 0
+2026-12-12T16:54:28.632314+00:00 SUMMARY seconds=138.01 exit=0 tx_frames=12165684 rx_frames=12165427 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=12164916 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=9158510 usb_rx=9173955 tx_links=4 tx_reprimes=0 rx_primes=7 rx_overflow=212 rx_idle_discards=2989310 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-18.09 rx_integral_ppm=18.09 out_holes=4/1053 back_holes=0/0
+[2026-12-12T16:54:26.431706Z WARN  inferno_aoip::device_server::flows_tx] TXORDER TxTiming { due_wakes: 373705, late_wakes: 68435, catchup_wakes: 0, peak_lag_samples: 7 }
+TXWAIT tid=90178 state=exited drop=0 waited_us=3022
+2026-12-12T16:54:28.633159+00:00 rollback
+2026-12-12T16:54:32.167388+00:00 service gadget back: u_audio 681145C2E4636CAF77983DE, usb_f_uac2 3373101B95DBCD81E04F33F, UDC configured/high-speed, usb-16x16.service active
+usb16x16-dante is inactive; start it with: sudo systemctl start usb16x16-dante
+Sat Dec 12 16:54:32 UTC 2026
+2026-12-12T16:55:38.818521+00:00 state=ok rate=11039 restarts=0 invocation=8582162ed3174cc483a7b6539b673375 time=2026-12-12T16:55:37Z
+2026-12-12T16:55:38.819068+00:00 switch 48000
+2026-12-12T16:56:03.066533+00:00 48k: 4 changed
+2026-12-12T16:57:07.423137+00:00 state=ok rate=6012 restarts=0 invocation=12409344b527432c828629aead75aa7f time=2026-12-12T16:57:07Z
+2026-12-12T16:57:07.654361+00:00 experiment: not active
+gadget usb-aoip-32: absent (gadgets: usb-aoip )
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+2026-12-12T16:57:08.199979+00:00 gate a75462d780858b784541436f9d7a5670b56c78bf569884aff4b7295864bbbe9a
+2026-12-12T16:57:09.400397+00:00 repeat 809e85d71bad8e6af197e901331648b95ec6825109a157854bbdd569a8a6869a
+2026-12-12T16:57:09.602294+00:00 done

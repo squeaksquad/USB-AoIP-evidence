@@ -1,0 +1,544 @@
+START 20261212T062416Z seconds=candidate owner=eba27765 plugin=c6b012ae config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+ARGS --seconds 0 --log-every 10 --tie-pitch --starve-floor 41 --event-trace --flow-trace --chan-holes 8 --rx-queue 96 --prime-drop 28 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32 --usb-channels 32 --dante-tx-file /var/lib/usb16x16-dante-candidate/files/1-tx-identity --usb-return-file /var/lib/usb16x16-dante-candidate/files/2-ret-identity
+START usb16x16-dante-owner mode=usb pcm=inferno rate=48000 period=64 buffer=1024 tx_lead=128 guard=256 priority=79 mlock=1 rt=1 seconds=0 usb=hw:CARD=UAC2Gadget,DEV=0 usb_period=48 usb_buffer=480 rx_queue=96 rx_slack=96 kp=0.5 ki=0.003 seed_ppm=-13.72 seed_from_file=1 prime_drop=28 capture_drain=1 idle_phase_us=60 usb_channels=32 tie_pitch=1 flow_trace=1 starve_floor=41
+EVENTTRACE started wall=1797056656.252296 t=0
+MONITOR following state=/run/usb-aoip-monitor/state saved=/var/lib/usb-aoip-monitor/state limits=/var/lib/usb16x16-apply/monitor-limits status=/run/usb16x16-dante/monitor.status sets=0 mark="usb16x16 talkback v1"
+MONITOR first state=idle seq=none gen=0 applied=0 refused=0 publishes=0 status_failures=1 limits=defaults reason=""
+USBRETURN following file=/var/lib/usb16x16-dante-candidate/files/2-ret-identity status=/run/usb16x16-dante/usb-return.status capture=32 usb=32
+USBRETURN first state=applied map=0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 clamped=0 reason=- high=16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+DANTETX following file=/var/lib/usb16x16-dante-candidate/files/1-tx-identity status=/run/usb16x16-dante/dante-tx.status playback=32 usb=32
+DANTETX first state=applied map=0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 clamped=0 reason=- direct=16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+THREADS stage=before-open count=6 [3808 owner OTHER/0] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0]
+NETOPEN dir=capture period=64 buffer=1024 hw_params_us=251209 state=PREPARED channels=32
+NETOPEN dir=playback period=64 buffer=1024 hw_params_us=65 state=PREPARED channels=32
+NETTHREADS flows_rx=1 flows_tx=1 waited_ms=10
+THREADS stage=after-open count=10 [3808 owner OTHER/0] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX OTHER/0]
+NETSTART capture=RUNNING playback=RUNNING
+STACK prefaulted kb=64
+THREADS stage=running count=10 [3808 owner FIFO/79] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX FIFO/81]
+USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=48 buffer=480 playback period=48 buffer=480 rate=48000 host_rate=match host_capture=48000 host_playback=48000 channels=32
+EVENT wall=1797056656.552497 t=0.300 rx_primes=1 (+1)
+EVENT wall=1797056656.552508 t=0.300 rx_idle_discards=864 (+864)
+SERVO wall=1797056656.552510 t=0.300 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+USBLINK usb=open tx=idle rx=idle tx_links=0 rx_primes=1 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=0 tx_prime_found=0 tx_prime_dropped=0 tx_unanchored=0 tx_drained=0 tx_first_block=0 tx_prime_start=0 t=0.300
+THREADS stage=usblink count=10 [3808 owner FIFO/79] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX FIFO/81]
+EVENT wall=1797056656.652753 t=0.400 rx_idle_discards=5664 (+4800)
+EVENT wall=1797056656.752815 t=0.501 rx_idle_discards=10464 (+4800)
+EVENT wall=1797056656.852878 t=0.601 rx_idle_discards=15264 (+4800)
+EVENT wall=1797056656.952945 t=0.701 rx_idle_discards=20064 (+4800)
+EVENT wall=1797056657.053006 t=0.801 rx_idle_discards=24864 (+4800)
+EVENT wall=1797056657.153068 t=0.901 rx_idle_discards=29664 (+4800)
+EVENT wall=1797056657.253128 t=1.001 rx_idle_discards=34464 (+4800)
+SERVO wall=1797056657.253133 t=1.001 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056657.353190 t=1.101 rx_idle_discards=39264 (+4800)
+EVENT wall=1797056657.453250 t=1.201 rx_idle_discards=44064 (+4800)
+EVENT wall=1797056657.553309 t=1.301 rx_idle_discards=48864 (+4800)
+EVENT wall=1797056657.653368 t=1.401 rx_idle_discards=53664 (+4800)
+EVENT wall=1797056657.753428 t=1.501 rx_idle_discards=58512 (+4848)
+EVENT wall=1797056657.853488 t=1.601 rx_idle_discards=63312 (+4800)
+EVENT wall=1797056657.953548 t=1.701 rx_idle_discards=68112 (+4800)
+EVENT wall=1797056658.053607 t=1.801 rx_idle_discards=72912 (+4800)
+EVENT wall=1797056658.153668 t=1.901 rx_idle_discards=77712 (+4800)
+EVENT wall=1797056658.253736 t=2.001 rx_idle_discards=82512 (+4800)
+SERVO wall=1797056658.253752 t=2.001 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056658.353812 t=2.102 rx_idle_discards=87312 (+4800)
+EVENT wall=1797056658.453853 t=2.202 rx_idle_discards=92112 (+4800)
+EVENT wall=1797056658.553915 t=2.302 rx_idle_discards=96912 (+4800)
+EVENT wall=1797056658.653983 t=2.402 rx_idle_discards=101712 (+4800)
+EVENT wall=1797056658.754054 t=2.502 rx_idle_discards=106512 (+4800)
+EVENT wall=1797056658.854120 t=2.602 rx_idle_discards=111312 (+4800)
+EVENT wall=1797056658.954188 t=2.702 rx_idle_discards=116112 (+4800)
+EVENT wall=1797056659.054249 t=2.802 rx_idle_discards=120912 (+4800)
+EVENT wall=1797056659.154314 t=2.902 rx_idle_discards=125712 (+4800)
+EVENT wall=1797056659.254375 t=3.002 rx_idle_discards=130512 (+4800)
+SERVO wall=1797056659.254383 t=3.002 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056659.354442 t=3.102 rx_idle_discards=135360 (+4848)
+EVENT wall=1797056659.454506 t=3.202 rx_idle_discards=140160 (+4800)
+EVENT wall=1797056659.554569 t=3.302 rx_idle_discards=144960 (+4800)
+EVENT wall=1797056659.654631 t=3.402 rx_idle_discards=149760 (+4800)
+EVENT wall=1797056659.754693 t=3.502 rx_idle_discards=154560 (+4800)
+EVENT wall=1797056659.854754 t=3.602 rx_idle_discards=159360 (+4800)
+EVENT wall=1797056659.954818 t=3.703 rx_idle_discards=164160 (+4800)
+EVENT wall=1797056660.054880 t=3.803 rx_idle_discards=168960 (+4800)
+EVENT wall=1797056660.154941 t=3.903 rx_idle_discards=173760 (+4800)
+EVENT wall=1797056660.255003 t=4.003 rx_idle_discards=178560 (+4800)
+SERVO wall=1797056660.255009 t=4.003 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056660.355066 t=4.103 rx_idle_discards=183360 (+4800)
+EVENT wall=1797056660.455129 t=4.203 rx_idle_discards=188160 (+4800)
+EVENT wall=1797056660.555190 t=4.303 rx_idle_discards=192960 (+4800)
+EVENT wall=1797056660.655249 t=4.403 rx_idle_discards=197760 (+4800)
+EVENT wall=1797056660.755315 t=4.503 rx_idle_discards=202560 (+4800)
+EVENT wall=1797056660.855387 t=4.603 rx_idle_discards=207360 (+4800)
+EVENT wall=1797056660.955461 t=4.703 rx_idle_discards=212208 (+4848)
+EVENT wall=1797056661.055525 t=4.803 rx_idle_discards=217008 (+4800)
+EVENT wall=1797056661.155584 t=4.903 rx_idle_discards=221808 (+4800)
+EVENT wall=1797056661.255646 t=5.003 rx_idle_discards=226608 (+4800)
+SERVO wall=1797056661.255651 t=5.003 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056661.355709 t=5.103 rx_idle_discards=231408 (+4800)
+EVENT wall=1797056661.455773 t=5.203 rx_idle_discards=236208 (+4800)
+EVENT wall=1797056661.555834 t=5.304 rx_idle_discards=241008 (+4800)
+EVENT wall=1797056661.655896 t=5.404 rx_idle_discards=245808 (+4800)
+EVENT wall=1797056661.755965 t=5.504 rx_idle_discards=250608 (+4800)
+EVENT wall=1797056661.856027 t=5.604 rx_idle_discards=255408 (+4800)
+EVENT wall=1797056661.956087 t=5.704 rx_idle_discards=260208 (+4800)
+EVENT wall=1797056662.056150 t=5.804 rx_idle_discards=265008 (+4800)
+EVENT wall=1797056662.156210 t=5.904 rx_idle_discards=269808 (+4800)
+EVENT wall=1797056662.256271 t=6.004 rx_idle_discards=274608 (+4800)
+SERVO wall=1797056662.256275 t=6.004 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056662.356333 t=6.104 rx_idle_discards=279408 (+4800)
+EVENT wall=1797056662.456394 t=6.204 rx_idle_discards=284256 (+4848)
+EVENT wall=1797056662.556453 t=6.304 rx_idle_discards=289056 (+4800)
+EVENT wall=1797056662.656513 t=6.404 rx_idle_discards=293856 (+4800)
+EVENT wall=1797056662.756577 t=6.504 rx_idle_discards=298656 (+4800)
+EVENT wall=1797056662.856638 t=6.604 rx_idle_discards=303456 (+4800)
+EVENT wall=1797056662.956703 t=6.704 rx_idle_discards=308256 (+4800)
+EVENT wall=1797056663.056763 t=6.804 rx_idle_discards=313056 (+4800)
+EVENT wall=1797056663.156824 t=6.905 rx_idle_discards=317856 (+4800)
+EVENT wall=1797056663.256887 t=7.005 rx_idle_discards=322656 (+4800)
+SERVO wall=1797056663.256893 t=7.005 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056663.356951 t=7.105 rx_idle_discards=327456 (+4800)
+EVENT wall=1797056663.457011 t=7.205 rx_idle_discards=332256 (+4800)
+EVENT wall=1797056663.557072 t=7.305 rx_idle_discards=337056 (+4800)
+EVENT wall=1797056663.657136 t=7.405 rx_idle_discards=341856 (+4800)
+EVENT wall=1797056663.757206 t=7.505 rx_idle_discards=346656 (+4800)
+EVENT wall=1797056663.857267 t=7.605 rx_idle_discards=351456 (+4800)
+EVENT wall=1797056663.957328 t=7.705 rx_idle_discards=356256 (+4800)
+EVENT wall=1797056664.057393 t=7.805 rx_idle_discards=361104 (+4848)
+EVENT wall=1797056664.157453 t=7.905 rx_idle_discards=365904 (+4800)
+EVENT wall=1797056664.257513 t=8.005 rx_idle_discards=370704 (+4800)
+SERVO wall=1797056664.257518 t=8.005 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056664.357575 t=8.105 rx_idle_discards=375504 (+4800)
+EVENT wall=1797056664.457637 t=8.205 rx_idle_discards=380304 (+4800)
+EVENT wall=1797056664.557697 t=8.305 rx_idle_discards=385104 (+4800)
+EVENT wall=1797056664.657757 t=8.405 rx_idle_discards=389904 (+4800)
+EVENT wall=1797056664.757819 t=8.506 rx_idle_discards=394704 (+4800)
+EVENT wall=1797056664.857881 t=8.606 rx_idle_discards=399504 (+4800)
+EVENT wall=1797056664.957944 t=8.706 rx_idle_discards=404304 (+4800)
+EVENT wall=1797056665.058006 t=8.806 rx_idle_discards=409104 (+4800)
+EVENT wall=1797056665.158064 t=8.906 rx_idle_discards=413904 (+4800)
+EVENT wall=1797056665.258126 t=9.006 rx_idle_discards=418704 (+4800)
+SERVO wall=1797056665.258132 t=9.006 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056665.358190 t=9.106 rx_idle_discards=423504 (+4800)
+EVENT wall=1797056665.458249 t=9.206 rx_idle_discards=428304 (+4800)
+EVENT wall=1797056665.558311 t=9.306 rx_idle_discards=433104 (+4800)
+EVENT wall=1797056665.658372 t=9.406 rx_idle_discards=437904 (+4800)
+EVENT wall=1797056665.758437 t=9.506 rx_idle_discards=442752 (+4848)
+EVENT wall=1797056665.858501 t=9.606 rx_idle_discards=447552 (+4800)
+EVENT wall=1797056665.958564 t=9.706 rx_idle_discards=452352 (+4800)
+EVENT wall=1797056666.058630 t=9.806 rx_idle_discards=457152 (+4800)
+EVENT wall=1797056666.158695 t=9.906 rx_idle_discards=461952 (+4800)
+EVENT wall=1797056666.258759 t=10.006 rx_idle_discards=466752 (+4800)
+SERVO wall=1797056666.258765 t=10.006 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+OWNER t=10.0 wakes=9741 gap_us_max=1006 tx_depth=74..81 rx_avail_max=54 tx_frames=467702 rx_frames=467574 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=467318 offset_mismatches=0 net_errors=0
+USB t=10.0 usb=open tx=idle rx=idle tx_mean=0.0 rx_mean=0.0 rx_depth=96..96 pitch_c=1000000 pitch_p=1000000 tx_i=0.00 rx_i=0.00 usb_tx=0 usb_rx=48 tx_links=0 tx_reprimes=0 rx_primes=1 rx_overflow=0 rx_idle_discards=466752 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=0,0 back_peak=0,0 out_holes=0/0 back_holes=0/0
+EVENT wall=1797056666.358830 t=10.107 rx_idle_discards=471552 (+4800)
+EVENT wall=1797056666.458889 t=10.207 rx_idle_discards=476352 (+4800)
+EVENT wall=1797056666.558949 t=10.307 rx_idle_discards=481152 (+4800)
+EVENT wall=1797056666.659008 t=10.407 rx_idle_discards=485952 (+4800)
+EVENT wall=1797056666.759070 t=10.507 rx_idle_discards=490752 (+4800)
+EVENT wall=1797056666.859131 t=10.607 rx_idle_discards=495552 (+4800)
+EVENT wall=1797056666.959194 t=10.707 rx_idle_discards=500352 (+4800)
+EVENT wall=1797056667.059256 t=10.807 rx_idle_discards=505152 (+4800)
+EVENT wall=1797056667.159318 t=10.907 rx_idle_discards=509952 (+4800)
+EVENT wall=1797056667.259381 t=11.007 rx_idle_discards=514752 (+4800)
+SERVO wall=1797056667.259388 t=11.007 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056667.359445 t=11.107 rx_idle_discards=519600 (+4848)
+EVENT wall=1797056667.459505 t=11.207 rx_idle_discards=524400 (+4800)
+EVENT wall=1797056667.559566 t=11.307 rx_idle_discards=529200 (+4800)
+EVENT wall=1797056667.659629 t=11.407 rx_idle_discards=534000 (+4800)
+EVENT wall=1797056667.759695 t=11.507 rx_idle_discards=538800 (+4800)
+EVENT wall=1797056667.859757 t=11.607 rx_idle_discards=543600 (+4800)
+EVENT wall=1797056667.959816 t=11.708 rx_idle_discards=548400 (+4800)
+EVENT wall=1797056668.059878 t=11.808 rx_idle_discards=553200 (+4800)
+EVENT wall=1797056668.159940 t=11.908 rx_idle_discards=558000 (+4800)
+EVENT wall=1797056668.260001 t=12.008 rx_idle_discards=562800 (+4800)
+SERVO wall=1797056668.260007 t=12.008 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056668.360065 t=12.108 rx_idle_discards=567600 (+4800)
+EVENT wall=1797056668.460125 t=12.208 rx_idle_discards=572400 (+4800)
+EVENT wall=1797056668.560186 t=12.308 rx_idle_discards=577200 (+4800)
+EVENT wall=1797056668.660250 t=12.408 rx_idle_discards=582000 (+4800)
+EVENT wall=1797056668.760319 t=12.508 rx_idle_discards=586800 (+4800)
+EVENT wall=1797056668.860384 t=12.608 rx_idle_discards=591600 (+4800)
+EVENT wall=1797056668.960449 t=12.708 rx_idle_discards=596448 (+4848)
+EVENT wall=1797056669.060511 t=12.808 rx_idle_discards=601248 (+4800)
+EVENT wall=1797056669.160574 t=12.908 rx_idle_discards=606048 (+4800)
+EVENT wall=1797056669.260637 t=13.008 rx_idle_discards=610848 (+4800)
+SERVO wall=1797056669.260644 t=13.008 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056669.360701 t=13.108 rx_idle_discards=615648 (+4800)
+EVENT wall=1797056669.460762 t=13.208 rx_idle_discards=620448 (+4800)
+EVENT wall=1797056669.560824 t=13.309 rx_idle_discards=625248 (+4800)
+EVENT wall=1797056669.660886 t=13.409 rx_idle_discards=630048 (+4800)
+EVENT wall=1797056669.760948 t=13.509 rx_idle_discards=634848 (+4800)
+EVENT wall=1797056669.861009 t=13.609 rx_idle_discards=639648 (+4800)
+EVENT wall=1797056669.961069 t=13.709 rx_idle_discards=644448 (+4800)
+EVENT wall=1797056670.061131 t=13.809 rx_idle_discards=649248 (+4800)
+EVENT wall=1797056670.161192 t=13.909 rx_idle_discards=654048 (+4800)
+EVENT wall=1797056670.261257 t=14.009 rx_idle_discards=658848 (+4800)
+SERVO wall=1797056670.261270 t=14.009 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056670.361340 t=14.109 rx_idle_discards=663648 (+4800)
+EVENT wall=1797056670.461394 t=14.209 rx_idle_discards=668496 (+4848)
+EVENT wall=1797056670.561471 t=14.309 rx_idle_discards=673297 (+4801)
+EVENT wall=1797056670.661541 t=14.409 rx_idle_discards=678096 (+4799)
+EVENT wall=1797056670.761611 t=14.509 rx_idle_discards=682896 (+4800)
+EVENT wall=1797056670.861674 t=14.609 rx_idle_discards=687696 (+4800)
+EVENT wall=1797056670.961741 t=14.709 rx_idle_discards=692496 (+4800)
+EVENT wall=1797056671.061807 t=14.810 rx_idle_discards=696912 (+4416)
+FLOWTRACE dir=back kind=flowing t=14.802091 wall=1797056671.054387 since_flow_ms=0.000 frames=42 queue=54 interval_us=0 count=96
+USBLINK usb=open tx=idle rx=flow tx_links=0 rx_primes=1 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=0 tx_prime_found=0 tx_prime_dropped=0 tx_unanchored=0 tx_drained=0 tx_first_block=0 tx_prime_start=0 t=14.810
+THREADS stage=usblink count=10 [3808 owner FIFO/79] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX FIFO/81]
+EVENT wall=1797056671.162040 t=14.910 tx_links=1 (+1)
+FLOWTRACE dir=out kind=armed t=14.827091 wall=1797056671.079387 since_prime_ms=0.000 frames=48 depth=80 interval_us=0 count=48
+FLOWTRACE dir=out kind=block_early t=14.827349 wall=1797056671.079645 since_prime_ms=0.258 frames=48 depth=115 interval_us=258 count=96
+FLOWTRACE dir=out kind=prime t=14.827349 wall=1797056671.079645 since_prime_ms=0.258 frames=48 depth=115 interval_us=258 count=96
+FLOWTRACE dir=back kind=pull_early t=14.827349 wall=1797056671.079645 since_flow_ms=25.258 frames=12 queue=90 interval_us=258 count=1344
+USBLINK usb=open tx=flow rx=flow tx_links=1 rx_primes=1 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=48 tx_prime_found=115 tx_prime_dropped=28 tx_unanchored=0 tx_drained=0 tx_first_block=48 tx_prime_start=48 t=14.910
+THREADS stage=usblink count=10 [3808 owner FIFO/79] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX FIFO/81]
+SERVO wall=1797056671.262271 t=15.010 pitch_c=1000014 pitch_p=1000014 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+SERVO wall=1797056672.262846 t=16.011 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.000 tx_i=-13.720 rx_i=13.720
+FLOWTRACE dir=out kind=block_frames t=16.256369 wall=1797056672.508665 since_prime_ms=1429.020 frames=49 depth=86 interval_us=999 count=68689
+SERVO wall=1797056673.263424 t=17.011 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.000 tx_i=-13.720 rx_i=13.720
+FLOWTRACE dir=out kind=block_frames t=17.621389 wall=1797056673.873685 since_prime_ms=2794.041 frames=49 depth=86 interval_us=999 count=134210
+SERVO wall=1797056674.264004 t=18.012 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.000 tx_i=-13.720 rx_i=13.720
+SERVO wall=1797056675.264563 t=19.012 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.082 tx_i=-13.720 rx_i=13.720
+FLOWTRACE dir=out kind=block_frames t=18.986412 wall=1797056675.238708 since_prime_ms=4159.063 frames=49 depth=86 interval_us=1001 count=199731
+SERVO wall=1797056676.265125 t=20.013 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.318 tx_i=-13.721 rx_i=13.721
+OWNER t=20.0 wakes=10007 gap_us_max=1011 tx_depth=79..115 rx_avail_max=49 tx_frames=480311 rx_frames=480304 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=947622 offset_mismatches=0 net_errors=0
+USB t=20.0 usb=open tx=flow rx=flow tx_mean=135.0 rx_mean=103.3 rx_depth=54..96 pitch_c=1000014 pitch_p=1000014 tx_i=-13.72 rx_i=13.72 usb_tx=248903 usb_rx=250192 tx_links=1 tx_reprimes=0 rx_primes=1 rx_overflow=0 rx_idle_discards=696912 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838859 back_peak=2097152,838859 out_holes=1/570 back_holes=0/0
+FLOWTRACE dir=out kind=block_frames t=20.352430 wall=1797056676.604726 since_prime_ms=5525.081 frames=49 depth=86 interval_us=999 count=265300
+SERVO wall=1797056677.265711 t=21.013 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.000 tx_i=-13.721 rx_i=13.721
+FLOWTRACE dir=out kind=block_frames t=21.717450 wall=1797056677.969746 since_prime_ms=6890.101 frames=49 depth=86 interval_us=999 count=330821
+SERVO wall=1797056678.266254 t=22.014 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.460 tx_i=-13.721 rx_i=13.721
+SERVO wall=1797056679.266820 t=23.015 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.804 tx_i=-13.722 rx_i=13.722
+FLOWTRACE dir=out kind=block_frames t=23.082472 wall=1797056679.334768 since_prime_ms=8255.123 frames=49 depth=86 interval_us=1001 count=396342
+FLOWTRACE dir=out kind=block_frames t=23.083490 wall=1797056679.335785 since_prime_ms=8256.141 frames=42 depth=86 interval_us=1017 count=396384
+SERVO wall=1797056680.267389 t=24.015 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.190 tx_i=-13.723 rx_i=13.723
+FLOWTRACE dir=out kind=block_frames t=24.448374 wall=1797056680.700670 since_prime_ms=9621.025 frames=49 depth=86 interval_us=1008 count=461905
+SERVO wall=1797056681.267975 t=25.016 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.422 tx_i=-13.723 rx_i=13.723
+FLOWTRACE dir=out kind=block_frames t=25.813386 wall=1797056682.065681 since_prime_ms=10986.037 frames=49 depth=86 interval_us=999 count=527426
+SERVO wall=1797056682.268543 t=26.016 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=104.000 tx_i=-13.725 rx_i=13.725
+SERVO wall=1797056683.269115 t=27.017 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.766 tx_i=-13.726 rx_i=13.726
+FLOWTRACE dir=out kind=block_frames t=27.179406 wall=1797056683.431702 since_prime_ms=12352.057 frames=49 depth=86 interval_us=999 count=592995
+SERVO wall=1797056684.269700 t=28.017 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.886 tx_i=-13.727 rx_i=13.727
+EVENT wall=1797056684.569909 t=28.318 rx_primes=3 (+2)
+EVENT wall=1797056684.569924 t=28.318 rx_overflow=28 (+28)
+EVENT wall=1797056684.569927 t=28.318 rx_idle_discards=697200 (+288)
+FLOWTRACE dir=out kind=wait_short t=28.288439 wall=1797056684.540735 since_prime_ms=13461.090 frames=0 depth=86 interval_us=1017 count=646179
+FLOWTRACE dir=out kind=wait_short t=28.289379 wall=1797056684.541675 since_prime_ms=13462.030 frames=0 depth=41 interval_us=1956 count=646179
+FLOWTRACE dir=out kind=idle_starved t=28.289431 wall=1797056684.541727 since_prime_ms=13462.082 frames=0 depth=38 interval_us=2008 count=646179
+FLOWTRACE dir=back kind=pull_early t=28.289431 wall=1797056684.541727 since_flow_ms=13487.340 frames=6 queue=101 interval_us=52 count=647534
+FLOWTRACE dir=back kind=stop_slack t=28.305484 wall=1797056684.557780 since_flow_ms=13503.393 frames=0 queue=192 interval_us=2000 count=648255
+FLOWTRACE dir=back kind=flowing t=28.309484 wall=1797056684.561780 since_flow_ms=0.000 frames=24 queue=72 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=28.312484 wall=1797056684.564780 since_flow_ms=3.000 frames=0 queue=192 interval_us=3000 count=216
+USBLINK usb=open tx=idle rx=idle tx_links=1 rx_primes=3 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=48 tx_prime_found=115 tx_prime_dropped=28 tx_unanchored=0 tx_drained=0 tx_first_block=48 tx_prime_start=48 t=28.318
+THREADS stage=usblink count=10 [3808 owner FIFO/79] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX FIFO/81]
+EVENT wall=1797056684.670156 t=28.418 rx_idle_discards=702000 (+4800)
+EVENT wall=1797056684.770225 t=28.518 rx_idle_discards=706800 (+4800)
+EVENT wall=1797056684.870295 t=28.618 rx_idle_discards=711600 (+4800)
+EVENT wall=1797056684.970364 t=28.718 rx_idle_discards=716400 (+4800)
+EVENT wall=1797056685.070432 t=28.818 rx_idle_discards=721200 (+4800)
+EVENT wall=1797056685.170499 t=28.918 rx_idle_discards=726000 (+4800)
+EVENT wall=1797056685.270564 t=29.018 rx_idle_discards=730800 (+4800)
+SERVO wall=1797056685.270574 t=29.018 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056685.370634 t=29.118 rx_idle_discards=735600 (+4800)
+EVENT wall=1797056685.470698 t=29.218 rx_idle_discards=740400 (+4800)
+EVENT wall=1797056685.570764 t=29.318 rx_idle_discards=745200 (+4800)
+EVENT wall=1797056685.670783 t=29.418 rx_idle_discards=750000 (+4800)
+EVENT wall=1797056685.770848 t=29.519 rx_idle_discards=754848 (+4848)
+EVENT wall=1797056685.870910 t=29.619 rx_idle_discards=759648 (+4800)
+EVENT wall=1797056685.970972 t=29.719 rx_idle_discards=764448 (+4800)
+EVENT wall=1797056686.071033 t=29.819 rx_idle_discards=769248 (+4800)
+EVENT wall=1797056686.171094 t=29.919 rx_idle_discards=774048 (+4800)
+EVENT wall=1797056686.271152 t=30.019 rx_idle_discards=778848 (+4800)
+SERVO wall=1797056686.271161 t=30.019 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+OWNER t=30.0 wakes=10008 gap_us_max=1017 tx_depth=38..126 rx_avail_max=49 tx_frames=480284 rx_frames=480291 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=1427913 offset_mismatches=0 net_errors=0
+USB t=30.0 usb=open tx=idle rx=idle tx_mean=135.0 rx_mean=104.0 rx_depth=55..192 pitch_c=1000000 pitch_p=1000000 tx_i=-13.75 rx_i=13.75 usb_tx=646103 usb_rx=648423 tx_links=1 tx_reprimes=0 rx_primes=3 rx_overflow=28 rx_idle_discards=778848 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838861 back_peak=2097152,838861 out_holes=1/570 back_holes=0/0
+EVENT wall=1797056686.371227 t=30.119 rx_idle_discards=783648 (+4800)
+EVENT wall=1797056686.471288 t=30.219 rx_idle_discards=788448 (+4800)
+EVENT wall=1797056686.571350 t=30.319 rx_idle_discards=793248 (+4800)
+EVENT wall=1797056686.671413 t=30.419 rx_idle_discards=798048 (+4800)
+EVENT wall=1797056686.771473 t=30.519 rx_idle_discards=802848 (+4800)
+EVENT wall=1797056686.871538 t=30.619 rx_idle_discards=807648 (+4800)
+EVENT wall=1797056686.971604 t=30.719 rx_idle_discards=812448 (+4800)
+EVENT wall=1797056687.071668 t=30.819 rx_idle_discards=817248 (+4800)
+EVENT wall=1797056687.171730 t=30.919 rx_idle_discards=822048 (+4800)
+EVENT wall=1797056687.271791 t=31.019 rx_idle_discards=826896 (+4848)
+SERVO wall=1797056687.271800 t=31.019 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056687.371858 t=31.120 rx_idle_discards=831696 (+4800)
+EVENT wall=1797056687.471911 t=31.220 rx_idle_discards=836496 (+4800)
+EVENT wall=1797056687.571975 t=31.320 rx_idle_discards=841296 (+4800)
+EVENT wall=1797056687.672037 t=31.420 rx_idle_discards=846096 (+4800)
+EVENT wall=1797056687.772100 t=31.520 rx_idle_discards=850896 (+4800)
+EVENT wall=1797056687.872166 t=31.620 rx_idle_discards=855696 (+4800)
+EVENT wall=1797056687.972231 t=31.720 rx_idle_discards=860496 (+4800)
+EVENT wall=1797056688.072293 t=31.820 rx_idle_discards=865296 (+4800)
+EVENT wall=1797056688.172356 t=31.920 rx_idle_discards=870096 (+4800)
+EVENT wall=1797056688.272421 t=32.020 rx_idle_discards=874896 (+4800)
+SERVO wall=1797056688.272429 t=32.020 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056688.372488 t=32.120 rx_idle_discards=879696 (+4800)
+EVENT wall=1797056688.472555 t=32.220 rx_idle_discards=884496 (+4800)
+EVENT wall=1797056688.572620 t=32.320 rx_idle_discards=889296 (+4800)
+EVENT wall=1797056688.672684 t=32.420 rx_idle_discards=894096 (+4800)
+EVENT wall=1797056688.772749 t=32.520 rx_idle_discards=898896 (+4800)
+EVENT wall=1797056688.872784 t=32.620 rx_idle_discards=903696 (+4800)
+EVENT wall=1797056688.972852 t=32.721 rx_idle_discards=908544 (+4848)
+EVENT wall=1797056689.072914 t=32.821 rx_idle_discards=913344 (+4800)
+EVENT wall=1797056689.172976 t=32.921 rx_idle_discards=918144 (+4800)
+EVENT wall=1797056689.273038 t=33.021 rx_idle_discards=922944 (+4800)
+SERVO wall=1797056689.273046 t=33.021 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056689.373104 t=33.121 rx_idle_discards=927744 (+4800)
+EVENT wall=1797056689.473165 t=33.221 rx_idle_discards=932544 (+4800)
+EVENT wall=1797056689.573226 t=33.321 rx_idle_discards=937344 (+4800)
+EVENT wall=1797056689.673289 t=33.421 rx_idle_discards=942144 (+4800)
+EVENT wall=1797056689.773351 t=33.521 rx_idle_discards=946944 (+4800)
+EVENT wall=1797056689.873415 t=33.621 rx_idle_discards=951744 (+4800)
+EVENT wall=1797056689.973476 t=33.721 rx_idle_discards=956545 (+4801)
+EVENT wall=1797056690.073536 t=33.821 rx_idle_discards=961345 (+4800)
+EVENT wall=1797056690.173599 t=33.921 rx_idle_discards=966145 (+4800)
+EVENT wall=1797056690.273659 t=34.021 rx_idle_discards=970945 (+4800)
+SERVO wall=1797056690.273667 t=34.021 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056690.373724 t=34.121 rx_idle_discards=975745 (+4800)
+EVENT wall=1797056690.473783 t=34.221 rx_idle_discards=980593 (+4848)
+EVENT wall=1797056690.573843 t=34.322 rx_idle_discards=985393 (+4800)
+EVENT wall=1797056690.673909 t=34.422 rx_idle_discards=990193 (+4800)
+EVENT wall=1797056690.773969 t=34.522 rx_idle_discards=994993 (+4800)
+EVENT wall=1797056690.874031 t=34.622 rx_idle_discards=999793 (+4800)
+EVENT wall=1797056690.974092 t=34.722 rx_idle_discards=1004593 (+4800)
+EVENT wall=1797056691.074153 t=34.822 rx_idle_discards=1009393 (+4800)
+EVENT wall=1797056691.174216 t=34.922 rx_idle_discards=1014193 (+4800)
+EVENT wall=1797056691.274275 t=35.022 rx_idle_discards=1018993 (+4800)
+SERVO wall=1797056691.274283 t=35.022 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056691.374341 t=35.122 rx_idle_discards=1023793 (+4800)
+EVENT wall=1797056691.474402 t=35.222 rx_idle_discards=1028593 (+4800)
+EVENT wall=1797056691.574463 t=35.322 rx_idle_discards=1033393 (+4800)
+EVENT wall=1797056691.674526 t=35.422 rx_idle_discards=1038193 (+4800)
+EVENT wall=1797056691.774587 t=35.522 rx_idle_discards=1042993 (+4800)
+EVENT wall=1797056691.874652 t=35.622 rx_idle_discards=1047793 (+4800)
+EVENT wall=1797056691.974712 t=35.722 rx_idle_discards=1052593 (+4800)
+EVENT wall=1797056692.074775 t=35.822 rx_idle_discards=1057393 (+4800)
+EVENT wall=1797056692.174845 t=35.923 rx_idle_discards=1062241 (+4848)
+EVENT wall=1797056692.274905 t=36.023 rx_idle_discards=1067041 (+4800)
+SERVO wall=1797056692.274913 t=36.023 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056692.374971 t=36.123 rx_idle_discards=1071841 (+4800)
+EVENT wall=1797056692.475033 t=36.223 rx_idle_discards=1076641 (+4800)
+EVENT wall=1797056692.575093 t=36.323 rx_idle_discards=1081441 (+4800)
+EVENT wall=1797056692.675155 t=36.423 rx_idle_discards=1086241 (+4800)
+EVENT wall=1797056692.775217 t=36.523 rx_idle_discards=1091041 (+4800)
+EVENT wall=1797056692.875280 t=36.623 rx_idle_discards=1095841 (+4800)
+EVENT wall=1797056692.975345 t=36.723 rx_idle_discards=1100641 (+4800)
+EVENT wall=1797056693.075408 t=36.823 rx_idle_discards=1105441 (+4800)
+EVENT wall=1797056693.175469 t=36.923 rx_idle_discards=1110241 (+4800)
+EVENT wall=1797056693.275531 t=37.023 rx_idle_discards=1115041 (+4800)
+SERVO wall=1797056693.275539 t=37.023 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056693.375580 t=37.123 rx_idle_discards=1119841 (+4800)
+EVENT wall=1797056693.475643 t=37.223 rx_idle_discards=1124641 (+4800)
+EVENT wall=1797056693.575706 t=37.323 rx_idle_discards=1129441 (+4800)
+EVENT wall=1797056693.675769 t=37.423 rx_idle_discards=1134241 (+4800)
+EVENT wall=1797056693.775785 t=37.523 rx_idle_discards=1139041 (+4800)
+EVENT wall=1797056693.875853 t=37.624 rx_idle_discards=1143889 (+4848)
+EVENT wall=1797056693.975913 t=37.724 rx_idle_discards=1148689 (+4800)
+EVENT wall=1797056694.075972 t=37.824 rx_idle_discards=1153489 (+4800)
+EVENT wall=1797056694.176035 t=37.924 rx_idle_discards=1158289 (+4800)
+EVENT wall=1797056694.276095 t=38.024 rx_idle_discards=1163089 (+4800)
+SERVO wall=1797056694.276103 t=38.024 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056694.376161 t=38.124 rx_idle_discards=1167889 (+4800)
+EVENT wall=1797056694.476219 t=38.224 rx_idle_discards=1172689 (+4800)
+EVENT wall=1797056694.576278 t=38.324 rx_idle_discards=1177489 (+4800)
+EVENT wall=1797056694.676340 t=38.424 rx_idle_discards=1182289 (+4800)
+EVENT wall=1797056694.776403 t=38.524 rx_idle_discards=1187089 (+4800)
+EVENT wall=1797056694.876468 t=38.624 rx_idle_discards=1191889 (+4800)
+EVENT wall=1797056694.976532 t=38.724 rx_idle_discards=1196689 (+4800)
+EVENT wall=1797056695.076593 t=38.824 rx_idle_discards=1201489 (+4800)
+EVENT wall=1797056695.176654 t=38.924 rx_idle_discards=1206289 (+4800)
+EVENT wall=1797056695.276714 t=39.024 rx_idle_discards=1211089 (+4800)
+SERVO wall=1797056695.276721 t=39.024 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+EVENT wall=1797056695.376780 t=39.124 rx_idle_discards=1215889 (+4800)
+EVENT wall=1797056695.476849 t=39.225 rx_idle_discards=1220737 (+4848)
+EVENT wall=1797056695.576910 t=39.325 rx_idle_discards=1225537 (+4800)
+EVENT wall=1797056695.676975 t=39.425 rx_idle_discards=1230337 (+4800)
+EVENT wall=1797056695.777046 t=39.525 rx_idle_discards=1235137 (+4800)
+EVENT wall=1797056695.877116 t=39.625 rx_idle_discards=1239937 (+4800)
+EVENT wall=1797056695.977185 t=39.725 rx_idle_discards=1244737 (+4800)
+EVENT wall=1797056696.077255 t=39.825 rx_idle_discards=1249537 (+4800)
+EVENT wall=1797056696.177321 t=39.925 rx_idle_discards=1254337 (+4800)
+EVENT wall=1797056696.277384 t=40.025 rx_idle_discards=1259137 (+4800)
+SERVO wall=1797056696.277392 t=40.025 pitch_c=1000000 pitch_p=1000000 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+OWNER t=40.0 wakes=10006 gap_us_max=1010 tx_depth=79..81 rx_avail_max=49 tx_frames=480289 rx_frames=480289 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=1908202 offset_mismatches=0 net_errors=0
+USB t=40.0 usb=open tx=idle rx=idle tx_mean=135.0 rx_mean=104.0 rx_depth=96..96 pitch_c=1000000 pitch_p=1000000 tx_i=-13.75 rx_i=13.75 usb_tx=646103 usb_rx=648423 tx_links=1 tx_reprimes=0 rx_primes=3 rx_overflow=28 rx_idle_discards=1259137 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=0,0 back_peak=0,0 out_holes=1/570 back_holes=0/0
+EVENT wall=1797056696.377458 t=40.125 rx_idle_discards=1263937 (+4800)
+EVENT wall=1797056696.477517 t=40.225 tx_links=2 (+1)
+EVENT wall=1797056696.477523 t=40.225 rx_idle_discards=1266865 (+2928)
+FLOWTRACE dir=out kind=armed t=40.211484 wall=1797056696.463780 since_prime_ms=0.000 frames=48 depth=80 interval_us=0 count=48
+FLOWTRACE dir=out kind=block_early t=40.211723 wall=1797056696.464019 since_prime_ms=0.239 frames=48 depth=117 interval_us=239 count=96
+FLOWTRACE dir=out kind=prime t=40.211723 wall=1797056696.464019 since_prime_ms=0.239 frames=48 depth=117 interval_us=239 count=96
+FLOWTRACE dir=back kind=flowing t=40.186484 wall=1797056696.438780 since_flow_ms=0.000 frames=42 queue=54 interval_us=0 count=96
+FLOWTRACE dir=back kind=pull_early t=40.211723 wall=1797056696.464019 since_flow_ms=25.239 frames=12 queue=90 interval_us=239 count=1344
+USBLINK usb=open tx=flow rx=flow tx_links=2 rx_primes=3 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=48 tx_prime_found=117 tx_prime_dropped=28 tx_unanchored=0 tx_drained=0 tx_first_block=48 tx_prime_start=48 t=40.225
+THREADS stage=usblink count=10 [3808 owner FIFO/79] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX FIFO/81]
+SERVO wall=1797056697.278125 t=41.026 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=104.000 tx_i=-13.751 rx_i=13.751
+FLOWTRACE dir=out kind=block_frames t=41.693744 wall=1797056697.946040 since_prime_ms=1482.021 frames=49 depth=88 interval_us=999 count=71233
+SERVO wall=1797056698.278700 t=42.026 pitch_c=1000013 pitch_p=1000013 tx_mean=136.208 rx_mean=101.676 tx_i=-13.748 rx_i=13.748
+SERVO wall=1797056699.279258 t=43.027 pitch_c=1000013 pitch_p=1000013 tx_mean=136.194 rx_mean=101.740 tx_i=-13.744 rx_i=13.744
+FLOWTRACE dir=out kind=block_frames t=43.331768 wall=1797056699.584064 since_prime_ms=3120.045 frames=49 depth=88 interval_us=1000 count=149858
+SERVO wall=1797056700.279826 t=44.028 pitch_c=1000013 pitch_p=1000013 tx_mean=136.000 rx_mean=102.000 tx_i=-13.741 rx_i=13.741
+SERVO wall=1797056701.280388 t=45.028 pitch_c=1000013 pitch_p=1000013 tx_mean=136.000 rx_mean=102.000 tx_i=-13.738 rx_i=13.738
+FLOWTRACE dir=out kind=block_frames t=44.969795 wall=1797056701.222091 since_prime_ms=4758.071 frames=49 depth=87 interval_us=1002 count=228483
+SERVO wall=1797056702.280948 t=46.029 pitch_c=1000013 pitch_p=1000013 tx_mean=136.000 rx_mean=102.000 tx_i=-13.735 rx_i=13.735
+FLOWTRACE dir=out kind=block_frames t=46.608816 wall=1797056702.861112 since_prime_ms=6397.093 frames=49 depth=87 interval_us=1000 count=307156
+SERVO wall=1797056703.281522 t=47.029 pitch_c=1000013 pitch_p=1000013 tx_mean=136.000 rx_mean=102.000 tx_i=-13.732 rx_i=13.732
+SERVO wall=1797056704.282086 t=48.030 pitch_c=1000013 pitch_p=1000013 tx_mean=135.884 rx_mean=102.000 tx_i=-13.729 rx_i=13.729
+FLOWTRACE dir=out kind=block_frames t=48.246841 wall=1797056704.499136 since_prime_ms=8035.117 frames=49 depth=87 interval_us=1000 count=385781
+SERVO wall=1797056705.282664 t=49.030 pitch_c=1000014 pitch_p=1000014 tx_mean=135.036 rx_mean=102.578 tx_i=-13.728 rx_i=13.728
+FLOWTRACE dir=out kind=block_frames t=49.684879 wall=1797056705.937175 since_prime_ms=9473.156 frames=43 depth=86 interval_us=1017 count=454800
+SERVO wall=1797056706.283247 t=50.031 pitch_c=1000013 pitch_p=1000013 tx_mean=135.724 rx_mean=102.160 tx_i=-13.726 rx_i=13.726
+OWNER t=50.0 wakes=10007 gap_us_max=1017 tx_depth=80..117 rx_avail_max=49 tx_frames=480308 rx_frames=480300 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=2388502 offset_mismatches=0 net_errors=0
+USB t=50.0 usb=open tx=flow rx=flow tx_mean=135.7 rx_mean=102.2 rx_depth=53..96 pitch_c=1000013 pitch_p=1000013 tx_i=-13.73 rx_i=13.73 usb_tx=1117435 usb_rx=1120995 tx_links=2 tx_reprimes=0 rx_primes=3 rx_overflow=28 rx_idle_discards=1266865 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838861 back_peak=2097152,838861 out_holes=3/574 back_holes=1/12
+SERVO wall=1797056707.283812 t=51.032 pitch_c=1000013 pitch_p=1000013 tx_mean=135.677 rx_mean=102.182 tx_i=-13.724 rx_i=13.724
+FLOWTRACE dir=out kind=block_frames t=51.323760 wall=1797056707.576056 since_prime_ms=11112.037 frames=49 depth=87 interval_us=999 count=533473
+SERVO wall=1797056708.284382 t=52.032 pitch_c=1000014 pitch_p=1000014 tx_mean=135.000 rx_mean=103.000 tx_i=-13.724 rx_i=13.724
+FLOWTRACE dir=out kind=block_frames t=52.698780 wall=1797056708.951076 since_prime_ms=12487.057 frames=49 depth=87 interval_us=999 count=599474
+SERVO wall=1797056709.284960 t=53.033 pitch_c=1000014 pitch_p=1000014 tx_mean=135.190 rx_mean=102.644 tx_i=-13.723 rx_i=13.723
+EVENT wall=1797056709.985361 t=53.733 rx_primes=4 (+1)
+EVENT wall=1797056709.985375 t=53.733 rx_overflow=56 (+28)
+EVENT wall=1797056709.985377 t=53.733 rx_idle_discards=1269025 (+2160)
+FLOWTRACE dir=out kind=wait_short t=53.672812 wall=1797056709.925108 since_prime_ms=13461.089 frames=0 depth=86 interval_us=1017 count=646178
+FLOWTRACE dir=out kind=wait_short t=53.673752 wall=1797056709.926048 since_prime_ms=13462.029 frames=0 depth=41 interval_us=1957 count=646178
+FLOWTRACE dir=out kind=idle_starved t=53.673804 wall=1797056709.926100 since_prime_ms=13462.081 frames=0 depth=39 interval_us=2009 count=646178
+FLOWTRACE dir=back kind=pull_early t=53.673804 wall=1797056709.926100 since_flow_ms=13487.320 frames=6 queue=101 interval_us=51 count=647533
+FLOWTRACE dir=back kind=pull_late t=53.685856 wall=1797056709.938152 since_flow_ms=13499.372 frames=24 queue=168 interval_us=2000 count=648062
+FLOWTRACE dir=back kind=stop_slack t=53.686856 wall=1797056709.939152 since_flow_ms=13500.372 frames=0 queue=192 interval_us=1000 count=648086
+USBLINK usb=open tx=idle rx=idle tx_links=2 rx_primes=4 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=48 tx_prime_found=117 tx_prime_dropped=28 tx_unanchored=0 tx_drained=30 tx_first_block=48 tx_prime_start=48 t=53.733
+THREADS stage=usblink count=10 [3808 owner FIFO/79] [3810 owner OTHER/0] [3811 owner OTHER/0] [3812 owner OTHER/0] [3813 owner OTHER/0] [3814 owner OTHER/0] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX FIFO/81]
+EVENT wall=1797056710.085599 t=53.833 rx_idle_discards=1273825 (+4800)
+EVENT wall=1797056710.185666 t=53.933 rx_idle_discards=1278625 (+4800)
+EVENT wall=1797056710.285731 t=54.033 rx_idle_discards=1283425 (+4800)
+SERVO wall=1797056710.285741 t=54.033 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056710.385801 t=54.134 rx_idle_discards=1288225 (+4800)
+EVENT wall=1797056710.485852 t=54.234 rx_idle_discards=1293025 (+4800)
+EVENT wall=1797056710.585915 t=54.334 rx_idle_discards=1297825 (+4800)
+EVENT wall=1797056710.685979 t=54.434 rx_idle_discards=1302625 (+4800)
+EVENT wall=1797056710.786043 t=54.534 rx_idle_discards=1307425 (+4800)
+EVENT wall=1797056710.886108 t=54.634 rx_idle_discards=1312225 (+4800)
+EVENT wall=1797056710.986156 t=54.734 rx_idle_discards=1317025 (+4800)
+EVENT wall=1797056711.086221 t=54.834 rx_idle_discards=1321873 (+4848)
+EVENT wall=1797056711.186285 t=54.934 rx_idle_discards=1326673 (+4800)
+EVENT wall=1797056711.286348 t=55.034 rx_idle_discards=1331473 (+4800)
+SERVO wall=1797056711.286354 t=55.034 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056711.386411 t=55.134 rx_idle_discards=1336273 (+4800)
+EVENT wall=1797056711.486471 t=55.234 rx_idle_discards=1341073 (+4800)
+EVENT wall=1797056711.586533 t=55.334 rx_idle_discards=1345873 (+4800)
+EVENT wall=1797056711.686594 t=55.434 rx_idle_discards=1350673 (+4800)
+EVENT wall=1797056711.786654 t=55.534 rx_idle_discards=1355473 (+4800)
+EVENT wall=1797056711.886714 t=55.634 rx_idle_discards=1360273 (+4800)
+EVENT wall=1797056711.986774 t=55.734 rx_idle_discards=1365073 (+4800)
+EVENT wall=1797056712.086836 t=55.835 rx_idle_discards=1369873 (+4800)
+EVENT wall=1797056712.186905 t=55.935 rx_idle_discards=1374673 (+4800)
+EVENT wall=1797056712.286970 t=56.035 rx_idle_discards=1379473 (+4800)
+SERVO wall=1797056712.286975 t=56.035 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056712.387033 t=56.135 rx_idle_discards=1384273 (+4800)
+EVENT wall=1797056712.487091 t=56.235 rx_idle_discards=1389073 (+4800)
+EVENT wall=1797056712.587149 t=56.335 rx_idle_discards=1393873 (+4800)
+EVENT wall=1797056712.687212 t=56.435 rx_idle_discards=1398721 (+4848)
+EVENT wall=1797056712.787271 t=56.535 rx_idle_discards=1403521 (+4800)
+EVENT wall=1797056712.887336 t=56.635 rx_idle_discards=1408321 (+4800)
+EVENT wall=1797056712.987401 t=56.735 rx_idle_discards=1413121 (+4800)
+EVENT wall=1797056713.087465 t=56.835 rx_idle_discards=1417921 (+4800)
+EVENT wall=1797056713.187528 t=56.935 rx_idle_discards=1422721 (+4800)
+EVENT wall=1797056713.287588 t=57.035 rx_idle_discards=1427521 (+4800)
+SERVO wall=1797056713.287594 t=57.035 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056713.387651 t=57.135 rx_idle_discards=1432321 (+4800)
+EVENT wall=1797056713.487713 t=57.235 rx_idle_discards=1437121 (+4800)
+EVENT wall=1797056713.587773 t=57.335 rx_idle_discards=1441921 (+4800)
+EVENT wall=1797056713.687835 t=57.436 rx_idle_discards=1446721 (+4800)
+EVENT wall=1797056713.787897 t=57.536 rx_idle_discards=1451521 (+4800)
+EVENT wall=1797056713.887960 t=57.636 rx_idle_discards=1456321 (+4800)
+EVENT wall=1797056713.988029 t=57.736 rx_idle_discards=1461121 (+4800)
+EVENT wall=1797056714.088089 t=57.836 rx_idle_discards=1465921 (+4800)
+EVENT wall=1797056714.188152 t=57.936 rx_idle_discards=1470721 (+4800)
+EVENT wall=1797056714.288215 t=58.036 rx_idle_discards=1475569 (+4848)
+SERVO wall=1797056714.288225 t=58.036 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056714.388283 t=58.136 rx_idle_discards=1480369 (+4800)
+EVENT wall=1797056714.488343 t=58.236 rx_idle_discards=1485169 (+4800)
+EVENT wall=1797056714.588379 t=58.336 rx_idle_discards=1489969 (+4800)
+EVENT wall=1797056714.688443 t=58.436 rx_idle_discards=1494769 (+4800)
+EVENT wall=1797056714.788507 t=58.536 rx_idle_discards=1499569 (+4800)
+EVENT wall=1797056714.888570 t=58.636 rx_idle_discards=1504369 (+4800)
+EVENT wall=1797056714.988635 t=58.736 rx_idle_discards=1509169 (+4800)
+EVENT wall=1797056715.088696 t=58.836 rx_idle_discards=1513969 (+4800)
+EVENT wall=1797056715.188760 t=58.936 rx_idle_discards=1518769 (+4800)
+EVENT wall=1797056715.288826 t=59.037 rx_idle_discards=1523569 (+4800)
+SERVO wall=1797056715.288836 t=59.037 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056715.388894 t=59.137 rx_idle_discards=1528369 (+4800)
+EVENT wall=1797056715.488957 t=59.237 rx_idle_discards=1533169 (+4800)
+EVENT wall=1797056715.589021 t=59.337 rx_idle_discards=1537969 (+4800)
+EVENT wall=1797056715.689085 t=59.437 rx_idle_discards=1542769 (+4800)
+EVENT wall=1797056715.789150 t=59.537 rx_idle_discards=1547569 (+4800)
+EVENT wall=1797056715.889223 t=59.637 rx_idle_discards=1552417 (+4848)
+EVENT wall=1797056715.989288 t=59.737 rx_idle_discards=1557217 (+4800)
+EVENT wall=1797056716.089352 t=59.837 rx_idle_discards=1562017 (+4800)
+EVENT wall=1797056716.189415 t=59.937 rx_idle_discards=1566817 (+4800)
+EVENT wall=1797056716.289477 t=60.037 rx_idle_discards=1571617 (+4800)
+SERVO wall=1797056716.289484 t=60.037 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+OWNER t=60.0 wakes=10008 gap_us_max=1017 tx_depth=39..125 rx_avail_max=49 tx_frames=480286 rx_frames=480294 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=2868796 offset_mismatches=0 net_errors=0
+USB t=60.0 usb=open tx=idle rx=idle tx_mean=135.2 rx_mean=102.8 rx_depth=54..192 pitch_c=1000000 pitch_p=1000000 tx_i=-13.72 rx_i=13.72 usb_tx=1292205 usb_rx=1296461 tx_links=2 tx_reprimes=0 rx_primes=4 rx_overflow=56 rx_idle_discards=1571617 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838850 back_peak=2097152,838850 out_holes=3/574 back_holes=1/12
+EVENT wall=1797056716.389580 t=60.137 rx_idle_discards=1576417 (+4800)
+EVENT wall=1797056716.489644 t=60.237 rx_idle_discards=1581217 (+4800)
+EVENT wall=1797056716.589707 t=60.337 rx_idle_discards=1586017 (+4800)
+EVENT wall=1797056716.689773 t=60.437 rx_idle_discards=1590817 (+4800)
+EVENT wall=1797056716.789834 t=60.538 rx_idle_discards=1595617 (+4800)
+EVENT wall=1797056716.889855 t=60.638 rx_idle_discards=1600417 (+4800)
+EVENT wall=1797056716.989921 t=60.738 rx_idle_discards=1605217 (+4800)
+EVENT wall=1797056717.089986 t=60.838 rx_idle_discards=1610017 (+4800)
+EVENT wall=1797056717.190051 t=60.938 rx_idle_discards=1614817 (+4800)
+EVENT wall=1797056717.290115 t=61.038 rx_idle_discards=1619617 (+4800)
+SERVO wall=1797056717.290123 t=61.038 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056717.390156 t=61.138 rx_idle_discards=1624417 (+4800)
+EVENT wall=1797056717.490219 t=61.238 rx_idle_discards=1629265 (+4848)
+EVENT wall=1797056717.590279 t=61.338 rx_idle_discards=1634065 (+4800)
+EVENT wall=1797056717.690340 t=61.438 rx_idle_discards=1638865 (+4800)
+EVENT wall=1797056717.790402 t=61.538 rx_idle_discards=1643665 (+4800)
+EVENT wall=1797056717.890463 t=61.638 rx_idle_discards=1648465 (+4800)
+EVENT wall=1797056717.990523 t=61.738 rx_idle_discards=1653265 (+4800)
+EVENT wall=1797056718.090582 t=61.838 rx_idle_discards=1658065 (+4800)
+EVENT wall=1797056718.190644 t=61.938 rx_idle_discards=1662865 (+4800)
+EVENT wall=1797056718.290705 t=62.038 rx_idle_discards=1667665 (+4800)
+SERVO wall=1797056718.290712 t=62.038 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056718.390769 t=62.138 rx_idle_discards=1672465 (+4800)
+EVENT wall=1797056718.490827 t=62.239 rx_idle_discards=1677265 (+4800)
+EVENT wall=1797056718.590886 t=62.339 rx_idle_discards=1682065 (+4800)
+EVENT wall=1797056718.690948 t=62.439 rx_idle_discards=1686865 (+4800)
+EVENT wall=1797056718.791007 t=62.539 rx_idle_discards=1691665 (+4800)
+EVENT wall=1797056718.891068 t=62.639 rx_idle_discards=1696465 (+4800)
+EVENT wall=1797056718.991137 t=62.739 rx_idle_discards=1701265 (+4800)
+EVENT wall=1797056719.091199 t=62.839 rx_idle_discards=1706113 (+4848)
+EVENT wall=1797056719.191261 t=62.939 rx_idle_discards=1710913 (+4800)
+EVENT wall=1797056719.291320 t=63.039 rx_idle_discards=1715713 (+4800)
+SERVO wall=1797056719.291325 t=63.039 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056719.391383 t=63.139 rx_idle_discards=1720513 (+4800)
+EVENT wall=1797056719.491445 t=63.239 rx_idle_discards=1725313 (+4800)
+EVENT wall=1797056719.591504 t=63.339 rx_idle_discards=1730113 (+4800)
+EVENT wall=1797056719.691567 t=63.439 rx_idle_discards=1734913 (+4800)
+EVENT wall=1797056719.791634 t=63.539 rx_idle_discards=1739713 (+4800)
+EVENT wall=1797056719.891695 t=63.639 rx_idle_discards=1744513 (+4800)
+EVENT wall=1797056719.991757 t=63.739 rx_idle_discards=1749313 (+4800)
+EVENT wall=1797056720.091818 t=63.840 rx_idle_discards=1754113 (+4800)
+EVENT wall=1797056720.191881 t=63.940 rx_idle_discards=1758913 (+4800)
+EVENT wall=1797056720.291939 t=64.040 rx_idle_discards=1763713 (+4800)
+SERVO wall=1797056720.291944 t=64.040 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+EVENT wall=1797056720.392001 t=64.140 rx_idle_discards=1768513 (+4800)
+EVENT wall=1797056720.492061 t=64.240 rx_idle_discards=1773313 (+4800)
+EVENT wall=1797056720.592120 t=64.340 rx_idle_discards=1778113 (+4800)
+EVENT wall=1797056720.692183 t=64.440 rx_idle_discards=1782961 (+4848)
+EVENT wall=1797056720.792248 t=64.540 rx_idle_discards=1787761 (+4800)
+EVENT wall=1797056720.892315 t=64.640 rx_idle_discards=1792561 (+4800)
+EVENT wall=1797056720.992388 t=64.740 rx_idle_discards=1797361 (+4800)
+EVENT wall=1797056721.092461 t=64.840 rx_idle_discards=1802161 (+4800)
+EVENT wall=1797056721.192532 t=64.940 rx_idle_discards=1806961 (+4800)
+EVENT wall=1797056721.292614 t=65.040 rx_idle_discards=1811762 (+4801)
+SERVO wall=1797056721.292630 t=65.040 pitch_c=1000000 pitch_p=1000000 tx_mean=135.208 rx_mean=102.756 tx_i=-13.722 rx_i=13.722
+MONITOR stopped state=idle seq=none gen=0 applied=0 refused=0 publishes=0 status_failures=6471 limits=defaults reason=""
+EVENT wall=1797056721.392695 t=65.140 rx_idle_discards=1813102 (+1340)
+SUMMARY seconds=64.88 exit=0 tx_frames=3110665 rx_frames=3110537 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=3110281 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=1292205 usb_rx=1296461 tx_links=2 tx_reprimes=0 rx_primes=4 rx_overflow=56 rx_idle_discards=1813102 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-13.72 rx_integral_ppm=13.72 out_holes=3/574 back_holes=1/12
+THREADS stage=before-close count=5 [3808 owner FIFO/79] [3815 Inferno main OTHER/0] [3816 Inferno main OTHER/0] [3817 flows RX FIFO/80] [3818 flows TX FIFO/81]
+[2026-12-12T06:25:21.392839Z WARN  asound_module_pcm_inferno] plugin_stop called more than once for playback stream
+[2026-12-12T06:25:21.392887Z WARN  asound_module_pcm_inferno] plugin_stop called more than once for capture stream

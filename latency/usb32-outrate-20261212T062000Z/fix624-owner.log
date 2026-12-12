@@ -1,0 +1,574 @@
+START 20261212T062014Z seconds=candidate owner=eba27765 plugin=c6b012ae config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+ARGS --seconds 0 --log-every 10 --tie-pitch --starve-floor 41 --event-trace --flow-trace --chan-holes 8 --rx-queue 96 --prime-drop 28 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32 --usb-channels 32 --dante-tx-file /var/lib/usb16x16-dante-candidate/files/1-tx-identity --usb-return-file /var/lib/usb16x16-dante-candidate/files/2-ret-identity
+START usb16x16-dante-owner mode=usb pcm=inferno rate=48000 period=64 buffer=1024 tx_lead=128 guard=256 priority=79 mlock=1 rt=1 seconds=0 usb=hw:CARD=UAC2Gadget,DEV=0 usb_period=48 usb_buffer=480 rx_queue=96 rx_slack=96 kp=0.5 ki=0.003 seed_ppm=-13.72 seed_from_file=1 prime_drop=28 capture_drain=1 idle_phase_us=60 usb_channels=32 tie_pitch=1 flow_trace=1 starve_floor=41
+EVENTTRACE started wall=1797056414.932229 t=0
+MONITOR following state=/run/usb-aoip-monitor/state saved=/var/lib/usb-aoip-monitor/state limits=/var/lib/usb16x16-apply/monitor-limits status=/run/usb16x16-dante/monitor.status sets=0 mark="usb16x16 talkback v1"
+MONITOR first state=idle seq=none gen=0 applied=0 refused=0 publishes=0 status_failures=1 limits=defaults reason=""
+USBRETURN following file=/var/lib/usb16x16-dante-candidate/files/2-ret-identity status=/run/usb16x16-dante/usb-return.status capture=32 usb=32
+USBRETURN first state=applied map=0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 clamped=0 reason=- high=16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+DANTETX following file=/var/lib/usb16x16-dante-candidate/files/1-tx-identity status=/run/usb16x16-dante/dante-tx.status playback=32 usb=32
+DANTETX first state=applied map=0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 clamped=0 reason=- direct=16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+THREADS stage=before-open count=6 [1465 owner OTHER/0] [1467 owner OTHER/0] [1468 owner OTHER/0] [1469 owner OTHER/0] [1470 owner OTHER/0] [1471 owner OTHER/0]
+NETOPEN dir=capture period=64 buffer=1024 hw_params_us=251304 state=PREPARED channels=32
+NETOPEN dir=playback period=64 buffer=1024 hw_params_us=61 state=PREPARED channels=32
+NETTHREADS flows_rx=1 flows_tx=1 waited_ms=10
+THREADS stage=after-open count=10 [1465 owner OTHER/0] [1467 owner OTHER/0] [1468 owner OTHER/0] [1469 owner OTHER/0] [1470 owner OTHER/0] [1471 owner OTHER/0] [1472 Inferno main OTHER/0] [1473 Inferno main OTHER/0] [1474 flows RX FIFO/80] [1476 flows TX OTHER/0]
+NETSTART capture=RUNNING playback=RUNNING
+STACK prefaulted kb=64
+THREADS stage=running count=10 [1465 owner FIFO/79] [1467 owner OTHER/0] [1468 owner OTHER/0] [1469 owner OTHER/0] [1470 owner OTHER/0] [1471 owner OTHER/0] [1472 Inferno main OTHER/0] [1473 Inferno main OTHER/0] [1474 flows RX FIFO/80] [1476 flows TX FIFO/81]
+USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=48 buffer=480 playback period=48 buffer=480 rate=48000 host_rate=match host_capture=48000 host_playback=48000 channels=32
+EVENT wall=1797056415.232420 t=0.300 rx_primes=1 (+1)
+EVENT wall=1797056415.232430 t=0.300 rx_idle_discards=816 (+816)
+SERVO wall=1797056415.232432 t=0.300 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+USBLINK usb=open tx=idle rx=idle tx_links=0 rx_primes=1 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=0 tx_prime_found=0 tx_prime_dropped=0 tx_unanchored=0 tx_drained=0 tx_first_block=0 tx_prime_start=0 t=0.300
+THREADS stage=usblink count=10 [1465 owner FIFO/79] [1467 owner OTHER/0] [1468 owner OTHER/0] [1469 owner OTHER/0] [1470 owner OTHER/0] [1471 owner OTHER/0] [1472 Inferno main OTHER/0] [1473 Inferno main OTHER/0] [1474 flows RX FIFO/80] [1476 flows TX FIFO/81]
+EVENT wall=1797056415.332677 t=0.400 rx_idle_discards=5664 (+4848)
+EVENT wall=1797056415.432743 t=0.501 rx_idle_discards=10464 (+4800)
+EVENT wall=1797056415.532806 t=0.601 rx_idle_discards=15264 (+4800)
+EVENT wall=1797056415.632867 t=0.701 rx_idle_discards=20064 (+4800)
+EVENT wall=1797056415.732937 t=0.801 rx_idle_discards=24864 (+4800)
+EVENT wall=1797056415.833006 t=0.901 rx_idle_discards=29664 (+4800)
+EVENT wall=1797056415.933069 t=1.001 rx_idle_discards=34464 (+4800)
+SERVO wall=1797056415.933081 t=1.001 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056416.033139 t=1.101 rx_idle_discards=39264 (+4800)
+EVENT wall=1797056416.133199 t=1.201 rx_idle_discards=44064 (+4800)
+EVENT wall=1797056416.233261 t=1.301 rx_idle_discards=48864 (+4800)
+EVENT wall=1797056416.333329 t=1.401 rx_idle_discards=53664 (+4800)
+EVENT wall=1797056416.433394 t=1.501 rx_idle_discards=58464 (+4800)
+EVENT wall=1797056416.533458 t=1.601 rx_idle_discards=63264 (+4800)
+EVENT wall=1797056416.633525 t=1.701 rx_idle_discards=68112 (+4848)
+EVENT wall=1797056416.733589 t=1.801 rx_idle_discards=72912 (+4800)
+EVENT wall=1797056416.833656 t=1.901 rx_idle_discards=77712 (+4800)
+EVENT wall=1797056416.933750 t=2.002 rx_idle_discards=82512 (+4800)
+SERVO wall=1797056416.933765 t=2.002 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056417.033823 t=2.102 rx_idle_discards=87312 (+4800)
+EVENT wall=1797056417.133856 t=2.202 rx_idle_discards=92112 (+4800)
+EVENT wall=1797056417.233925 t=2.302 rx_idle_discards=96912 (+4800)
+EVENT wall=1797056417.333991 t=2.402 rx_idle_discards=101712 (+4800)
+EVENT wall=1797056417.434059 t=2.502 rx_idle_discards=106512 (+4800)
+EVENT wall=1797056417.534126 t=2.602 rx_idle_discards=111312 (+4800)
+EVENT wall=1797056417.634187 t=2.702 rx_idle_discards=116112 (+4800)
+EVENT wall=1797056417.734250 t=2.802 rx_idle_discards=120912 (+4800)
+EVENT wall=1797056417.834320 t=2.902 rx_idle_discards=125712 (+4800)
+EVENT wall=1797056417.934417 t=3.002 rx_idle_discards=130512 (+4800)
+SERVO wall=1797056417.934423 t=3.002 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056418.034481 t=3.102 rx_idle_discards=135360 (+4848)
+EVENT wall=1797056418.134549 t=3.202 rx_idle_discards=140160 (+4800)
+EVENT wall=1797056418.234610 t=3.302 rx_idle_discards=144960 (+4800)
+EVENT wall=1797056418.334670 t=3.402 rx_idle_discards=149760 (+4800)
+EVENT wall=1797056418.434734 t=3.503 rx_idle_discards=154560 (+4800)
+EVENT wall=1797056418.534795 t=3.603 rx_idle_discards=159360 (+4800)
+EVENT wall=1797056418.634859 t=3.703 rx_idle_discards=164160 (+4800)
+EVENT wall=1797056418.734926 t=3.803 rx_idle_discards=168960 (+4800)
+EVENT wall=1797056418.834990 t=3.903 rx_idle_discards=173760 (+4800)
+EVENT wall=1797056418.935056 t=4.003 rx_idle_discards=178560 (+4800)
+SERVO wall=1797056418.935067 t=4.003 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056419.035125 t=4.103 rx_idle_discards=183360 (+4800)
+EVENT wall=1797056419.135189 t=4.203 rx_idle_discards=188160 (+4800)
+EVENT wall=1797056419.235250 t=4.303 rx_idle_discards=192960 (+4800)
+EVENT wall=1797056419.335315 t=4.403 rx_idle_discards=197760 (+4800)
+EVENT wall=1797056419.435376 t=4.503 rx_idle_discards=202560 (+4800)
+EVENT wall=1797056419.535437 t=4.603 rx_idle_discards=207360 (+4800)
+EVENT wall=1797056419.635468 t=4.703 rx_idle_discards=212160 (+4800)
+EVENT wall=1797056419.735534 t=4.803 rx_idle_discards=217008 (+4848)
+EVENT wall=1797056419.835602 t=4.903 rx_idle_discards=221808 (+4800)
+EVENT wall=1797056419.935652 t=5.003 rx_idle_discards=226608 (+4800)
+SERVO wall=1797056419.935660 t=5.003 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056420.035717 t=5.103 rx_idle_discards=231408 (+4800)
+EVENT wall=1797056420.135779 t=5.204 rx_idle_discards=236208 (+4800)
+EVENT wall=1797056420.235843 t=5.304 rx_idle_discards=241008 (+4800)
+EVENT wall=1797056420.335904 t=5.404 rx_idle_discards=245808 (+4800)
+EVENT wall=1797056420.435973 t=5.504 rx_idle_discards=250608 (+4800)
+[2026-12-12T06:20:20.445005Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x2204, content 000100010000
+[2026-12-12T06:20:20.445020Z ERROR inferno_aoip::device_server::arc_server] whole packet: "272900101bd222040000000100010000"
+EVENT wall=1797056420.536050 t=5.604 rx_idle_discards=255408 (+4800)
+EVENT wall=1797056420.636117 t=5.704 rx_idle_discards=260208 (+4800)
+EVENT wall=1797056420.736182 t=5.804 rx_idle_discards=265008 (+4800)
+EVENT wall=1797056420.836252 t=5.904 rx_idle_discards=269808 (+4800)
+EVENT wall=1797056420.936319 t=6.004 rx_idle_discards=274608 (+4800)
+SERVO wall=1797056420.936336 t=6.004 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056421.036395 t=6.104 rx_idle_discards=279408 (+4800)
+[2026-12-12T06:20:21.071662Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x2204, content 000100010000
+[2026-12-12T06:20:21.071673Z ERROR inferno_aoip::device_server::arc_server] whole packet: "272900101bd422040000000100010000"
+EVENT wall=1797056421.136470 t=6.204 rx_idle_discards=284256 (+4848)
+EVENT wall=1797056421.236537 t=6.304 rx_idle_discards=289056 (+4800)
+[2026-12-12T06:20:21.236625Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x00, content 
+[2026-12-12T06:20:21.236633Z ERROR inferno_aoip::device_server::arc_server] whole packet: "2729000a719700000000"
+EVENT wall=1797056421.336606 t=6.404 rx_idle_discards=293856 (+4800)
+EVENT wall=1797056421.436674 t=6.504 rx_idle_discards=298656 (+4800)
+EVENT wall=1797056421.536741 t=6.605 rx_idle_discards=303456 (+4800)
+EVENT wall=1797056421.636808 t=6.705 rx_idle_discards=308256 (+4800)
+EVENT wall=1797056421.736879 t=6.805 rx_idle_discards=313056 (+4800)
+EVENT wall=1797056421.836946 t=6.905 rx_idle_discards=317856 (+4800)
+EVENT wall=1797056421.937014 t=7.005 rx_idle_discards=322656 (+4800)
+SERVO wall=1797056421.937029 t=7.005 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056422.037088 t=7.105 rx_idle_discards=327456 (+4800)
+EVENT wall=1797056422.137156 t=7.205 rx_idle_discards=332256 (+4800)
+EVENT wall=1797056422.237223 t=7.305 rx_idle_discards=337056 (+4800)
+EVENT wall=1797056422.337293 t=7.405 rx_idle_discards=341856 (+4800)
+EVENT wall=1797056422.437362 t=7.505 rx_idle_discards=346656 (+4800)
+EVENT wall=1797056422.537431 t=7.605 rx_idle_discards=351456 (+4800)
+EVENT wall=1797056422.637469 t=7.705 rx_idle_discards=356304 (+4848)
+EVENT wall=1797056422.737540 t=7.805 rx_idle_discards=361104 (+4800)
+EVENT wall=1797056422.837612 t=7.905 rx_idle_discards=365904 (+4800)
+EVENT wall=1797056422.937681 t=8.005 rx_idle_discards=370704 (+4800)
+SERVO wall=1797056422.937694 t=8.005 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056423.037752 t=8.106 rx_idle_discards=375504 (+4800)
+EVENT wall=1797056423.137819 t=8.206 rx_idle_discards=380304 (+4800)
+EVENT wall=1797056423.237855 t=8.306 rx_idle_discards=385104 (+4800)
+EVENT wall=1797056423.337921 t=8.406 rx_idle_discards=389904 (+4800)
+EVENT wall=1797056423.437993 t=8.506 rx_idle_discards=394704 (+4800)
+EVENT wall=1797056423.538062 t=8.606 rx_idle_discards=399504 (+4800)
+EVENT wall=1797056423.638126 t=8.706 rx_idle_discards=404304 (+4800)
+EVENT wall=1797056423.738191 t=8.806 rx_idle_discards=409104 (+4800)
+EVENT wall=1797056423.838260 t=8.906 rx_idle_discards=413904 (+4800)
+EVENT wall=1797056423.938330 t=9.006 rx_idle_discards=418704 (+4800)
+SERVO wall=1797056423.938373 t=9.006 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056424.038429 t=9.106 rx_idle_discards=423504 (+4800)
+EVENT wall=1797056424.138498 t=9.206 rx_idle_discards=428352 (+4848)
+EVENT wall=1797056424.238564 t=9.306 rx_idle_discards=433152 (+4800)
+EVENT wall=1797056424.338632 t=9.406 rx_idle_discards=437952 (+4800)
+EVENT wall=1797056424.438677 t=9.506 rx_idle_discards=442752 (+4800)
+EVENT wall=1797056424.538742 t=9.607 rx_idle_discards=447552 (+4800)
+EVENT wall=1797056424.638808 t=9.707 rx_idle_discards=452352 (+4800)
+EVENT wall=1797056424.738878 t=9.807 rx_idle_discards=457152 (+4800)
+EVENT wall=1797056424.838948 t=9.907 rx_idle_discards=461952 (+4800)
+EVENT wall=1797056424.939012 t=10.007 rx_idle_discards=466752 (+4800)
+SERVO wall=1797056424.939025 t=10.007 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+OWNER t=10.0 wakes=9741 gap_us_max=1019 tx_depth=74..81 rx_avail_max=55 tx_frames=467702 rx_frames=467575 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=467318 offset_mismatches=0 net_errors=0
+USB t=10.0 usb=open tx=idle rx=idle tx_mean=0.0 rx_mean=0.0 rx_depth=96..96 pitch_c=1000000 pitch_p=1000000 tx_i=0.00 rx_i=0.00 usb_tx=0 usb_rx=48 tx_links=0 tx_reprimes=0 rx_primes=1 rx_overflow=0 rx_idle_discards=466752 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=0,0 back_peak=0,0 out_holes=0/0 back_holes=0/0
+EVENT wall=1797056425.039091 t=10.107 rx_idle_discards=471552 (+4800)
+[2026-12-12T06:20:25.056328Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x2204, content 000100010000
+[2026-12-12T06:20:25.056339Z ERROR inferno_aoip::device_server::arc_server] whole packet: "272900101bd822040000000100010000"
+EVENT wall=1797056425.139159 t=10.207 rx_idle_discards=476352 (+4800)
+EVENT wall=1797056425.239223 t=10.307 rx_idle_discards=481152 (+4800)
+EVENT wall=1797056425.339293 t=10.407 rx_idle_discards=485952 (+4800)
+EVENT wall=1797056425.439358 t=10.507 rx_idle_discards=490752 (+4800)
+EVENT wall=1797056425.539428 t=10.607 rx_idle_discards=495552 (+4800)
+EVENT wall=1797056425.639469 t=10.707 rx_idle_discards=500400 (+4848)
+EVENT wall=1797056425.739538 t=10.807 rx_idle_discards=505200 (+4800)
+EVENT wall=1797056425.839607 t=10.907 rx_idle_discards=510000 (+4800)
+EVENT wall=1797056425.939679 t=11.007 rx_idle_discards=514800 (+4800)
+SERVO wall=1797056425.939691 t=11.007 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056426.039749 t=11.108 rx_idle_discards=519600 (+4800)
+EVENT wall=1797056426.139815 t=11.208 rx_idle_discards=524400 (+4800)
+EVENT wall=1797056426.239885 t=11.308 rx_idle_discards=529200 (+4800)
+EVENT wall=1797056426.339953 t=11.408 rx_idle_discards=534000 (+4800)
+EVENT wall=1797056426.440017 t=11.508 rx_idle_discards=538800 (+4800)
+EVENT wall=1797056426.540086 t=11.608 rx_idle_discards=543600 (+4800)
+EVENT wall=1797056426.640153 t=11.708 rx_idle_discards=548400 (+4800)
+EVENT wall=1797056426.740222 t=11.808 rx_idle_discards=553200 (+4800)
+EVENT wall=1797056426.840293 t=11.908 rx_idle_discards=558000 (+4800)
+EVENT wall=1797056426.940359 t=12.008 rx_idle_discards=562800 (+4800)
+SERVO wall=1797056426.940369 t=12.008 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056427.040429 t=12.108 rx_idle_discards=567600 (+4800)
+EVENT wall=1797056427.140469 t=12.208 rx_idle_discards=572448 (+4848)
+EVENT wall=1797056427.240537 t=12.308 rx_idle_discards=577248 (+4800)
+EVENT wall=1797056427.340603 t=12.408 rx_idle_discards=582048 (+4800)
+EVENT wall=1797056427.440670 t=12.508 rx_idle_discards=586848 (+4800)
+EVENT wall=1797056427.540735 t=12.609 rx_idle_discards=591648 (+4800)
+EVENT wall=1797056427.640799 t=12.709 rx_idle_discards=596448 (+4800)
+EVENT wall=1797056427.740873 t=12.809 rx_idle_discards=601248 (+4800)
+EVENT wall=1797056427.840945 t=12.909 rx_idle_discards=606048 (+4800)
+EVENT wall=1797056427.940982 t=13.009 rx_idle_discards=610848 (+4800)
+SERVO wall=1797056427.941004 t=13.009 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056428.041063 t=13.109 rx_idle_discards=615648 (+4800)
+EVENT wall=1797056428.141129 t=13.209 rx_idle_discards=620448 (+4800)
+EVENT wall=1797056428.241196 t=13.309 rx_idle_discards=625248 (+4800)
+EVENT wall=1797056428.341266 t=13.409 rx_idle_discards=630048 (+4800)
+EVENT wall=1797056428.441332 t=13.509 rx_idle_discards=634848 (+4800)
+EVENT wall=1797056428.541399 t=13.609 rx_idle_discards=639648 (+4800)
+EVENT wall=1797056428.641468 t=13.709 rx_idle_discards=644448 (+4800)
+[2026-12-12T06:20:28.651748Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x00, content 
+[2026-12-12T06:20:28.651759Z ERROR inferno_aoip::device_server::arc_server] whole packet: "2729000a71a500000000"
+EVENT wall=1797056428.741537 t=13.809 rx_idle_discards=649296 (+4848)
+EVENT wall=1797056428.841616 t=13.909 rx_idle_discards=654096 (+4800)
+EVENT wall=1797056428.941653 t=14.009 rx_idle_discards=658896 (+4800)
+SERVO wall=1797056428.941676 t=14.009 pitch_c=1000000 pitch_p=1000000 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+EVENT wall=1797056429.041735 t=14.110 rx_idle_discards=663696 (+4800)
+EVENT wall=1797056429.141805 t=14.210 rx_idle_discards=668496 (+4800)
+EVENT wall=1797056429.241854 t=14.310 rx_idle_discards=673296 (+4800)
+EVENT wall=1797056429.341924 t=14.410 rx_idle_discards=678096 (+4800)
+EVENT wall=1797056429.442000 t=14.510 rx_idle_discards=682896 (+4800)
+EVENT wall=1797056429.542073 t=14.610 rx_idle_discards=687696 (+4800)
+EVENT wall=1797056429.642143 t=14.710 rx_idle_discards=692496 (+4800)
+EVENT wall=1797056429.742214 t=14.810 rx_idle_discards=697296 (+4800)
+EVENT wall=1797056429.842285 t=14.910 rx_idle_discards=702096 (+4800)
+EVENT wall=1797056429.942342 t=15.010 tx_links=1 (+1)
+EVENT wall=1797056429.942356 t=15.010 rx_idle_discards=703632 (+1536)
+SERVO wall=1797056429.942358 t=15.010 pitch_c=1000014 pitch_p=1000014 tx_mean=0.000 rx_mean=0.000 tx_i=0.000 rx_i=0.000
+FLOWTRACE dir=out kind=armed t=14.967235 wall=1797056429.899463 since_prime_ms=0.000 frames=48 depth=80 interval_us=0 count=48
+FLOWTRACE dir=out kind=prime t=14.967795 wall=1797056429.900024 since_prime_ms=0.560 frames=48 depth=101 interval_us=560 count=96
+FLOWTRACE dir=back kind=flowing t=14.942235 wall=1797056429.874463 since_flow_ms=0.000 frames=24 queue=72 interval_us=0 count=96
+USBLINK usb=open tx=flow rx=flow tx_links=1 rx_primes=1 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=48 tx_prime_found=101 tx_prime_dropped=28 tx_unanchored=0 tx_drained=0 tx_first_block=48 tx_prime_start=48 t=15.010
+THREADS stage=usblink count=10 [1465 owner FIFO/79] [1467 owner OTHER/0] [1468 owner OTHER/0] [1469 owner OTHER/0] [1470 owner OTHER/0] [1471 owner OTHER/0] [1472 Inferno main OTHER/0] [1473 Inferno main OTHER/0] [1474 flows RX FIFO/80] [1476 flows TX FIFO/81]
+SERVO wall=1797056430.943080 t=16.011 pitch_c=1000021 pitch_p=1000021 tx_mean=121.000 rx_mean=117.000 tx_i=-13.762 rx_i=13.762
+FLOWTRACE dir=out kind=block_frames t=16.139813 wall=1797056431.072041 since_prime_ms=1172.017 frames=49 depth=72 interval_us=1000 count=56353
+SERVO wall=1797056431.943677 t=17.011 pitch_c=1000021 pitch_p=1000021 tx_mean=120.464 rx_mean=117.296 tx_i=-13.805 rx_i=13.805
+FLOWTRACE dir=out kind=block_frames t=17.163828 wall=1797056432.096056 since_prime_ms=2196.032 frames=49 depth=72 interval_us=999 count=105506
+SERVO wall=1797056432.944247 t=18.012 pitch_c=1000021 pitch_p=1000021 tx_mean=121.000 rx_mean=117.000 tx_i=-13.847 rx_i=13.847
+FLOWTRACE dir=out kind=block_frames t=18.187843 wall=1797056433.120071 since_prime_ms=3220.047 frames=49 depth=73 interval_us=999 count=154659
+SERVO wall=1797056433.944846 t=19.013 pitch_c=1000021 pitch_p=1000021 tx_mean=121.000 rx_mean=117.000 tx_i=-13.889 rx_i=13.889
+FLOWTRACE dir=out kind=block_frames t=19.211858 wall=1797056434.144086 since_prime_ms=4244.062 frames=49 depth=73 interval_us=999 count=203812
+SERVO wall=1797056434.945456 t=20.013 pitch_c=1000021 pitch_p=1000021 tx_mean=121.000 rx_mean=116.800 tx_i=-13.931 rx_i=13.931
+OWNER t=20.0 wakes=10007 gap_us_max=1015 tx_depth=72..101 rx_avail_max=49 tx_frames=480312 rx_frames=480319 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=947637 offset_mismatches=0 net_errors=0
+USB t=20.0 usb=open tx=flow rx=flow tx_mean=121.0 rx_mean=116.8 rx_depth=68..96 pitch_c=1000021 pitch_p=1000021 tx_i=-13.93 rx_i=13.93 usb_tx=242184 usb_rx=243487 tx_links=1 tx_reprimes=0 rx_primes=1 rx_overflow=0 rx_idle_discards=703632 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838859 back_peak=2097152,838859 out_holes=1/542 back_holes=0/0
+FLOWTRACE dir=out kind=block_frames t=20.235873 wall=1797056435.168101 since_prime_ms=5268.077 frames=49 depth=73 interval_us=999 count=252965
+SERVO wall=1797056435.946026 t=21.014 pitch_c=1000021 pitch_p=1000021 tx_mean=121.442 rx_mean=116.054 tx_i=-13.971 rx_i=13.971
+[2026-12-12T06:20:36.068471Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x00, content 
+[2026-12-12T06:20:36.068486Z ERROR inferno_aoip::device_server::arc_server] whole packet: "2729000a71ac00000000"
+FLOWTRACE dir=out kind=block_frames t=21.259905 wall=1797056436.192133 since_prime_ms=6292.109 frames=43 depth=73 interval_us=1016 count=302112
+SERVO wall=1797056436.946614 t=22.014 pitch_c=1000021 pitch_p=1000021 tx_mean=122.000 rx_mean=116.000 tx_i=-14.010 rx_i=14.010
+FLOWTRACE dir=out kind=block_frames t=22.283780 wall=1797056437.216009 since_prime_ms=7315.985 frames=49 depth=73 interval_us=1000 count=351265
+SERVO wall=1797056437.947236 t=23.015 pitch_c=1000021 pitch_p=1000021 tx_mean=122.000 rx_mean=115.960 tx_i=-14.049 rx_i=14.049
+[2026-12-12T06:20:38.055934Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x2204, content 000100010000
+[2026-12-12T06:20:38.055948Z ERROR inferno_aoip::device_server::arc_server] whole packet: "272900101bfe22040000000100010000"
+FLOWTRACE dir=out kind=block_frames t=23.307793 wall=1797056438.240022 since_prime_ms=8339.998 frames=49 depth=74 interval_us=999 count=400418
+[2026-12-12T06:20:38.684789Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x2204, content 000100010000
+[2026-12-12T06:20:38.684802Z ERROR inferno_aoip::device_server::arc_server] whole packet: "272900101c0522040000000100010000"
+SERVO wall=1797056438.947825 t=24.016 pitch_c=1000021 pitch_p=1000021 tx_mean=122.000 rx_mean=115.676 tx_i=-14.087 rx_i=14.087
+FLOWTRACE dir=out kind=block_frames t=24.331809 wall=1797056439.264037 since_prime_ms=9364.013 frames=49 depth=74 interval_us=999 count=449571
+SERVO wall=1797056439.948416 t=25.016 pitch_c=1000020 pitch_p=1000020 tx_mean=122.382 rx_mean=115.000 tx_i=-14.124 rx_i=14.124
+FLOWTRACE dir=out kind=block_frames t=25.355824 wall=1797056440.288053 since_prime_ms=10388.029 frames=49 depth=74 interval_us=1000 count=498724
+SERVO wall=1797056440.948991 t=26.017 pitch_c=1000020 pitch_p=1000020 tx_mean=123.000 rx_mean=115.000 tx_i=-14.160 rx_i=14.160
+FLOWTRACE dir=out kind=block_frames t=26.379839 wall=1797056441.312067 since_prime_ms=11412.043 frames=49 depth=75 interval_us=998 count=547877
+SERVO wall=1797056441.949548 t=27.017 pitch_c=1000020 pitch_p=1000020 tx_mean=123.000 rx_mean=115.000 tx_i=-14.196 rx_i=14.196
+FLOWTRACE dir=out kind=block_frames t=27.403871 wall=1797056442.336099 since_prime_ms=12436.075 frames=43 depth=74 interval_us=1016 count=597024
+[2026-12-12T06:20:42.669401Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x2204, content 000100010000
+[2026-12-12T06:20:42.669415Z ERROR inferno_aoip::device_server::arc_server] whole packet: "272900101c1722040000000100010000"
+SERVO wall=1797056442.950046 t=28.018 pitch_c=1000020 pitch_p=1000020 tx_mean=123.000 rx_mean=114.706 tx_i=-14.232 rx_i=14.232
+EVENT wall=1797056443.450318 t=28.518 rx_primes=2 (+1)
+EVENT wall=1797056443.450333 t=28.518 rx_overflow=63 (+63)
+EVENT wall=1797056443.450335 t=28.518 rx_idle_discards=707184 (+3552)
+FLOWTRACE dir=out kind=wait_short t=28.426762 wall=1797056443.358990 since_prime_ms=13458.967 frames=0 depth=74 interval_us=1017 count=646080
+FLOWTRACE dir=out kind=wait_short t=28.427452 wall=1797056443.359680 since_prime_ms=13459.656 frames=0 depth=41 interval_us=1707 count=646080
+FLOWTRACE dir=out kind=idle_starved t=28.427504 wall=1797056443.359732 since_prime_ms=13459.708 frames=0 depth=39 interval_us=1759 count=646080
+FLOWTRACE dir=back kind=pull_early t=28.427504 wall=1797056443.359732 since_flow_ms=13485.269 frames=6 queue=112 interval_us=51 count=647435
+FLOWTRACE dir=back kind=pull_early t=28.427806 wall=1797056443.360035 since_flow_ms=13485.571 frames=12 queue=102 interval_us=302 count=647437
+FLOWTRACE dir=back kind=pull_late t=28.441806 wall=1797056443.374035 since_flow_ms=13499.571 frames=24 queue=168 interval_us=2998 count=648037
+FLOWTRACE dir=back kind=stop_slack t=28.442806 wall=1797056443.375035 since_flow_ms=13500.571 frames=0 queue=192 interval_us=999 count=648061
+USBLINK usb=open tx=idle rx=idle tx_links=1 rx_primes=2 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=48 tx_prime_found=101 tx_prime_dropped=28 tx_unanchored=0 tx_drained=42 tx_first_block=48 tx_prime_start=48 t=28.518
+THREADS stage=usblink count=10 [1465 owner FIFO/79] [1467 owner OTHER/0] [1468 owner OTHER/0] [1469 owner OTHER/0] [1470 owner OTHER/0] [1471 owner OTHER/0] [1472 Inferno main OTHER/0] [1473 Inferno main OTHER/0] [1474 flows RX FIFO/80] [1476 flows TX FIFO/81]
+[2026-12-12T06:20:43.484778Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x00, content 
+[2026-12-12T06:20:43.484790Z ERROR inferno_aoip::device_server::arc_server] whole packet: "2729000a71b700000000"
+EVENT wall=1797056443.550566 t=28.618 rx_idle_discards=711984 (+4800)
+EVENT wall=1797056443.650636 t=28.718 rx_idle_discards=716784 (+4800)
+EVENT wall=1797056443.750702 t=28.818 rx_idle_discards=721584 (+4800)
+EVENT wall=1797056443.850769 t=28.919 rx_idle_discards=726384 (+4800)
+EVENT wall=1797056443.950840 t=29.019 rx_idle_discards=731184 (+4800)
+SERVO wall=1797056443.950850 t=29.019 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056444.050909 t=29.119 rx_idle_discards=735984 (+4800)
+EVENT wall=1797056444.150975 t=29.219 rx_idle_discards=740784 (+4800)
+EVENT wall=1797056444.251042 t=29.319 rx_idle_discards=745632 (+4848)
+EVENT wall=1797056444.351107 t=29.419 rx_idle_discards=750432 (+4800)
+EVENT wall=1797056444.451170 t=29.519 rx_idle_discards=755232 (+4800)
+EVENT wall=1797056444.551239 t=29.619 rx_idle_discards=760032 (+4800)
+EVENT wall=1797056444.651302 t=29.719 rx_idle_discards=764832 (+4800)
+EVENT wall=1797056444.751367 t=29.819 rx_idle_discards=769632 (+4800)
+EVENT wall=1797056444.851438 t=29.919 rx_idle_discards=774432 (+4800)
+EVENT wall=1797056444.951503 t=30.019 rx_idle_discards=779232 (+4800)
+SERVO wall=1797056444.951510 t=30.019 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+OWNER t=30.0 wakes=10008 gap_us_max=1017 tx_depth=39..113 rx_avail_max=49 tx_frames=480292 rx_frames=480285 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=1427922 offset_mismatches=0 net_errors=0
+USB t=30.0 usb=open tx=idle rx=idle tx_mean=123.3 rx_mean=114.1 rx_depth=66..192 pitch_c=1000000 pitch_p=1000000 tx_i=-14.27 rx_i=14.27 usb_tx=646004 usb_rx=648061 tx_links=1 tx_reprimes=0 rx_primes=2 rx_overflow=63 rx_idle_discards=779232 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838861 back_peak=2097152,838861 out_holes=1/542 back_holes=0/0
+EVENT wall=1797056445.051579 t=30.119 rx_idle_discards=784032 (+4800)
+EVENT wall=1797056445.151649 t=30.219 rx_idle_discards=788832 (+4800)
+EVENT wall=1797056445.251713 t=30.319 rx_idle_discards=793632 (+4800)
+EVENT wall=1797056445.351776 t=30.420 rx_idle_discards=798432 (+4800)
+EVENT wall=1797056445.451843 t=30.520 rx_idle_discards=803232 (+4800)
+EVENT wall=1797056445.551906 t=30.620 rx_idle_discards=808032 (+4800)
+EVENT wall=1797056445.651978 t=30.720 rx_idle_discards=812832 (+4800)
+EVENT wall=1797056445.752053 t=30.820 rx_idle_discards=817680 (+4848)
+EVENT wall=1797056445.852123 t=30.920 rx_idle_discards=822480 (+4800)
+EVENT wall=1797056445.952191 t=31.020 rx_idle_discards=827280 (+4800)
+SERVO wall=1797056445.952204 t=31.020 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056446.052264 t=31.120 rx_idle_discards=832080 (+4800)
+EVENT wall=1797056446.152318 t=31.220 rx_idle_discards=836880 (+4800)
+EVENT wall=1797056446.252385 t=31.320 rx_idle_discards=841680 (+4800)
+EVENT wall=1797056446.352450 t=31.420 rx_idle_discards=846480 (+4800)
+EVENT wall=1797056446.452516 t=31.520 rx_idle_discards=851280 (+4800)
+EVENT wall=1797056446.552578 t=31.620 rx_idle_discards=856080 (+4800)
+EVENT wall=1797056446.652640 t=31.720 rx_idle_discards=860880 (+4800)
+EVENT wall=1797056446.752709 t=31.820 rx_idle_discards=865680 (+4800)
+EVENT wall=1797056446.852776 t=31.921 rx_idle_discards=870480 (+4800)
+EVENT wall=1797056446.952842 t=32.021 rx_idle_discards=875280 (+4800)
+SERVO wall=1797056446.952856 t=32.021 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056447.052915 t=32.121 rx_idle_discards=880080 (+4800)
+EVENT wall=1797056447.152979 t=32.221 rx_idle_discards=884880 (+4800)
+EVENT wall=1797056447.253042 t=32.321 rx_idle_discards=889728 (+4848)
+EVENT wall=1797056447.353108 t=32.421 rx_idle_discards=894528 (+4800)
+EVENT wall=1797056447.453169 t=32.521 rx_idle_discards=899328 (+4800)
+EVENT wall=1797056447.553233 t=32.621 rx_idle_discards=904128 (+4800)
+EVENT wall=1797056447.653300 t=32.721 rx_idle_discards=908928 (+4800)
+EVENT wall=1797056447.753365 t=32.821 rx_idle_discards=913728 (+4800)
+EVENT wall=1797056447.853428 t=32.921 rx_idle_discards=918528 (+4800)
+EVENT wall=1797056447.953498 t=33.021 rx_idle_discards=923328 (+4800)
+SERVO wall=1797056447.953506 t=33.021 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056448.053564 t=33.121 rx_idle_discards=928128 (+4800)
+EVENT wall=1797056448.153627 t=33.221 rx_idle_discards=932928 (+4800)
+EVENT wall=1797056448.253698 t=33.321 rx_idle_discards=937728 (+4800)
+EVENT wall=1797056448.353740 t=33.422 rx_idle_discards=942528 (+4800)
+EVENT wall=1797056448.453806 t=33.522 rx_idle_discards=947328 (+4800)
+EVENT wall=1797056448.553854 t=33.622 rx_idle_discards=952128 (+4800)
+EVENT wall=1797056448.653918 t=33.722 rx_idle_discards=956928 (+4800)
+EVENT wall=1797056448.753979 t=33.822 rx_idle_discards=961728 (+4800)
+EVENT wall=1797056448.854050 t=33.922 rx_idle_discards=966576 (+4848)
+EVENT wall=1797056448.954120 t=34.022 rx_idle_discards=971376 (+4800)
+SERVO wall=1797056448.954139 t=34.022 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056449.054200 t=34.122 rx_idle_discards=976176 (+4800)
+EVENT wall=1797056449.154270 t=34.222 rx_idle_discards=980976 (+4800)
+EVENT wall=1797056449.254317 t=34.322 rx_idle_discards=985776 (+4800)
+EVENT wall=1797056449.354385 t=34.422 rx_idle_discards=990576 (+4800)
+EVENT wall=1797056449.454453 t=34.522 rx_idle_discards=995376 (+4800)
+EVENT wall=1797056449.554516 t=34.622 rx_idle_discards=1000176 (+4800)
+EVENT wall=1797056449.654582 t=34.722 rx_idle_discards=1004976 (+4800)
+EVENT wall=1797056449.754651 t=34.822 rx_idle_discards=1009776 (+4800)
+EVENT wall=1797056449.854717 t=34.922 rx_idle_discards=1014576 (+4800)
+EVENT wall=1797056449.954785 t=35.023 rx_idle_discards=1019376 (+4800)
+SERVO wall=1797056449.954799 t=35.023 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056450.054858 t=35.123 rx_idle_discards=1024176 (+4800)
+EVENT wall=1797056450.154924 t=35.223 rx_idle_discards=1028976 (+4800)
+EVENT wall=1797056450.254987 t=35.323 rx_idle_discards=1033776 (+4800)
+EVENT wall=1797056450.355055 t=35.423 rx_idle_discards=1038624 (+4848)
+EVENT wall=1797056450.455118 t=35.523 rx_idle_discards=1043424 (+4800)
+EVENT wall=1797056450.555181 t=35.623 rx_idle_discards=1048224 (+4800)
+EVENT wall=1797056450.655248 t=35.723 rx_idle_discards=1053024 (+4800)
+EVENT wall=1797056450.755313 t=35.823 rx_idle_discards=1057824 (+4800)
+EVENT wall=1797056450.855378 t=35.923 rx_idle_discards=1062624 (+4800)
+[2026-12-12T06:20:50.903233Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x00, content 
+[2026-12-12T06:20:50.903245Z ERROR inferno_aoip::device_server::arc_server] whole packet: "2729000a71bc00000000"
+EVENT wall=1797056450.955446 t=36.023 rx_idle_discards=1067424 (+4800)
+SERVO wall=1797056450.955454 t=36.023 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056451.055513 t=36.123 rx_idle_discards=1072224 (+4800)
+EVENT wall=1797056451.155576 t=36.223 rx_idle_discards=1077024 (+4800)
+EVENT wall=1797056451.255641 t=36.323 rx_idle_discards=1081824 (+4800)
+EVENT wall=1797056451.355707 t=36.423 rx_idle_discards=1086624 (+4800)
+EVENT wall=1797056451.455779 t=36.524 rx_idle_discards=1091424 (+4800)
+EVENT wall=1797056451.555855 t=36.624 rx_idle_discards=1096224 (+4800)
+EVENT wall=1797056451.655917 t=36.724 rx_idle_discards=1101024 (+4800)
+EVENT wall=1797056451.755985 t=36.824 rx_idle_discards=1105824 (+4800)
+EVENT wall=1797056451.856054 t=36.924 rx_idle_discards=1110672 (+4848)
+EVENT wall=1797056451.956118 t=37.024 rx_idle_discards=1115472 (+4800)
+SERVO wall=1797056451.956126 t=37.024 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056452.056186 t=37.124 rx_idle_discards=1120272 (+4800)
+EVENT wall=1797056452.156254 t=37.224 rx_idle_discards=1125072 (+4800)
+EVENT wall=1797056452.256316 t=37.324 rx_idle_discards=1129872 (+4800)
+EVENT wall=1797056452.356380 t=37.424 rx_idle_discards=1134672 (+4800)
+EVENT wall=1797056452.456449 t=37.524 rx_idle_discards=1139472 (+4800)
+EVENT wall=1797056452.556512 t=37.624 rx_idle_discards=1144272 (+4800)
+EVENT wall=1797056452.656574 t=37.724 rx_idle_discards=1149072 (+4800)
+EVENT wall=1797056452.756642 t=37.824 rx_idle_discards=1153872 (+4800)
+EVENT wall=1797056452.856709 t=37.924 rx_idle_discards=1158672 (+4800)
+EVENT wall=1797056452.956779 t=38.025 rx_idle_discards=1163472 (+4800)
+SERVO wall=1797056452.956793 t=38.025 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056453.056853 t=38.125 rx_idle_discards=1168272 (+4800)
+EVENT wall=1797056453.156916 t=38.225 rx_idle_discards=1173072 (+4800)
+EVENT wall=1797056453.256978 t=38.325 rx_idle_discards=1177872 (+4800)
+EVENT wall=1797056453.357048 t=38.425 rx_idle_discards=1182720 (+4848)
+EVENT wall=1797056453.457109 t=38.525 rx_idle_discards=1187520 (+4800)
+EVENT wall=1797056453.557171 t=38.625 rx_idle_discards=1192320 (+4800)
+EVENT wall=1797056453.657238 t=38.725 rx_idle_discards=1197120 (+4800)
+EVENT wall=1797056453.757303 t=38.825 rx_idle_discards=1201920 (+4800)
+EVENT wall=1797056453.857368 t=38.925 rx_idle_discards=1206720 (+4800)
+EVENT wall=1797056453.957437 t=39.025 rx_idle_discards=1211520 (+4800)
+SERVO wall=1797056453.957445 t=39.025 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+EVENT wall=1797056454.057504 t=39.125 rx_idle_discards=1216320 (+4800)
+EVENT wall=1797056454.157567 t=39.225 rx_idle_discards=1221120 (+4800)
+EVENT wall=1797056454.257635 t=39.325 rx_idle_discards=1225920 (+4800)
+EVENT wall=1797056454.357700 t=39.425 rx_idle_discards=1230720 (+4800)
+EVENT wall=1797056454.457762 t=39.526 rx_idle_discards=1235520 (+4800)
+EVENT wall=1797056454.557834 t=39.626 rx_idle_discards=1240320 (+4800)
+EVENT wall=1797056454.657912 t=39.726 rx_idle_discards=1245120 (+4800)
+EVENT wall=1797056454.757985 t=39.826 rx_idle_discards=1249920 (+4800)
+EVENT wall=1797056454.858056 t=39.926 rx_idle_discards=1254768 (+4848)
+EVENT wall=1797056454.958120 t=40.026 rx_idle_discards=1259568 (+4800)
+SERVO wall=1797056454.958129 t=40.026 pitch_c=1000000 pitch_p=1000000 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+OWNER t=40.0 wakes=10007 gap_us_max=1019 tx_depth=78..81 rx_avail_max=49 tx_frames=480336 rx_frames=480336 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=1908258 offset_mismatches=0 net_errors=0
+USB t=40.0 usb=open tx=idle rx=idle tx_mean=123.3 rx_mean=114.1 rx_depth=96..96 pitch_c=1000000 pitch_p=1000000 tx_i=-14.27 rx_i=14.27 usb_tx=646004 usb_rx=648061 tx_links=1 tx_reprimes=0 rx_primes=2 rx_overflow=63 rx_idle_discards=1259568 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=0,0 back_peak=0,0 out_holes=1/542 back_holes=0/0
+EVENT wall=1797056455.058197 t=40.126 rx_idle_discards=1264368 (+4800)
+EVENT wall=1797056455.158266 t=40.226 rx_idle_discards=1269168 (+4800)
+EVENT wall=1797056455.258328 t=40.326 tx_links=2 (+1)
+EVENT wall=1797056455.258338 t=40.326 rx_idle_discards=1272624 (+3456)
+FLOWTRACE dir=out kind=armed t=40.323806 wall=1797056455.256034 since_prime_ms=0.000 frames=48 depth=80 interval_us=0 count=48
+FLOWTRACE dir=out kind=block_early t=40.324171 wall=1797056455.256399 since_prime_ms=0.365 frames=48 depth=110 interval_us=365 count=96
+FLOWTRACE dir=out kind=prime t=40.324171 wall=1797056455.256399 since_prime_ms=0.365 frames=48 depth=110 interval_us=365 count=96
+FLOWTRACE dir=back kind=flowing t=40.298806 wall=1797056455.231034 since_flow_ms=0.000 frames=36 queue=60 interval_us=0 count=96
+FLOWTRACE dir=back kind=pull_early t=40.324171 wall=1797056455.256399 since_flow_ms=25.365 frames=18 queue=90 interval_us=365 count=1344
+USBLINK usb=open tx=flow rx=flow tx_links=2 rx_primes=2 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=48 tx_prime_found=110 tx_prime_dropped=28 tx_unanchored=0 tx_drained=42 tx_first_block=48 tx_prime_start=48 t=40.326
+THREADS stage=usblink count=10 [1465 owner FIFO/79] [1467 owner OTHER/0] [1468 owner OTHER/0] [1469 owner OTHER/0] [1470 owner OTHER/0] [1471 owner OTHER/0] [1472 Inferno main OTHER/0] [1473 Inferno main OTHER/0] [1474 flows RX FIFO/80] [1476 flows TX FIFO/81]
+SERVO wall=1797056455.958870 t=41.027 pitch_c=1000014 pitch_p=1000014 tx_mean=123.311 rx_mean=114.138 tx_i=-14.266 rx_i=14.266
+FLOWTRACE dir=out kind=block_frames t=41.699191 wall=1797056456.631419 since_prime_ms=1375.020 frames=49 depth=81 interval_us=999 count=66097
+SERVO wall=1797056456.959435 t=42.027 pitch_c=1000017 pitch_p=1000017 tx_mean=130.000 rx_mean=108.000 tx_i=-14.281 rx_i=14.281
+FLOWTRACE dir=out kind=block_frames t=42.870209 wall=1797056457.802437 since_prime_ms=2546.038 frames=49 depth=81 interval_us=1000 count=122306
+SERVO wall=1797056457.960001 t=43.028 pitch_c=1000017 pitch_p=1000017 tx_mean=129.764 rx_mean=108.168 tx_i=-14.297 rx_i=14.297
+[2026-12-12T06:20:58.321553Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x00, content 
+[2026-12-12T06:20:58.321575Z ERROR inferno_aoip::device_server::arc_server] whole packet: "2729000a71c200000000"
+SERVO wall=1797056458.960620 t=44.028 pitch_c=1000017 pitch_p=1000017 tx_mean=130.000 rx_mean=108.000 tx_i=-14.312 rx_i=14.312
+FLOWTRACE dir=out kind=block_frames t=44.040226 wall=1797056458.972454 since_prime_ms=3716.055 frames=49 depth=82 interval_us=1000 count=178467
+SERVO wall=1797056459.961202 t=45.029 pitch_c=1000017 pitch_p=1000017 tx_mean=130.000 rx_mean=108.000 tx_i=-14.327 rx_i=14.327
+FLOWTRACE dir=out kind=block_frames t=45.210243 wall=1797056460.142471 since_prime_ms=4886.072 frames=49 depth=82 interval_us=999 count=234628
+SERVO wall=1797056460.961794 t=46.030 pitch_c=1000017 pitch_p=1000017 tx_mean=130.000 rx_mean=108.000 tx_i=-14.342 rx_i=14.342
+FLOWTRACE dir=out kind=block_frames t=46.380262 wall=1797056461.312490 since_prime_ms=6056.091 frames=49 depth=82 interval_us=1001 count=290789
+SERVO wall=1797056461.962376 t=47.030 pitch_c=1000017 pitch_p=1000017 tx_mean=130.000 rx_mean=108.000 tx_i=-14.357 rx_i=14.357
+FLOWTRACE dir=out kind=block_frames t=47.551294 wall=1797056462.483523 since_prime_ms=7227.123 frames=43 depth=81 interval_us=1016 count=346992
+SERVO wall=1797056462.962980 t=48.031 pitch_c=1000017 pitch_p=1000017 tx_mean=130.220 rx_mean=108.000 tx_i=-14.371 rx_i=14.371
+FLOWTRACE dir=out kind=block_frames t=48.721170 wall=1797056463.653399 since_prime_ms=8396.999 frames=49 depth=82 interval_us=1000 count=403153
+SERVO wall=1797056463.963587 t=49.031 pitch_c=1000017 pitch_p=1000017 tx_mean=130.487 rx_mean=107.940 tx_i=-14.386 rx_i=14.386
+FLOWTRACE dir=out kind=block_frames t=49.891187 wall=1797056464.823416 since_prime_ms=9567.016 frames=49 depth=82 interval_us=999 count=459314
+SERVO wall=1797056464.964181 t=50.032 pitch_c=1000017 pitch_p=1000017 tx_mean=130.656 rx_mean=108.000 tx_i=-14.400 rx_i=14.400
+OWNER t=50.0 wakes=10006 gap_us_max=1026 tx_depth=79..110 rx_avail_max=49 tx_frames=480262 rx_frames=480259 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=2388517 offset_mismatches=0 net_errors=0
+USB t=50.0 usb=open tx=flow rx=flow tx_mean=130.7 rx_mean=108.0 rx_depth=59..96 pitch_c=1000017 pitch_p=1000017 tx_i=-14.40 rx_i=14.40 usb_tx=1111962 usb_rx=1115264 tx_links=2 tx_reprimes=0 rx_primes=2 rx_overflow=63 rx_idle_discards=1272624 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838861 back_peak=2097152,838861 out_holes=2/542 back_holes=0/0
+[2026-12-12T06:21:05.738209Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x00, content 
+[2026-12-12T06:21:05.738222Z ERROR inferno_aoip::device_server::arc_server] whole packet: "2729000a71c700000000"
+SERVO wall=1797056465.964764 t=51.033 pitch_c=1000017 pitch_p=1000017 tx_mean=130.602 rx_mean=108.000 tx_i=-14.414 rx_i=14.414
+FLOWTRACE dir=out kind=block_frames t=51.062205 wall=1797056465.994433 since_prime_ms=10738.034 frames=49 depth=82 interval_us=1000 count=515523
+SERVO wall=1797056466.965344 t=52.033 pitch_c=1000017 pitch_p=1000017 tx_mean=130.974 rx_mean=107.396 tx_i=-14.426 rx_i=14.426
+FLOWTRACE dir=out kind=block_frames t=52.232222 wall=1797056467.164450 since_prime_ms=11908.051 frames=49 depth=82 interval_us=1000 count=571684
+SERVO wall=1797056467.965909 t=53.034 pitch_c=1000016 pitch_p=1000016 tx_mean=131.000 rx_mean=107.104 tx_i=-14.439 rx_i=14.439
+FLOWTRACE dir=out kind=block_frames t=53.546242 wall=1797056468.478470 since_prime_ms=13222.071 frames=49 depth=82 interval_us=1000 count=634757
+EVENT wall=1797056468.766401 t=53.834 rx_primes=3 (+1)
+EVENT wall=1797056468.766414 t=53.834 rx_overflow=126 (+63)
+EVENT wall=1797056468.766417 t=53.834 rx_idle_discards=1274208 (+1584)
+FLOWTRACE dir=out kind=wait_short t=53.783264 wall=1797056468.715492 since_prime_ms=13459.093 frames=0 depth=82 interval_us=1018 count=646085
+FLOWTRACE dir=out kind=wait_short t=53.784120 wall=1797056468.716348 since_prime_ms=13459.949 frames=0 depth=41 interval_us=1874 count=646085
+FLOWTRACE dir=out kind=idle_starved t=53.784172 wall=1797056468.716400 since_prime_ms=13460.001 frames=0 depth=39 interval_us=1926 count=646085
+FLOWTRACE dir=back kind=pull_early t=53.784307 wall=1797056468.716536 since_flow_ms=13485.501 frames=6 queue=104 interval_us=186 count=647442
+FLOWTRACE dir=back kind=pull_late t=53.798307 wall=1797056468.730536 since_flow_ms=13499.501 frames=24 queue=168 interval_us=3000 count=648034
+FLOWTRACE dir=back kind=stop_slack t=53.799307 wall=1797056468.731535 since_flow_ms=13500.501 frames=0 queue=192 interval_us=999 count=648058
+USBLINK usb=open tx=idle rx=idle tx_links=2 rx_primes=3 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=48 tx_prime_found=110 tx_prime_dropped=28 tx_unanchored=0 tx_drained=42 tx_first_block=48 tx_prime_start=48 t=53.834
+THREADS stage=usblink count=10 [1465 owner FIFO/79] [1467 owner OTHER/0] [1468 owner OTHER/0] [1469 owner OTHER/0] [1470 owner OTHER/0] [1471 owner OTHER/0] [1472 Inferno main OTHER/0] [1473 Inferno main OTHER/0] [1474 flows RX FIFO/80] [1476 flows TX FIFO/81]
+EVENT wall=1797056468.866642 t=53.934 rx_idle_discards=1279056 (+4848)
+EVENT wall=1797056468.966708 t=54.034 rx_idle_discards=1283856 (+4800)
+SERVO wall=1797056468.966719 t=54.034 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056469.066778 t=54.135 rx_idle_discards=1288656 (+4800)
+EVENT wall=1797056469.166841 t=54.235 rx_idle_discards=1293456 (+4800)
+EVENT wall=1797056469.266906 t=54.335 rx_idle_discards=1298256 (+4800)
+EVENT wall=1797056469.366971 t=54.435 rx_idle_discards=1303056 (+4800)
+EVENT wall=1797056469.467032 t=54.535 rx_idle_discards=1307856 (+4800)
+EVENT wall=1797056469.567097 t=54.635 rx_idle_discards=1312656 (+4800)
+EVENT wall=1797056469.667162 t=54.735 rx_idle_discards=1317456 (+4800)
+EVENT wall=1797056469.767231 t=54.835 rx_idle_discards=1322256 (+4800)
+EVENT wall=1797056469.867300 t=54.935 rx_idle_discards=1327056 (+4800)
+EVENT wall=1797056469.967361 t=55.035 rx_idle_discards=1331856 (+4800)
+SERVO wall=1797056469.967369 t=55.035 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056470.067429 t=55.135 rx_idle_discards=1336656 (+4800)
+EVENT wall=1797056470.167500 t=55.235 rx_idle_discards=1341456 (+4800)
+EVENT wall=1797056470.267562 t=55.335 rx_idle_discards=1346304 (+4848)
+EVENT wall=1797056470.367626 t=55.435 rx_idle_discards=1351104 (+4800)
+EVENT wall=1797056470.467694 t=55.535 rx_idle_discards=1355904 (+4800)
+EVENT wall=1797056470.567758 t=55.636 rx_idle_discards=1360704 (+4800)
+EVENT wall=1797056470.667822 t=55.736 rx_idle_discards=1365504 (+4800)
+EVENT wall=1797056470.767892 t=55.836 rx_idle_discards=1370304 (+4800)
+EVENT wall=1797056470.867960 t=55.936 rx_idle_discards=1375104 (+4800)
+EVENT wall=1797056470.968022 t=56.036 rx_idle_discards=1379904 (+4800)
+SERVO wall=1797056470.968036 t=56.036 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056471.068097 t=56.136 rx_idle_discards=1384704 (+4800)
+EVENT wall=1797056471.168162 t=56.236 rx_idle_discards=1389504 (+4800)
+EVENT wall=1797056471.268225 t=56.336 rx_idle_discards=1394304 (+4800)
+EVENT wall=1797056471.368292 t=56.436 rx_idle_discards=1399104 (+4800)
+EVENT wall=1797056471.468356 t=56.536 rx_idle_discards=1403904 (+4800)
+EVENT wall=1797056471.568428 t=56.636 rx_idle_discards=1408704 (+4800)
+EVENT wall=1797056471.668500 t=56.736 rx_idle_discards=1413504 (+4800)
+EVENT wall=1797056471.768567 t=56.836 rx_idle_discards=1418352 (+4848)
+EVENT wall=1797056471.868633 t=56.936 rx_idle_discards=1423152 (+4800)
+EVENT wall=1797056471.968702 t=57.036 rx_idle_discards=1427952 (+4800)
+SERVO wall=1797056471.968711 t=57.036 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056472.068770 t=57.137 rx_idle_discards=1432752 (+4800)
+EVENT wall=1797056472.168836 t=57.237 rx_idle_discards=1437552 (+4800)
+EVENT wall=1797056472.268901 t=57.337 rx_idle_discards=1442352 (+4800)
+EVENT wall=1797056472.368964 t=57.437 rx_idle_discards=1447152 (+4800)
+EVENT wall=1797056472.469025 t=57.537 rx_idle_discards=1451952 (+4800)
+EVENT wall=1797056472.569093 t=57.637 rx_idle_discards=1456752 (+4800)
+EVENT wall=1797056472.669156 t=57.737 rx_idle_discards=1461552 (+4800)
+EVENT wall=1797056472.769220 t=57.837 rx_idle_discards=1466352 (+4800)
+EVENT wall=1797056472.869288 t=57.937 rx_idle_discards=1471152 (+4800)
+EVENT wall=1797056472.969352 t=58.037 rx_idle_discards=1475952 (+4800)
+SERVO wall=1797056472.969364 t=58.037 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056473.069425 t=58.137 rx_idle_discards=1480752 (+4800)
+[2026-12-12T06:21:13.155375Z ERROR inferno_aoip::device_server::arc_server] received unknown opcode1 0x00, content 
+[2026-12-12T06:21:13.155387Z ERROR inferno_aoip::device_server::arc_server] whole packet: "2729000a71cc00000000"
+EVENT wall=1797056473.169492 t=58.237 rx_idle_discards=1485552 (+4800)
+EVENT wall=1797056473.269554 t=58.337 rx_idle_discards=1490400 (+4848)
+EVENT wall=1797056473.369618 t=58.437 rx_idle_discards=1495200 (+4800)
+EVENT wall=1797056473.469683 t=58.537 rx_idle_discards=1500000 (+4800)
+EVENT wall=1797056473.569747 t=58.638 rx_idle_discards=1504800 (+4800)
+EVENT wall=1797056473.669809 t=58.738 rx_idle_discards=1509600 (+4800)
+EVENT wall=1797056473.769855 t=58.838 rx_idle_discards=1514400 (+4800)
+EVENT wall=1797056473.869920 t=58.938 rx_idle_discards=1519200 (+4800)
+EVENT wall=1797056473.969984 t=59.038 rx_idle_discards=1524000 (+4800)
+SERVO wall=1797056473.969996 t=59.038 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056474.070055 t=59.138 rx_idle_discards=1528800 (+4800)
+EVENT wall=1797056474.170119 t=59.238 rx_idle_discards=1533600 (+4800)
+EVENT wall=1797056474.270183 t=59.338 rx_idle_discards=1538400 (+4800)
+EVENT wall=1797056474.370249 t=59.438 rx_idle_discards=1543200 (+4800)
+EVENT wall=1797056474.470309 t=59.538 rx_idle_discards=1548000 (+4800)
+EVENT wall=1797056474.570371 t=59.638 rx_idle_discards=1552800 (+4800)
+EVENT wall=1797056474.670436 t=59.738 rx_idle_discards=1557600 (+4800)
+EVENT wall=1797056474.770501 t=59.838 rx_idle_discards=1562400 (+4800)
+EVENT wall=1797056474.870566 t=59.938 rx_idle_discards=1567248 (+4848)
+EVENT wall=1797056474.970631 t=60.038 rx_idle_discards=1572048 (+4800)
+SERVO wall=1797056474.970642 t=60.038 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+OWNER t=60.0 wakes=10009 gap_us_max=1018 tx_depth=39..121 rx_avail_max=49 tx_frames=480339 rx_frames=480342 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=2868859 offset_mismatches=0 net_errors=0
+USB t=60.0 usb=open tx=idle rx=idle tx_mean=131.0 rx_mean=107.4 rx_depth=59..192 pitch_c=1000000 pitch_p=1000000 tx_i=-14.45 rx_i=14.45 usb_tx=1292013 usb_rx=1296071 tx_links=2 tx_reprimes=0 rx_primes=3 rx_overflow=126 rx_idle_discards=1572048 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838850 back_peak=2097152,838850 out_holes=2/542 back_holes=0/0
+EVENT wall=1797056475.070743 t=60.139 rx_idle_discards=1576848 (+4800)
+EVENT wall=1797056475.170807 t=60.239 rx_idle_discards=1581648 (+4800)
+EVENT wall=1797056475.270873 t=60.339 rx_idle_discards=1586448 (+4800)
+EVENT wall=1797056475.370936 t=60.439 rx_idle_discards=1591248 (+4800)
+EVENT wall=1797056475.471007 t=60.539 rx_idle_discards=1596048 (+4800)
+EVENT wall=1797056475.571075 t=60.639 rx_idle_discards=1600848 (+4800)
+EVENT wall=1797056475.671139 t=60.739 rx_idle_discards=1605648 (+4800)
+EVENT wall=1797056475.771205 t=60.839 rx_idle_discards=1610448 (+4800)
+EVENT wall=1797056475.871276 t=60.939 rx_idle_discards=1615248 (+4800)
+EVENT wall=1797056475.971295 t=61.039 rx_idle_discards=1620048 (+4800)
+SERVO wall=1797056475.971306 t=61.039 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056476.071367 t=61.139 rx_idle_discards=1624848 (+4800)
+EVENT wall=1797056476.171436 t=61.239 rx_idle_discards=1629648 (+4800)
+EVENT wall=1797056476.271502 t=61.339 rx_idle_discards=1634448 (+4800)
+EVENT wall=1797056476.371567 t=61.439 rx_idle_discards=1639296 (+4848)
+EVENT wall=1797056476.471628 t=61.539 rx_idle_discards=1644096 (+4800)
+EVENT wall=1797056476.571696 t=61.639 rx_idle_discards=1648896 (+4800)
+EVENT wall=1797056476.671761 t=61.740 rx_idle_discards=1653696 (+4800)
+EVENT wall=1797056476.771831 t=61.840 rx_idle_discards=1658496 (+4800)
+EVENT wall=1797056476.871898 t=61.940 rx_idle_discards=1663296 (+4800)
+EVENT wall=1797056476.971962 t=62.040 rx_idle_discards=1668096 (+4800)
+SERVO wall=1797056476.971977 t=62.040 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056477.072037 t=62.140 rx_idle_discards=1672896 (+4800)
+EVENT wall=1797056477.172102 t=62.240 rx_idle_discards=1677696 (+4800)
+EVENT wall=1797056477.272165 t=62.340 rx_idle_discards=1682496 (+4800)
+EVENT wall=1797056477.372234 t=62.440 rx_idle_discards=1687296 (+4800)
+EVENT wall=1797056477.472302 t=62.540 rx_idle_discards=1692096 (+4800)
+EVENT wall=1797056477.572366 t=62.640 rx_idle_discards=1696896 (+4800)
+EVENT wall=1797056477.672431 t=62.740 rx_idle_discards=1701696 (+4800)
+EVENT wall=1797056477.772496 t=62.840 rx_idle_discards=1706496 (+4800)
+EVENT wall=1797056477.872560 t=62.940 rx_idle_discards=1711344 (+4848)
+EVENT wall=1797056477.972625 t=63.040 rx_idle_discards=1716144 (+4800)
+SERVO wall=1797056477.972640 t=63.040 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056478.072699 t=63.140 rx_idle_discards=1720944 (+4800)
+EVENT wall=1797056478.172761 t=63.241 rx_idle_discards=1725744 (+4800)
+EVENT wall=1797056478.272826 t=63.341 rx_idle_discards=1730544 (+4800)
+EVENT wall=1797056478.372890 t=63.441 rx_idle_discards=1735344 (+4800)
+EVENT wall=1797056478.472951 t=63.541 rx_idle_discards=1740144 (+4800)
+EVENT wall=1797056478.573018 t=63.641 rx_idle_discards=1744944 (+4800)
+EVENT wall=1797056478.673080 t=63.741 rx_idle_discards=1749744 (+4800)
+EVENT wall=1797056478.773144 t=63.841 rx_idle_discards=1754544 (+4800)
+EVENT wall=1797056478.873213 t=63.941 rx_idle_discards=1759344 (+4800)
+EVENT wall=1797056478.973281 t=64.041 rx_idle_discards=1764144 (+4800)
+SERVO wall=1797056478.973294 t=64.041 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056479.073355 t=64.141 rx_idle_discards=1768944 (+4800)
+EVENT wall=1797056479.173425 t=64.241 rx_idle_discards=1773744 (+4800)
+EVENT wall=1797056479.273490 t=64.341 rx_idle_discards=1778544 (+4800)
+EVENT wall=1797056479.373556 t=64.441 rx_idle_discards=1783392 (+4848)
+EVENT wall=1797056479.473627 t=64.541 rx_idle_discards=1788192 (+4800)
+EVENT wall=1797056479.573694 t=64.641 rx_idle_discards=1792992 (+4800)
+EVENT wall=1797056479.673756 t=64.742 rx_idle_discards=1797792 (+4800)
+EVENT wall=1797056479.773825 t=64.842 rx_idle_discards=1802592 (+4800)
+EVENT wall=1797056479.873856 t=64.942 rx_idle_discards=1807392 (+4800)
+EVENT wall=1797056479.973931 t=65.042 rx_idle_discards=1812193 (+4801)
+SERVO wall=1797056479.973969 t=65.042 pitch_c=1000000 pitch_p=1000000 tx_mean=131.000 rx_mean=107.438 tx_i=-14.451 rx_i=14.451
+EVENT wall=1797056480.074033 t=65.142 rx_idle_discards=1816992 (+4799)
+MONITOR stopped state=idle seq=none gen=0 applied=0 refused=0 publishes=0 status_failures=6482 limits=defaults reason=""
+EVENT wall=1797056480.174104 t=65.242 rx_idle_discards=1819242 (+2250)
+SUMMARY seconds=64.98 exit=0 tx_frames=3116437 rx_frames=3116310 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=3116053 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=1292013 usb_rx=1296071 tx_links=2 tx_reprimes=0 rx_primes=3 rx_overflow=126 rx_idle_discards=1819242 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-14.45 rx_integral_ppm=14.45 out_holes=2/542 back_holes=0/0
+THREADS stage=before-close count=5 [1465 owner FIFO/79] [1472 Inferno main OTHER/0] [1473 Inferno main OTHER/0] [1474 flows RX FIFO/80] [1476 flows TX FIFO/81]
+[2026-12-12T06:21:20.174248Z WARN  asound_module_pcm_inferno] plugin_stop called more than once for playback stream
+[2026-12-12T06:21:20.174294Z WARN  asound_module_pcm_inferno] plugin_stop called more than once for capture stream

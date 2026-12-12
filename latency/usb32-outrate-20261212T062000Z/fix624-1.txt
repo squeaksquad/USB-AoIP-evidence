@@ -1,0 +1,18 @@
+gen 1: 40000 entries held (cap 40000), 61264 completions in all, 1 errors, 0 requeue errors
+(21264 completions past the cap are counted, not held)
+endpoint: srate 48000 maxpacket 624 mult 2 req_bytes 1248 req_number 4 binterval 1 speed 3; 32 ch x 3 B = 96 B/frame
+start wall 1797056429.862531, stop not stopped
+live completions 40000 over 5.000 s; teardown or after stop 0
+status: -61 x1, 0 x39999
+qret: 0 x40000
+flags: copied 40000, period 4999, requeued 40000
+actual (live): 0(0f) x1, 576(6f) x39995, 672(7f) x4
+live -ENODATA runs: 1
+  idx 0 wall 1797056429.898009 target 11112 count 1 previous bytes None
+    owner: FLOWTRACE dir=out kind=armed t=14.967235 wall=1797056429.899463 since_prime_ms=0.000 frames=48 depth=80 interval_us=0 count=48
+frame gaps (delta != 1 mod 16384): 0, 0 service intervals missing
+time gaps (> 1.5 x 125 us): 1, about 1 intervals
+  idx 5265 wall 1797056430.556251 dt 220.7 us frame delta 1
+full-transaction (actual % 624 == 0): 0 packets, 0 followed by a frame gap; others 39999, 0 followed by a gap
+  H1 every gap follows a full packet: n/a
+  H2 every full packet is followed by a gap: n/a

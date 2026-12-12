@@ -1,0 +1,10 @@
+rate 88200
+Pi sends 169.254.92.97:60977 -> 169.254.248.189:14342: 4 channels, 32 frames a packet, 424512 frames, 0 timestamp breaks
+Pi sends 169.254.92.97:47429 -> 169.254.248.189:14343: 4 channels, 32 frames a packet, 424512 frames, 0 timestamp breaks
+Pi sends 169.254.92.97:36478 -> 169.254.248.189:14341: 4 channels, 32 frames a packet, 424512 frames, 0 timestamp breaks
+Pi sends 169.254.92.97:36835 -> 169.254.248.189:14345: 4 channels, 32 frames a packet, 424512 frames, 0 timestamp breaks
+Pi receives 169.254.248.189:61441 -> 169.254.92.97:36488: 8 channels, 16 frames a packet, 424512 frames, 0 timestamp breaks
+Pi receives 169.254.248.189:61442 -> 169.254.92.97:55777: 8 channels, 16 frames a packet, 424512 frames, 0 timestamp breaks
+zero runs of 16..4800 samples ending in signal: 2
+  1797091764.313432 Pi sends flow :36478 ch1 stamp 4396833+62188 length 2908
+  1797091764.313447 Pi receives flow :36488 ch1 stamp 4396833+62212 length 3011

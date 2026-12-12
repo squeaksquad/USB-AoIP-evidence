@@ -1,0 +1,12 @@
+USB-AoIP 32 bound: 32 in / 32 out, rates=48000,44100,88200,96000, bInterval 1 (2 x 624 bytes a microframe expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo /bin/bash rollback
+READY
+entries: 449920
+overrun: 0
+commit overrun: 0
+bytes: 16275632
+oldest event ts: 1911517.569589
+now ts: 1911522.055710
+dropped events: 0
+read events: 0

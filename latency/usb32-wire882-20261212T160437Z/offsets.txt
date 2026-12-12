@@ -1,0 +1,30 @@
+Pi sends :60977 -> :14342: 4 ch, 32 frames, 13266 packets, 4.8 s, stamp steps off the packet size: 0
+Pi sends :47429 -> :14343: 4 ch, 32 frames, 13266 packets, 4.8 s, stamp steps off the packet size: 0
+Pi sends :36478 -> :14341: 4 ch, 32 frames, 13266 packets, 4.8 s, stamp steps off the packet size: 0
+Pi sends :36835 -> :14345: 4 ch, 32 frames, 13266 packets, 4.8 s, stamp steps off the packet size: 0
+Pi receives :61441 -> :36488: 8 ch, 16 frames, 26532 packets, 4.8 s, stamp steps off the packet size: 0
+Pi receives :61442 -> :55777: 8 ch, 16 frames, 26532 packets, 4.8 s, stamp steps off the packet size: 0
+return :61441->:36488 ch1: no signal
+return :61441->:36488 ch2: no signal
+return :61441->:36488 ch3: no signal
+return :61441->:36488 ch4 = outgoing :36478->:14341 ch2 at stamp offset 127
+return :61441->:36488 ch5: no signal
+return :61441->:36488 ch6: no signal
+return :61441->:36488 ch7: no signal
+return :61441->:36488 ch8 = outgoing :36478->:14341 ch3 at stamp offset 127
+return :61442->:55777 ch1 = outgoing :36478->:14341 ch4 at stamp offset 127
+return :61442->:55777 ch2 = outgoing :60977->:14342 ch1 at stamp offset 127
+return :61442->:55777 ch3 = outgoing :60977->:14342 ch2 at stamp offset 127
+return :61442->:55777 ch4 = outgoing :60977->:14342 ch3 at stamp offset 127
+return :61442->:55777 ch5 = outgoing :60977->:14342 ch4 at stamp offset 127
+return :61442->:55777 ch6: no signal
+return :61442->:55777 ch7: no signal
+return :61442->:55777 ch8: no signal
+
+:61441->:36488 ch4 <- :36478->:14341 ch2: samples by offset {127: 424409}, unmatched 0, offset changes 0
+:61441->:36488 ch8 <- :36478->:14341 ch3: samples by offset {127: 424409}, unmatched 0, offset changes 0
+:61442->:55777 ch1 <- :36478->:14341 ch4: samples by offset {127: 424410}, unmatched 0, offset changes 0
+:61442->:55777 ch2 <- :60977->:14342 ch1: samples by offset {127: 424410}, unmatched 0, offset changes 0
+:61442->:55777 ch3 <- :60977->:14342 ch2: samples by offset {127: 424410}, unmatched 0, offset changes 0
+:61442->:55777 ch4 <- :60977->:14342 ch3: samples by offset {127: 424410}, unmatched 0, offset changes 0
+:61442->:55777 ch5 <- :60977->:14342 ch4: samples by offset {127: 424410}, unmatched 0, offset changes 0

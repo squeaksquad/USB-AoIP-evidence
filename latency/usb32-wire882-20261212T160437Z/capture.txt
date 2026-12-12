@@ -1,0 +1,10 @@
+Sat Dec 12 16:06:07 UTC 2026
+USB-AoIP 32 bound: 32 in / 32 out, rates=48000,44100,88200,96000, bInterval 1 (2 x 624 bytes a microframe expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo /bin/bash rollback
+DIR=/dev/shm/aoip882-H2pmyu
+READY
+tcpdump: listening on eth0, link-type EN10MB (Ethernet), snapshot length 262144 bytes
+3937680 packets captured
+3937808 packets received by filter
+0 packets dropped by kernel

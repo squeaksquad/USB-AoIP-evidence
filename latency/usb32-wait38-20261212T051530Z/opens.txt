@@ -1,0 +1,18 @@
+open mode count early pair:depth:rx primes waits:depth:interval_us idle:depth:since_prime_ms
+1 631 96 4 - 235 - 38:25961.124
+2 631 100 0 - 220 - 38:25960.993
+3 631 96 4 - 207 - 37:25959.841
+4 631 100 0 - 196 - 36:25958.747
+5 631 96 4 - 184 - 38:25960.616
+6 631 100 0 - 173 - 38:25959.522
+7 631 96 4 - 160 - 37:25964.289
+8 631 100 0 - 231 - 37:25960.133
+9 632 96 4 - 196 - 37:25960.694
+10 632 100 0 - 160 - 37:25958.375
+11 631 96 4 - 232,190 90:1043 37:25961.096,38:6.588
+12 665 100 0 - 160,168 - 37:25698.485
+13 631 96 4 - 246 - 38:25960.275
+14 631 100 0 - 196 - 38:25958.754
+15 631 96 4 - 160 - 38:25959.321
+
+100 impulses each, 0.1 load, 32 CoreAudio frames. Mode and early (mode minus 8) are in samples and counts respectively. Waits shown only in the first 3 s after a prime. Idle entries show depth and elapsed ms since the most recent prime. Open 11 includes a separate 672-frame tail about 55 ms after the long stream stopped. Open 12 re-primed while flowing. Open 16 was interrupted during rollback and is excluded. See the owner log for full timing.

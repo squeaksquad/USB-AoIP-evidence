@@ -1,0 +1,2 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-12 13:16:36.324 Df coreaudiod[438:1ad3392] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 48737 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2): starting

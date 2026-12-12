@@ -1,0 +1,5 @@
+✔ Test run with 36 tests in 0 suites passed after 25.927 seconds.
+6efe34bf060abe1d214b44f8bd5b6c7ac5b1f4e7249e3467290556e7a85b5243  /private/tmp/claude-501/-Users-bryandimaio-Development-USB-AoIP/394834d3-1c68-4224-9581-cf345159ace9/scratchpad/span882/.build/USB16x16 Latency.app/Contents/MacOS/usb16x16-latency
+19b1155c2d7b28aba5461081d9322ea6e1974eeb8eeb9c107f9d068bbf515276  /private/tmp/claude-501/-Users-bryandimaio-Development-USB-AoIP/394834d3-1c68-4224-9581-cf345159ace9/scratchpad/span882/Sources/USB16x16LatencyCore/ImpulseTiming.swift
+9e4bde33da2084e5e4bbb87ce7b6d99b12ca2395a4bef0581a7f16637502e20a  /private/tmp/claude-501/-Users-bryandimaio-Development-USB-AoIP/394834d3-1c68-4224-9581-cf345159ace9/scratchpad/span882/Sources/USB16x16LatencyCore/LiveImpulseMeasurement.swift
+75fd5626f3504df7f35845a0207ee884691274efd9bcc033ea7c3dc84269cd86  /private/tmp/claude-501/-Users-bryandimaio-Development-USB-AoIP/394834d3-1c68-4224-9581-cf345159ace9/scratchpad/span882/Sources/usb16x16-latency/main.swift

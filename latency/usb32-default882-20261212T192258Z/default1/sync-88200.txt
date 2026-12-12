@@ -1,0 +1,14 @@
+Dante interface en7 169.254.130.58 (68:5b:35:a3:9e:c1)
+Target rate 88.2k. Listening for devices for 4 s…
+Set FF-PULSE-16-DX 48k → 88.2k
+WARNING: FF-PULSE-16-DX did not report word clock lock within 15 s; continuing.
+Set D2USB-6152f1 48k → 88.2k
+Set USB-AoIP 48k → 88.2k
+Set USB-AoIP 48k → 88.2k (CoreAudio)
+USB-AoIP at 88.2k: holding 10 s before reporting; start audio on it only after this sync finishes
+
+  FF-PULSE-16-DX         changed          verified by heartbeat after 2.8 s
+  D2USB-6152f1           changed          verified by heartbeat after 0.9 s
+  USB-AoIP               changed          verified by heartbeat after 1.4 s
+  USB-AoIP               changed          verified by CoreAudio after 0.3 s, then held 10 s (88.2k settle)
+88.2k: 4 changed

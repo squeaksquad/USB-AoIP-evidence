@@ -1,0 +1,51 @@
+outputs/latency/usb32-default882-20261212T192258Z/default1 no-reserve
+2026-12-12T19:22:58.726613+00:00 /dev/shm 76 %
+2026-12-12T19:23:03.891615+00:00 state=ok rate=6012 restarts=0 invocation=0be6f64f8daa497197da90224afa6266 time=2026-12-12T18:30:11Z
+2026-12-12T19:23:03.892062+00:00 switch 88200
+2026-12-12T19:23:37.059126+00:00 88.2k: 4 changed
+2026-12-12T19:24:32.134163+00:00 state=ok rate=11039 restarts=0 invocation=426db89a0c2f481d95b77820b23ae4e8 time=2026-12-12T19:24:32Z
+2026-12-12T19:24:32.134375+00:00 stop service
+2026-12-12T19:24:33.707557+00:00 Sat 12 Dec 19:24:32 UTC 2026
+USB-AoIP 32 bound: 32 in / 32 out, rates=48000,44100,88200,96000, bInterval 1 (2 x 624 bytes a microframe expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo /usr/local/sbin/setup-usb-aoip-32-fb rollback
+2026-12-12T19:24:49.802591+00:00 /dev/shm/dante-owner-20261212T192447Z.log
+2026-12-12T19:25:01.978932+00:00 USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=96 buffer=960 playback period=96 buffer=960 rate=88200 host_rate=match host_capture=88200 host_playback=88200 channels=32
+2026-12-12T19:25:02.132990+00:00 START 20261212T192447Z seconds=candidate owner=d898b2d7 plugin=15df5101 config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-12T19:25:08.058588+00:00 default1 88200 1.0 [(14337, 1000000), (14340, 1000000), (14341, 1000000), (14344, 1000000), (14345, 1000000)]
+2026-12-12T19:25:11.063920+00:00 start default1-1.json
+2026-12-12T19:25:37.851893+00:00 default1-1.json [(659, 100)] 1 1 1
+2026-12-12T19:25:37.852071+00:00 timing {"firstMarkerCallbackIndex": 2067, "firstMarkerCallbackDurationNanoseconds": 2667, "firstMarkerAppendNanoseconds": 209, "firstMarkerAppendSinceEntryNanoseconds": 708, "peakAppendNanoseconds": 375, "peakAppendMarkerIndex": 24, "peakCallbackDurationNanoseconds": 58125, "peakCallbackIndex": 0}
+2026-12-12T19:25:40.052489+00:00 CHANHOLE n=4 wall=1797103511.673444 point=back ch=5 frame=2073648 frames=40
+CHANHOLE n=5 wall=1797103511.673444 point=back ch=6 frame=2073648 frames=40
+CHANHOLE n=6 wall=1797103511.673444 point=back ch=7 frame=2073648 frames=40
+CHANHOLE n=7 wall=1797103511.673445 point=back ch=8 frame=2073648 frames=40
+2026-12-12T19:25:42.516142+00:00 SUMMARY seconds=52.23 exit=0 tx_frames=4600707 rx_frames=4600450 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=4599939 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=2311613 usb_rx=2315647 tx_links=1 tx_reprimes=0 rx_primes=2 rx_overflow=46 rx_idle_discards=2283245 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-16.32 rx_integral_ppm=16.32 out_holes=2/925 back_holes=1/40
+[2026-12-12T19:25:40.385119Z WARN  inferno_aoip::device_server::flows_tx] TXORDER TxTiming { due_wakes: 142693, late_wakes: 25250, catchup_wakes: 0, peak_lag_samples: 2 }
+TXWAIT tid=129332 state=exited drop=0 waited_us=8068
+2026-12-12T19:25:42.516671+00:00 rollback
+2026-12-12T19:25:45.951344+00:00 service gadget back: u_audio 681145C2E4636CAF77983DE, usb_f_uac2 3373101B95DBCD81E04F33F, UDC configured/high-speed, usb-16x16.service active
+usb16x16-dante is inactive; start it with: sudo systemctl start usb16x16-dante
+Sat 12 Dec 19:25:46 UTC 2026
+2026-12-12T19:26:52.362941+00:00 state=ok rate=11039 restarts=0 invocation=334ce26ab7574b4d9a0dbbf501822b8c time=2026-12-12T19:26:51Z
+2026-12-12T19:26:52.363303+00:00 switch 48000
+2026-12-12T19:27:16.683932+00:00 48k: 4 changed
+2026-12-12T19:28:20.733708+00:00 state=ok rate=6014 restarts=0 invocation=75cf217d120f4bebb63307d88c938f21 time=2026-12-12T19:28:20Z
+2026-12-12T19:28:20.971155+00:00 experiment: not active
+gadget usb-aoip-32: absent (gadgets: usb-aoip )
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+2026-12-12T19:28:21.553708+00:00 default1 9ac7725c707f77c0c4406b1c7b4e39b2d85b43f982f5e5c61d09ba0a9e594b90
+2026-12-12T19:28:21.805638+00:00 match groups out=1 back=1
+matched   back wall=1797103511.673444 frame=2073648 frames=40 ch=2,3,4,5,6,7,8 <- out wall=1797103511.669167 frame=957 frames=40 ch=2,3,4,5,6,7,8 delay_ms=4.277 offset=2072691
+2026-12-12T19:28:24.854528+00:00 coreaudio     Ty Process[PID:TID]
+2026-12-12 14:25:11.547 Df coreaudiod[438:1b0fa8b] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 49862 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2): starting
+2026-12-12 14:25:11.601 E  coreaudiod[438:13a8] [com.apple.coreaudio:AMCP]         HALS_OverloadMessage.cpp:254   HALS_OverloadMessage: Overload possibly due to safety violation.
+2026-12-12 14:25:11.606 Df coreaudiod[438:13a8] (CoreAudio)  HALS_OverloadMessage.cpp:186    Audio IO Overload thread: 1b0fa8b inputs: '<private>' outputs: '<private>' cause: '<private>' prewarming: no recovering: no
+2026-12-12T19:28:24.854617+00:00 default1 done
+2026-12-12T19:28:24.854632+00:00 COMPLETE

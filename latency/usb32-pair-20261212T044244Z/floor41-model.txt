@@ -1,0 +1,23 @@
+2026-12-12 UTC. Offline timing calculation only, no audio run.
+pair32-owner.log lines 1370-1371 and 3158-3159. Times in ns.
+96 kHz. Empty and reported depth <41 ends the simulation in both cases.
+For every starting depth 41..300, initial fractional deficit 0..0.99
+in 0.01 frame steps and fixed wake latency 0..30 us in 1 us steps:
+  t = 0
+  exact = start - deficit - t * 0.000096
+  d = ceil(exact)
+  if d < 41: record exact and stop
+  old wait = min(1000000, max(50000, floor((d - 41) * 1e9 / 96000)))
+  proposed wait = min(1000000, floor((d - 38) * 1e9 / 96000))
+  t += wait + latency_ns, repeat from exact
+
+806000 stopped-host cases per rule. Minimum exact depth at detection
+32.33 old, 34.13 proposed. Limiting bounds 32.32 and 34.12 as the
+deficit approaches one frame. This does not include work after detection.
+
+Open  first depth  old wait  observed next depth  proposed wait
+   5           61    208333                   41         239583
+  11           62    218750                   40         250000
+
+233000 ns is a prior typical arrival interval, not a measurement of the
+discarded block on open 11. A depth of 60 gives only 229166 ns proposed.

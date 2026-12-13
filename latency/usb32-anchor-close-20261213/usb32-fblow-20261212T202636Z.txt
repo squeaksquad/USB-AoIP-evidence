@@ -1,0 +1,67 @@
+usb32-fblow-20261212T202636Z/r44100/r44100-owner.log.gz
+d7bb120d9193721c9403dc3c7a52fdf962fb7ec9d2feccd8bb8b6334fd5c40fc  usb32-fblow-20261212T202636Z/r44100/r44100-owner.log.gz
+ARGS --seconds 0 --log-every 10 --tie-pitch --starve-floor 41 --flow-trace --event-trace --chan-holes 8 --rate 44100 --rx-queue 96 --prime-drop 28 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32 --usb-channels 32 --dante-tx-file /tx-identity --usb-return-file /ret-identity
+USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=48 buffer=480 playback period=48 buffer=480 rate=44100 host_rate=match host_capture=44100 host_playback=44100 channels=32
+FLOWTRACE dir=back kind=flowing t=23.591055 wall=1797107948.907337 since_flow_ms=0.000 frames=5 queue=91 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=49.588338 wall=1797107974.904620 since_flow_ms=25997.283 frames=0 queue=192 interval_us=3000 count=1146538
+FLOWTRACE dir=back kind=flowing t=49.591339 wall=1797107974.907620 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=49.594338 wall=1797107974.910620 since_flow_ms=3.000 frames=0 queue=192 interval_us=2999 count=214
+FLOWTRACE dir=back kind=flowing t=53.136338 wall=1797107978.452620 since_flow_ms=0.000 frames=44 queue=52 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=79.132886 wall=1797108004.449168 since_flow_ms=25996.548 frames=0 queue=192 interval_us=1000 count=1146499
+FLOWTRACE dir=back kind=flowing t=82.651886 wall=1797108007.968168 since_flow_ms=0.000 frames=5 queue=91 interval_us=0 count=96
+EVENT wall=1797108033.964597 t=108.648 rx_overflow=105 (+5)
+FLOWTRACE dir=back kind=stop_slack t=108.648183 wall=1797108033.964465 since_flow_ms=25996.297 frames=0 queue=192 interval_us=1999 count=1146528
+USBLINK usb=open tx=idle rx=idle tx_links=3 rx_primes=4 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=49 tx_prime_found=118 tx_prime_dropped=28 tx_unanchored=0 tx_drained=11 tx_first_block=50 tx_prime_start=50 t=108.648
+EVENT wall=1797108034.065387 t=108.749 rx_primes=6 (+2)
+EVENT wall=1797108034.065394 t=108.749 rx_overflow=119 (+14)
+EVENT wall=1797108034.065398 t=108.749 rx_idle_discards=1343286 (+4145)
+FLOWTRACE dir=back kind=flowing t=108.652183 wall=1797108033.968464 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=108.655183 wall=1797108033.971465 since_flow_ms=3.000 frames=0 queue=192 interval_us=3000 count=214
+EVENT wall=1797108034.165461 t=108.849 rx_idle_discards=1347696 (+4410)
+EVENT wall=1797108034.265525 t=108.949 rx_idle_discards=1352151 (+4455)
+EVENT wall=1797108034.365587 t=109.049 rx_idle_discards=1356561 (+4410)
+OWNER t=110.0 wakes=14820 gap_us_max=1029 tx_depth=40..100 rx_avail_max=46 tx_frames=439197 rx_frames=439212 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=4841234 offset_mismatches=0 net_errors=0
+USB t=110.0 usb=open tx=idle rx=idle tx_mean=144.0 rx_mean=129.0 rx_depth=74..192 pitch_c=1000000 pitch_p=1000000 tx_i=-15.36 rx_i=15.36 usb_tx=3434410 usb_rx=3439779 tx_links=3 tx_reprimes=0 rx_primes=6 rx_overflow=119 rx_idle_discards=1400661 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838857 back_peak=2097152,838857 out_holes=3/507 back_holes=0/0
+FLOWTRACE dir=back kind=flowing t=112.185183 wall=1797108037.501465 since_flow_ms=0.000 frames=44 queue=52 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=138.181736 wall=1797108063.498018 since_flow_ms=25996.553 frames=0 queue=192 interval_us=1000 count=1146510
+FLOWTRACE dir=back kind=flowing t=141.688735 wall=1797108067.005017 since_flow_ms=0.000 frames=5 queue=91 interval_us=0 count=96
+EVENT wall=1797108093.026444 t=167.710 rx_primes=9 (+2)
+EVENT wall=1797108093.026453 t=167.710 rx_overflow=211 (+57)
+EVENT wall=1797108093.026456 t=167.710 rx_idle_discards=1650180 (+795)
+FLOWTRACE dir=back kind=stop_slack t=167.686032 wall=1797108093.002314 since_flow_ms=25997.297 frames=0 queue=192 interval_us=3000 count=1146534
+FLOWTRACE dir=back kind=flowing t=167.689031 wall=1797108093.005313 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=167.692031 wall=1797108093.008313 since_flow_ms=3.000 frames=0 queue=192 interval_us=2999 count=214
+USBLINK usb=open tx=idle rx=idle tx_links=5 rx_primes=9 capture_faults=0 playback_faults=0 last_fault=0 tx_prime_block=49 tx_prime_found=117 tx_prime_dropped=28 tx_unanchored=0 tx_drained=11 tx_first_block=50 tx_prime_start=50 t=167.710
+EVENT wall=1797108093.127112 t=167.811 rx_idle_discards=1654590 (+4410)
+EVENT wall=1797108093.227176 t=167.911 rx_idle_discards=1659000 (+4410)
+EVENT wall=1797108093.327241 t=168.011 rx_idle_discards=1663410 (+4410)
+EVENT wall=1797108093.427309 t=168.111 rx_idle_discards=1667820 (+4410)
+EVENT wall=1797108093.527372 t=168.211 rx_idle_discards=1672274 (+4454)
+EVENT wall=1797108093.627429 t=168.311 rx_idle_discards=1676684 (+4410)
+OWNER t=170.0 wakes=14288 gap_us_max=1033 tx_depth=38..101 rx_avail_max=46 tx_frames=438997 rx_frames=439012 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=7485597 offset_mismatches=0 net_errors=0
+USB t=170.0 usb=open tx=idle rx=idle tx_mean=144.5 rx_mean=128.0 rx_depth=74..192 pitch_c=1000000 pitch_p=1000000 tx_i=-16.08 rx_i=16.08 usb_tx=5724049 usb_rx=5732881 tx_links=5 tx_reprimes=0 rx_primes=9 rx_overflow=211 rx_idle_discards=1751698 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 out_peak=2097152,838857 back_peak=2097152,838857 out_holes=5/507 back_holes=0/0
+FLOWTRACE dir=back kind=flowing t=171.206032 wall=1797108096.522313 since_flow_ms=0.000 frames=44 queue=52 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=197.202577 wall=1797108122.518859 since_flow_ms=25996.546 frames=0 queue=192 interval_us=3000 count=1146528
+FLOWTRACE dir=back kind=flowing t=197.205578 wall=1797108122.521859 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=197.208577 wall=1797108122.524859 since_flow_ms=3.000 frames=0 queue=192 interval_us=2999 count=214
+FLOWTRACE dir=back kind=flowing t=200.765578 wall=1797108126.081860 since_flow_ms=0.000 frames=5 queue=91 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=226.770864 wall=1797108152.087146 since_flow_ms=26005.287 frames=0 queue=192 interval_us=2999 count=1146888
+FLOWTRACE dir=back kind=flowing t=226.773865 wall=1797108152.090147 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=226.776864 wall=1797108152.093146 since_flow_ms=2.999 frames=0 queue=192 interval_us=2999 count=214
+FLOWTRACE dir=back kind=flowing t=230.290864 wall=1797108155.607146 since_flow_ms=0.000 frames=44 queue=52 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=256.295401 wall=1797108181.611682 since_flow_ms=26004.536 frames=0 queue=192 interval_us=3000 count=1146875
+FLOWTRACE dir=back kind=flowing t=256.298401 wall=1797108181.614682 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=256.301401 wall=1797108181.617682 since_flow_ms=3.000 frames=0 queue=192 interval_us=2999 count=214
+FLOWTRACE dir=back kind=flowing t=259.838401 wall=1797108185.154682 since_flow_ms=0.000 frames=5 queue=91 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=285.839805 wall=1797108211.156087 since_flow_ms=26001.405 frames=0 queue=192 interval_us=2999 count=1146728
+FLOWTRACE dir=back kind=flowing t=285.842805 wall=1797108211.159087 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=285.845806 wall=1797108211.162088 since_flow_ms=3.000 frames=0 queue=192 interval_us=3000 count=214
+FLOWTRACE dir=back kind=flowing t=289.358805 wall=1797108214.675087 since_flow_ms=0.000 frames=5 queue=91 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=315.363086 wall=1797108240.679368 since_flow_ms=26004.281 frames=0 queue=192 interval_us=2000 count=1146861
+FLOWTRACE dir=back kind=flowing t=315.367086 wall=1797108240.683368 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=315.370086 wall=1797108240.686368 since_flow_ms=3.000 frames=0 queue=192 interval_us=3000 count=214
+FLOWTRACE dir=back kind=flowing t=318.924086 wall=1797108244.240368 since_flow_ms=0.000 frames=44 queue=52 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=519.923336 wall=1797108445.239618 since_flow_ms=200999.251 frames=0 queue=192 interval_us=3000 count=8864151
+FLOWTRACE dir=back kind=flowing t=519.925337 wall=1797108445.241618 since_flow_ms=0.000 frames=22 queue=74 interval_us=0 count=96
+FLOWTRACE dir=back kind=stop_slack t=519.928336 wall=1797108445.244618 since_flow_ms=3.000 frames=0 queue=192 interval_us=2999 count=214
+USBSUMMARY usb_tx=20310600 usb_rx=20331575 tx_links=11 tx_reprimes=0 rx_primes=21 rx_overflow=448 rx_idle_discards=2699411 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-15.05 rx_integral_ppm=15.05 out_holes=11/551 back_holes=0/0

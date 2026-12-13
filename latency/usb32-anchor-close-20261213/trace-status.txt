@@ -1,0 +1,7 @@
+trace.sh: ready: instance anchorclose, kprobe anchorclose_197732/xrun, waiting for /tmp/anchorclose-done or 420s
+trace.sh: done marker after 245s
+      4 dropped events: 0
+      3 overrun: 0
+      1 overrun: 1922776
+gzip: stdin: file size changed while zipping
+trace.sh: trace written

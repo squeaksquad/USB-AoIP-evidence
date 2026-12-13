@@ -1,0 +1,16 @@
+Sun Dec 13 01:57:42 UTC 2026
+state=ok rate=6012 restarts=0 invocation=532c863b0ed24d50b11ddbe24dcdb934 time=2026-12-13T01:31:37Z
+fccccc8f164f6363f172b0d8d7d36d2910cbe883d316d1d136e14e7e9c32952e  /usr/local/sbin/setup-usb-aoip-32
+d762b10be6c0f9db14b078735bc47eb9d457701921f6128d123205040892d39d  /home/bdimaio/usb-16x16-work/in-close-Hmv9y0/u_audio.ko
+9e62451d873b6102dbecbe3221fafbd39d313a2c13d79f772a5d9d32a9b2bd4f  /home/bdimaio/usb-16x16-work/in-close-Hmv9y0/usb_f_uac2.ko
+e30b5639085a276d29f3086791ee8acbaee3554683fbd57f8de7ca3e600d2563  /home/bdimaio/usb-16x16-work/dante-mode/owner/usb16x16-dante-owner-anchor3
+experiment: not active
+gadget usb-aoip-32: absent (gadgets: usb-aoip )
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           496M  361M  136M  73% /dev/shm

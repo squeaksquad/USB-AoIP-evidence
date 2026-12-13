@@ -1,0 +1,49 @@
+{
+  "sample_rate_hz": 96000,
+  "configured_latency_ms": 1.0,
+  "active_latency_ms": 1.0,
+  "receiver_flow_completeness": "complete",
+  "receiver_flow_latency_ns": 1000000,
+  "flows": [
+    {
+      "flow_number": 1,
+      "destination_user_datagram_port": 14337,
+      "latency_nanoseconds": 1000000,
+      "sample_rate": 96000,
+      "local_receiver_channel_count": 2,
+      "status_code": 257
+    },
+    {
+      "flow_number": 2,
+      "destination_user_datagram_port": 14341,
+      "latency_nanoseconds": 1000000,
+      "sample_rate": 96000,
+      "local_receiver_channel_count": 4,
+      "status_code": 257
+    },
+    {
+      "flow_number": 3,
+      "destination_user_datagram_port": 14342,
+      "latency_nanoseconds": 1000000,
+      "sample_rate": 96000,
+      "local_receiver_channel_count": 4,
+      "status_code": 257
+    },
+    {
+      "flow_number": 4,
+      "destination_user_datagram_port": 14343,
+      "latency_nanoseconds": 1000000,
+      "sample_rate": 96000,
+      "local_receiver_channel_count": 4,
+      "status_code": 257
+    },
+    {
+      "flow_number": 5,
+      "destination_user_datagram_port": 14345,
+      "latency_nanoseconds": 1000000,
+      "sample_rate": 96000,
+      "local_receiver_channel_count": 4,
+      "status_code": 257
+    }
+  ]
+}

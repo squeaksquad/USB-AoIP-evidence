@@ -1,0 +1,200 @@
+# anchor2 runner: the anchor runner with owner 329d277f (return remainder correction); --flow-trace at 48 kHz only (/dev/shm room).
+# anchor runner: fblow run.py with owner 01ee5956 (--prime-anchor), the plain hb624 gadget (no feedback pair), 48 / 44.1 / 96 kHz.
+# fb-lowrates runner: feedback pair a1fcd6ab on hb624 at 48 and 44.1 kHz, owner eba27765 with
+# --tie-pitch --starve-floor 41 and the installed wrapper's depths (as rate32.sh), installed plugin;
+# ten 100-impulse opens and one 800-impulse run per rate, harness e14741c9.
+# startio runner: default882's with four sessions of six 20-impulse opens (first open, five later).
+# default882 runner: span882's run.py with the repository's app e14741c9 and one arm, no reserve flag.
+# span882 runner: six first opens at 88.2 kHz, --lead-in-ms 750 --trace-impulse-timing,
+# reserve off/on alternating. Derived from /private/tmp/mark882.j5w487/control/run.py:
+# same owner, plugin, options, settle times and order. Differences: the gadget is started
+# by the passwordless /usr/local/sbin/setup-usb-aoip-32-fb (93d34662, identical to
+# mark882's wrapped setup text) instead of `sudo -n /bin/bash -c`; all arms in one
+# script; owner logs cannot be removed from /dev/shm (root-owned, no general sudo), so
+# they are copied to ~/usb-16x16-work/owner-startio/ and left in place.
+# Run from the repository root: python3 SCRATCH/span882/run.py OUTDIR
+import subprocess as sp, time, pathlib, shlex, datetime, json, collections, gzip, sys, re, hashlib, tempfile
+P = pathlib.Path
+D = P(__file__).parent
+ROOT = P(sys.argv[1])
+ROOT.mkdir(parents=True, exist_ok=True)
+BIN = 'tools/latency-harness/.build/USB16x16 Latency.app/Contents/MacOS/usb16x16-latency'
+SETRATE = '/private/tmp/claude-501/-Users-bryandimaio-Development-USB-AoIP/394834d3-1c68-4224-9581-cf345159ace9/scratchpad/span882/setrate'
+OWNER = '~/usb-16x16-work/dante-mode/owner/usb16x16-dante-owner-anchor2'
+MATCH = 'history/experiments/usb32/chanhole-match.py'
+RATES = [96000]
+INSTALLED_STATUS = ['usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)',
+                    'u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE',
+                    'installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)',
+                    'usb16x16-dante=active usb16x16-dante-candidate=inactive']
+
+
+def say(*msg): print(datetime.datetime.now(datetime.timezone.utc).isoformat(), *msg, flush=True)
+
+
+def call(args, timeout=60):
+    r = sp.run(args, stdout=sp.PIPE, stderr=sp.STDOUT, text=True, timeout=timeout)
+    if r.returncode: raise RuntimeError(r.stdout[-1200:])
+    return r.stdout.strip()
+
+
+def ssh(cmd, timeout=60):  # Wi-Fi management path only
+    return call(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', '-o', 'HostKeyAlias=audio-dev.local',
+                 'bdimaio@192.168.1.201', cmd], timeout)
+
+
+def check(rate):
+    time.sleep(5)
+    s = ''
+    for _ in range(70):
+        s = ssh('cat /run/usb16x16-dante-startcheck/status')
+        if 'state=ok' in s and abs(int(s.split('rate=')[1].split()[0]) - rate / 8) < 60:
+            say(s)
+            if 'restarts=0 ' not in s + ' ': raise RuntimeError('restarts > 0: ' + s)
+            return
+        time.sleep(2)
+    raise RuntimeError(s)
+
+
+def sync(rate, out):
+    args = [str(P.home() / 'Development/Dante Switcher/.build/arm64-apple-macosx/debug/dante-sync'),
+            'sync', '--rate', str(rate), '--interface', 'en7']
+    if rate > 48000: args += ['--allow-band-up']
+    if rate == 88200: args += ['--usb882-settle', '10']
+    say('switch', rate)
+    r = call(args, 100); (out / f'sync-{rate}.txt').write_text(r); say(r.splitlines()[-1]); check(rate)
+
+
+def restore():
+    say('rollback')
+    say(ssh('sudo -n /usr/local/sbin/usb16x16-dante-candidate stop; sleep 2; '
+            '{ sudo -n /usr/local/sbin/setup-usb-aoip-32 rollback || { echo OLD-ROLLBACK-REFUSED; '
+            'sudo -n /usr/local/sbin/setup-usb-aoip-32 rollback; }; } && sudo -n systemctl start usb16x16-dante; date -u'))
+
+
+def inventory(label, out, rate):
+    r = sp.run([str(P.home() / '.venvs/netaudio/bin/netaudio'), '--timeout', '3', '--interface', 'en7', '-j', 'device', 'list'],
+               capture_output=True, text=True, timeout=55, check=True)
+    v = json.loads(r.stdout)['dante']['FF-PULSE-16-DX.local.']
+    d = {k: v[k] for k in ['sample_rate_hz', 'configured_latency_ms', 'active_latency_ms', 'receiver_flow_completeness', 'receiver_flow_latency_ns']}
+    d['flows'] = [{k: f[k] for k in ('flow_number', 'destination_user_datagram_port', 'latency_nanoseconds', 'sample_rate', 'local_receiver_channel_count', 'status_code')} for f in v['receiver_flows']]
+    (out / (label + '-pulse.json')).write_text(json.dumps(d, indent=2) + '\n')
+    say(label, d['sample_rate_hz'], d['active_latency_ms'], [(f['destination_user_datagram_port'], f['latency_nanoseconds']) for f in d['flows']])
+    assert d['sample_rate_hz'] == rate and d['receiver_flow_completeness'] == 'complete' and len(d['flows']) >= 4
+
+
+
+ARGS_CMD = r"""/usr/local/libexec/usb16x16-dante/usb16x16-dante-start --print | tail -n +2 | awk '
+      skip>0 {skip--; next}
+      /^--(rate-request-file|meter-file|dsp-preset|dsp-live-file|dsp-live-status|ppm-file)$/ {skip=1; next}
+      /^--log-every$/ {skip=1; next}
+      /^--seconds$/ {skip=1; next}
+      {print}' | tr '\n' ' '"""
+
+
+def measure(f, impulses):
+    cmd = [BIN, 'measure', '--trace-impulse-timing', '--device', 'USB-AoIP 32', '--buffer-frames', '32', '--input-channel', '1',
+           '--output-channel', '1', '--impulses', str(impulses), '--other-channel-load-amplitude', '0.1', '--maximum-lag-ms', '200', '--output', str(f)]
+    say('start', f.name)
+    call(cmd, 600)
+    d = json.loads(f.read_text()); c = d['correlation']
+    say(f.name, collections.Counter(c['perImpulseDelaySamples']).most_common(5), c['score'], d['inputDiscontinuities'], d['outputDiscontinuities'])
+    if c['score'] < 0.5: raise RuntimeError('poor return')
+
+
+def arm(prefix, rate, out, owner, st, args):
+    log = None; summary = ''
+    try:
+        r = ssh('M=~/usb-16x16-work/owner-usb32-src/maps; sudo -n /usr/local/sbin/usb16x16-dante-candidate start ' + OWNER
+                + ' --log-every 10 --tie-pitch --starve-floor 41 ' + ('--flow-trace ' if rate != 44100 else '') + '--event-trace --chan-holes 8 --prime-anchor ' + args
+                + ' --usb-channels 32 --dante-tx-file /tx-identity --usb-return-file /ret-identity')
+        log = r.split()[-1]; assert log.startswith('/dev/shm/dante-owner-'); say(log)
+        st['log'] = log
+        time.sleep(12)
+        say(ssh("grep 'USBOPEN .*rate=%d.*host_rate=match.*channels=32' " % rate + shlex.quote(log)))
+        start = ssh("head -1 " + log); say(start)
+        assert "owner=" + owner in start
+        inventory(prefix, out, rate)
+        time.sleep(3)
+        st['t0'] = datetime.datetime.now()
+        for k in range(1, 11):
+            measure(out / (prefix + '-%d.json' % k), 100)
+            st['t1'] = datetime.datetime.now()
+            time.sleep(3)
+        measure(out / (prefix + '-loaded.json'), 800)
+        st['t1'] = datetime.datetime.now()
+        time.sleep(2)
+        anomalies = ssh("grep -E '^CHANHOLE|xrun|playback error|capture error' " + log + " | grep -v 'xrun[s]*=0' | tail -6")
+        if anomalies: say(anomalies[:900])
+    finally:
+        ssh('sudo -n /usr/local/sbin/usb16x16-dante-candidate stop; sleep 2')
+        if log:
+            summary = ssh("grep -E '^USBSUMMARY|^SUMMARY' " + log)
+            say(summary)
+    assert "exit=0 " in summary, "shutdown gate failed"
+
+def after(prefix, out, st):
+    log = st.get('log')
+    if log:
+        data = sp.check_output(['ssh', '-o', 'BatchMode=yes', '-o', 'HostKeyAlias=audio-dev.local', 'bdimaio@192.168.1.201', 'gzip -1c ' + shlex.quote(log)], timeout=90)
+        raw = gzip.decompress(data)
+        digest = hashlib.sha256(raw).hexdigest()
+        assert ssh('sha256sum ' + log).split()[0] == digest
+        (out / (prefix + '-owner.log.gz')).write_bytes(data)
+        say(prefix, digest)
+        ssh('set -e; mkdir -p ~/usb-16x16-work/owner-anchor2; cd ~/usb-16x16-work/owner-anchor2; cp ' + log + ' .; cmp ' + log + ' ' + P(log).name)
+        with tempfile.NamedTemporaryFile(suffix='.log') as tf:
+            tf.write(raw); tf.flush()
+            m = sp.run(['python3', MATCH, tf.name, '--len-tol', '0', '--frame-tol', '0'], capture_output=True, text=True)
+            (out / 'match.txt').write_text(m.stdout + m.stderr)
+            say('match', (m.stdout + m.stderr).strip()[:600])
+    if st.get('t0'):
+        fmt = '%Y-%m-%d %H:%M:%S'
+        a = (st['t0'] - datetime.timedelta(seconds=2)).strftime(fmt)
+        b = (st.get('t1') or st['t0'] + datetime.timedelta(seconds=60)) + datetime.timedelta(seconds=2)
+        r = sp.run(['/usr/bin/log', 'show', '--style', 'compact', '--start', a, '--end', b.strftime(fmt), '--predicate',
+                    'process == "coreaudiod" AND ((eventMessage CONTAINS "IOWorkLoopInit" AND eventMessage CONTAINS "USB-AoIP 32") OR eventMessage CONTAINS "Audio IO Overload thread" OR eventMessage CONTAINS "Overload possibly")'],
+                   capture_output=True, text=True, timeout=120)
+        (out / 'coreaudio.txt').write_text(r.stdout)
+        say('coreaudio', r.stdout.strip()[-700:])
+
+
+
+owner = ssh("sha256sum " + OWNER)[:8]
+assert owner == '329d277f', owner
+for rate in RATES:
+    name = 'r%d' % rate
+    out = ROOT / name; out.mkdir()
+    print(out, flush=True)
+    shm = int(ssh("df --output=pcent /dev/shm | tail -1").strip().rstrip('%'))
+    say('/dev/shm', shm, '%')
+    if shm > 85: raise SystemExit('/dev/shm over 85%')
+    st = {}
+    check(48000)
+    try:
+        if rate != 48000: sync(rate, out)
+        try:
+            args = ssh(ARGS_CMD); say('owner args:', args)
+            assert ('--rate %d' % rate) in args or rate == 48000, args
+            say('stop service')
+            say(ssh('set -e; sudo -n systemctl stop usb16x16-dante; date -u; sudo -n /usr/local/sbin/setup-usb-aoip-32 start hb624 4 2>&1')[-350:])
+            for i in range(10):
+                try:
+                    result = call([SETRATE, 'USB-AoIP 32', str(rate)])
+                    if 'status=0' in result and str(rate) in result: break
+                except RuntimeError: pass
+                time.sleep(1)
+            else: raise RuntimeError('no rate match')
+            time.sleep(11)
+            arm(name, rate, out, owner, st, args)
+        finally:
+            restore()
+        check(rate)
+    finally:
+        if rate != 48000: sync(48000, out)
+        status = ssh('/usr/local/sbin/setup-usb-aoip-32 status'); say(status)
+        for s_ in INSTALLED_STATUS:
+            if s_ not in status: raise RuntimeError('installed state not back: ' + s_)
+        after(name, out, st)
+        say(name, 'done')
+say('COMPLETE')

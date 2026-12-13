@@ -1,0 +1,5 @@
+OUT, disabled, shutdown, startup and restart comparisons passed
+44100 four cancellations held pointer, requeue counts match, next success copied PCM, 20 delayed expiries identical to base
+48000 four cancellations held pointer, requeue counts match, next success copied PCM, 20 delayed expiries identical to base
+88200 four cancellations held pointer, requeue counts match, next success copied PCM, 20 delayed expiries identical to base
+96000 four cancellations held pointer, requeue counts match, next success copied PCM, 20 delayed expiries identical to base

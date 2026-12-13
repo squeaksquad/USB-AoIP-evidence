@@ -1,0 +1,23 @@
+/home/bdimaio/usb-16x16-work/in-cancel-kOkzVZ
+u_audio.c: OK
+190fdc3cb8a7182e3355ffd232501864e540a74b839d9e2f472ff2b7754fc2c4  in-cancel.patch
+patching file u_audio.c
+44d1ed7086287f48fdbb141a8289eda74c4e10cb28ccb4122bd098dd4785224e  u_audio.c
+make: Entering directory '/usr/src/linux-headers-6.18.34+rpt-rpi-2712'
+make[1]: Entering directory '/home/bdimaio/usb-16x16-work/in-cancel-kOkzVZ'
+  CC [M]  u_audio.o
+  CC [M]  f_uac2.o
+  LD [M]  usb_f_uac2.o
+  MODPOST Module.symvers
+  CC [M]  u_audio.mod.o
+  CC [M]  .module-common.o
+  LD [M]  u_audio.ko
+  CC [M]  usb_f_uac2.mod.o
+  LD [M]  usb_f_uac2.ko
+make[1]: Leaving directory '/home/bdimaio/usb-16x16-work/in-cancel-kOkzVZ'
+make: Leaving directory '/usr/src/linux-headers-6.18.34+rpt-rpi-2712'
+0e914bedf709cd1f27fcfcb5591b63e49ee8a324a81de94faccb914bbe0d35a3  u_audio.ko
+9e62451d873b6102dbecbe3221fafbd39d313a2c13d79f772a5d9d32a9b2bd4f  usb_f_uac2.ko
+D7B1E89893344FAC5417B27
+6.18.34+rpt-rpi-2712 SMP preempt mod_unload modversions aarch64
+Sun Dec 13 02:25:52 UTC 2026

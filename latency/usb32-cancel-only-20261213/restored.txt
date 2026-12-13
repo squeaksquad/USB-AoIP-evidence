@@ -1,0 +1,12 @@
+state=ok rate=6012 restarts=0 invocation=c7bb418076c44ff8acaf8135ee900c6a time=2026-12-13T02:32:14Z
+fccccc8f164f6363f172b0d8d7d36d2910cbe883d316d1d136e14e7e9c32952e  /usr/local/sbin/setup-usb-aoip-32
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           496M  361M  135M  73% /dev/shm
+        USB-AoIP:
+
+          Input Channels: 16
+          Manufacturer: Bryan DiMaio
+          Output Channels: 16
+          Current SampleRate: 48000
+          Transport: USB
+          Input Source: Default

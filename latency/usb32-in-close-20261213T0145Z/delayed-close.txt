@@ -1,0 +1,4 @@
+44100 18 simultaneous expiries after trigger restart at +235ms, frames consumed base / guard: 99 0 four cancellations held pointer, success resumed PCM
+48000 16 simultaneous expiries after trigger restart at +235ms, frames consumed base / guard: 96 0 four cancellations held pointer, success resumed PCM
+88200 18 simultaneous expiries after trigger restart at +235ms, frames consumed base / guard: 198 0 four cancellations held pointer, success resumed PCM
+96000 16 simultaneous expiries after trigger restart at +235ms, frames consumed base / guard: 192 0 four cancellations held pointer, success resumed PCM

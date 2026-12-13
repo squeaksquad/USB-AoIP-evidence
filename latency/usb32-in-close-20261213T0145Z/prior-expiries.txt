@@ -1,0 +1,11 @@
+          <idle>-0       [000] d.h1. 1951090.159374: usb_gadget_giveback_request: ep3in: req 00000000985b3197 length 576/576 sgs 0/0 stream 0 zsI status 0 --> 0
+          <idle>-0       [000] d.h1. 1951090.159583: usb_gadget_giveback_request: ep3in: req 00000000e1774129 length 0/576 sgs 0/0 stream 0 zsI status -61 --> 0
+          <idle>-0       [000] d.h3. 1951090.162267: usb_gadget_giveback_request: ep3in: req 000000006f6b2afd length 0/576 sgs 0/0 stream 0 zsI status -104 --> 0
+--
+          <idle>-0       [000] d.h3. 1951090.162272: usb_gadget_giveback_request: ep3in: req 00000000e1774129 length 0/576 sgs 0/0 stream 0 zsI status -108 --> 0
+          <idle>-0       [000] d.h1. 1951093.819166: usb_gadget_giveback_request: ep3in: req 000000004387462b length 0/576 sgs 0/0 stream 0 zsI status -61 --> 0
+          <idle>-0       [000] d.h1. 1951093.819300: usb_gadget_giveback_request: ep3in: req 00000000dcbfd817 length 576/576 sgs 0/0 stream 0 zsI status 0 --> 0
+--
+          <idle>-0       [000] d.h1. 1951099.820271: usb_gadget_giveback_request: ep3in: req 000000004387462b length 576/576 sgs 0/0 stream 0 zsI status 0 --> 0
+          <idle>-0       [000] d.h1. 1951099.820486: usb_gadget_giveback_request: ep3in: req 00000000dcbfd817 length 0/576 sgs 0/0 stream 0 zsI status -61 --> 0
+          <idle>-0       [000] d.h3. 1951099.826556: usb_gadget_giveback_request: ep3in: req 000000004387462b length 0/576 sgs 0/0 stream 0 zsI status -104 --> 0

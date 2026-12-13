@@ -1,0 +1,21 @@
+test_base_is_highband (__main__.Completion.test_base_is_highband) ... ok
+test_boundary (__main__.Completion.test_boundary) ... ok
+test_cadence_kept_at_44k1 (__main__.Completion.test_cadence_kept_at_44k1) ... ok
+test_cancellation (__main__.Completion.test_cancellation) ... ok
+test_long_burst (__main__.Completion.test_long_burst) ... ok
+test_normal_startup_and_restart (__main__.Completion.test_normal_startup_and_restart) ... ok
+test_resume (__main__.Completion.test_resume) ... ok
+test_shape (__main__.Completion.test_shape) ... ok
+test_trigger_does_not_reset (__main__.Completion.test_trigger_does_not_reset) ... ok
+test_unaffected (__main__.Completion.test_unaffected) ... ok
+test_armed_only_hs_8000 (__main__.Decision.test_armed_only_hs_8000) ... ok
+test_boundary (__main__.Decision.test_boundary) ... ok
+test_only_enodata (__main__.Decision.test_only_enodata) ... ok
+test_restart_clears (__main__.Decision.test_restart_clears) ... ok
+test_startup_never_skips (__main__.Decision.test_startup_never_skips) ... ok
+test_success_resumes (__main__.Decision.test_success_resumes) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.734s
+
+OK

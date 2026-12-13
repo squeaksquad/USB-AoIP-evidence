@@ -1,0 +1,28 @@
+7750fcb69ddb8c538b416da824c840792b2f04b1a46d1956239e573946f14a6c  in-close.patch
+patching file u_audio.c
+02cf41e08e63e1c36e3f3f5d9fd6c7ea504e90904b4bbac0ca7523cf83a1b4bc  u_audio.c
+make: Entering directory '/usr/src/linux-headers-6.18.34+rpt-rpi-2712'
+make[1]: Entering directory '/home/bdimaio/usb-16x16-work/in-close-Hmv9y0'
+  CC [M]  u_audio.o
+  CC [M]  f_uac2.o
+  LD [M]  usb_f_uac2.o
+  MODPOST Module.symvers
+  CC [M]  u_audio.mod.o
+  CC [M]  .module-common.o
+  LD [M]  u_audio.ko
+  CC [M]  usb_f_uac2.mod.o
+  LD [M]  usb_f_uac2.ko
+make[1]: Leaving directory '/home/bdimaio/usb-16x16-work/in-close-Hmv9y0'
+make: Leaving directory '/usr/src/linux-headers-6.18.34+rpt-rpi-2712'
+d762b10be6c0f9db14b078735bc47eb9d457701921f6128d123205040892d39d  u_audio.ko
+9e62451d873b6102dbecbe3221fafbd39d313a2c13d79f772a5d9d32a9b2bd4f  usb_f_uac2.ko
+3D6B6A9BAEFF58124430D45
+6.18.34+rpt-rpi-2712 SMP preempt mod_unload modversions aarch64
+state=ok rate=6012 restarts=0 invocation=532c863b0ed24d50b11ddbe24dcdb934 time=2026-12-13T01:31:37Z
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+Sun Dec 13 01:50:08 UTC 2026

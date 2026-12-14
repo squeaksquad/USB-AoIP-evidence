@@ -1,0 +1,110 @@
+outputs/latency/usb32-closes-20261213/b6/r48000
+2026-12-14T05:24:00.686056+00:00 /dev/shm 1 %
+2026-12-14T05:24:58.014334+00:00 state=ok rate=6013 restarts=0 invocation=27edf0030f094aeba22cc612e32cd3d8 time=2026-12-14T05:24:56Z
+2026-12-14T05:24:58.195717+00:00 owner args: --rx-queue 96 --prime-drop 28 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32
+2026-12-14T05:24:59.527548+00:00 trace ready marker /tmp/anchorclose-ready trace-48000-052458
+2026-12-14T05:24:59.527734+00:00 stop service
+2026-12-14T05:24:59.845302+00:00 Mon 14 Dec 05:24:59 UTC 2026
+Mon 14 Dec 05:24:59 UTC 2026
+2026-12-14T05:25:02.482148+00:00 loaded /tmp/anchorclose-loaded ['D7B1E89893344FAC5417B27', '13D601B32A9DDD7D20A3C8B']
+2026-12-14T05:25:18.088962+00:00 /dev/shm/dante-owner-20261214T052516Z.log
+2026-12-14T05:25:30.250296+00:00 USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=48 buffer=480 playback period=48 buffer=480 rate=48000 host_rate=match host_capture=48000 host_playback=48000
+2026-12-14T05:25:30.401958+00:00 START 20261214T052516Z seconds=candidate owner=e30b5639 plugin=c6b012ae config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-14T05:25:36.314079+00:00 r48000 48000 1.0 [(14337, 1000000), (14339, 1000000), (14341, 1000000), (14343, 1000000), (14345, 1000000)]
+2026-12-14T05:25:39.324094+00:00 start r48000-1.json
+2026-12-14T05:25:45.857812+00:00 r48000-1.json [(355, 20)] 1 0 0
+2026-12-14T05:25:49.059145+00:00 open 1 playback_faults 0
+2026-12-14T05:25:49.059554+00:00 start r48000-2.json
+2026-12-14T05:25:55.812463+00:00 r48000-2.json [(353, 20)] 1 0 0
+2026-12-14T05:25:58.996921+00:00 open 2 playback_faults 1
+2026-12-14T05:25:58.997059+00:00 FAULT 1 after open 2 (continuing)
+2026-12-14T05:25:58.997220+00:00 start r48000-3.json
+2026-12-14T05:26:05.479624+00:00 r48000-3.json [(354, 20)] 1 0 0
+2026-12-14T05:26:08.661189+00:00 open 3 playback_faults 1
+2026-12-14T05:26:08.661772+00:00 start r48000-4.json
+2026-12-14T05:26:15.125383+00:00 r48000-4.json [(355, 20)] 1 0 0
+2026-12-14T05:26:18.283349+00:00 open 4 playback_faults 1
+2026-12-14T05:26:18.283606+00:00 start r48000-5.json
+2026-12-14T05:26:24.806592+00:00 r48000-5.json [(353, 20)] 1 0 0
+2026-12-14T05:26:27.987397+00:00 open 5 playback_faults 1
+2026-12-14T05:26:27.987736+00:00 start r48000-6.json
+2026-12-14T05:26:34.462901+00:00 r48000-6.json [(355, 20)] 1 0 0
+2026-12-14T05:26:37.689606+00:00 open 6 playback_faults 1
+2026-12-14T05:26:37.689944+00:00 start r48000-7.json
+2026-12-14T05:26:44.182305+00:00 r48000-7.json [(353, 20)] 1 0 0
+2026-12-14T05:26:47.364121+00:00 open 7 playback_faults 1
+2026-12-14T05:26:47.364408+00:00 start r48000-8.json
+2026-12-14T05:26:53.845812+00:00 r48000-8.json [(353, 20)] 1 0 0
+2026-12-14T05:26:57.010361+00:00 open 8 playback_faults 1
+2026-12-14T05:26:57.010638+00:00 start r48000-9.json
+2026-12-14T05:27:03.494941+00:00 r48000-9.json [(354, 20)] 1 0 0
+2026-12-14T05:27:06.664619+00:00 open 9 playback_faults 1
+2026-12-14T05:27:06.664962+00:00 start r48000-10.json
+2026-12-14T05:27:13.192679+00:00 r48000-10.json [(354, 20)] 1 0 0
+2026-12-14T05:27:16.359855+00:00 open 10 playback_faults 1
+2026-12-14T05:27:16.360158+00:00 start r48000-11.json
+2026-12-14T05:27:22.891884+00:00 r48000-11.json [(354, 20)] 1 0 0
+2026-12-14T05:27:26.076299+00:00 open 11 playback_faults 1
+2026-12-14T05:27:26.076606+00:00 start r48000-12.json
+2026-12-14T05:27:32.581786+00:00 r48000-12.json [(353, 20)] 1 0 0
+2026-12-14T05:27:35.752901+00:00 open 12 playback_faults 1
+2026-12-14T05:27:35.753190+00:00 start r48000-13.json
+2026-12-14T05:27:42.232362+00:00 r48000-13.json [(354, 20)] 1 0 0
+2026-12-14T05:27:45.396339+00:00 open 13 playback_faults 1
+2026-12-14T05:27:45.396641+00:00 start r48000-14.json
+2026-12-14T05:27:51.900037+00:00 r48000-14.json [(354, 20)] 1 0 0
+2026-12-14T05:27:55.296557+00:00 open 14 playback_faults 1
+2026-12-14T05:27:55.296823+00:00 start r48000-15.json
+2026-12-14T05:28:01.807539+00:00 r48000-15.json [(354, 20)] 1 0 0
+2026-12-14T05:28:04.968702+00:00 open 15 playback_faults 1
+2026-12-14T05:28:04.968986+00:00 start r48000-16.json
+2026-12-14T05:28:11.453878+00:00 r48000-16.json [(354, 20)] 1 0 0
+2026-12-14T05:28:14.633421+00:00 open 16 playback_faults 1
+2026-12-14T05:28:14.633880+00:00 start r48000-17.json
+2026-12-14T05:28:21.171456+00:00 r48000-17.json [(354, 20)] 1 0 0
+2026-12-14T05:28:24.359326+00:00 open 17 playback_faults 1
+2026-12-14T05:28:24.359607+00:00 start r48000-18.json
+2026-12-14T05:28:30.875971+00:00 r48000-18.json [(354, 20)] 1 0 0
+2026-12-14T05:28:34.072433+00:00 open 18 playback_faults 1
+2026-12-14T05:28:34.072749+00:00 start r48000-19.json
+2026-12-14T05:28:40.587286+00:00 r48000-19.json [(354, 20)] 1 0 0
+2026-12-14T05:28:43.745894+00:00 open 19 playback_faults 1
+2026-12-14T05:28:43.746302+00:00 start r48000-20.json
+2026-12-14T05:28:50.263336+00:00 r48000-20.json [(354, 20)] 1 0 0
+2026-12-14T05:28:53.442905+00:00 open 20 playback_faults 1
+2026-12-14T05:28:56.011856+00:00 SUMMARY seconds=217.48 exit=0 tx_frames=10434685 rx_frames=10434561 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=10434305 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=5720793 usb_rx=5756406 tx_links=20 tx_reprimes=0 rx_primes=22 rx_overflow=486 rx_idle_discards=4673487 capture_faults=0 playback_faults=1 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-13.71 rx_integral_ppm=13.71 out_holes=20/590 back_holes=0/0
+2026-12-14T05:28:56.720078+00:00 trace r fccccc8f changed in memory: hb16 -> /home/bdimaio/usb-16x16-work/in-cancel-kOkzVZ, u_audio 0e914bed D7B1E89893344FAC5417B27
+trace.sh: ready: instance anchorclose, kprobe anchorclose_394902/xrun, giveback filter 'status != 0', waiting 90s for /tmp/anchorclose-start
+trace.sh: start marker after 1s; loading hb624 with the cancel-only u_audio
+USB-AoIP HB16 bound: 16 in / 16 out, rates=48000,44100,88200,96000, bInterval 1 (624 bytes in one transaction expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo bash rollback
+trace.sh: loaded: u_audio D7B1E89893344FAC5417B27 usb_f_uac2 13D601B32A9DDD7D20A3C8B
+trace.sh: waiting for /tmp/anchorclose-done or 700s
+trace.sh: done marker after 235s
+trace.sh: instance was already off: xrun trigger fired
+      4 dropped events: 0
+      4 overrun: 0
+trace.sh: trace written
+2026-12-14T05:28:57.174515+00:00 rollback
+2026-12-14T05:29:00.618166+00:00 service gadget back: u_audio 681145C2E4636CAF77983DE, usb_f_uac2 3373101B95DBCD81E04F33F, UDC configured/high-speed, usb-16x16.service active
+usb16x16-dante is inactive; start it with: sudo systemctl start usb16x16-dante
+Mon 14 Dec 05:29:00 UTC 2026
+2026-12-14T05:30:06.911574+00:00 state=ok rate=6012 restarts=0 invocation=c2ff45e0a51f4d22911bcd4b4ce85e9c time=2026-12-14T05:30:05Z
+2026-12-14T05:30:07.143463+00:00 experiment: not active
+gadget usb-aoip-32: absent (gadgets: usb-aoip )
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+2026-12-14T05:30:07.485985+00:00 r48000 4f86bcfb077c670b20d66425b0aee7f6ac400fd9dc733f38f2304f39b57ad16e
+2026-12-14T05:30:07.719765+00:00 match groups out=0 back=0
+2026-12-14T05:30:18.702758+00:00 slow stops (>50 ms): 1 ['2026-12-14 00:25:55.747 Df usbaudiod[2272:212f486] [:ioio] <- [0x13cd]:performStopIO [259494 us]']
+2026-12-14T05:30:18.703035+00:00 coreaudio udioEngine:Bryan DiMaio:USB-AoIP HB16:AUDDEV16HB:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AUDDEV16HB:1,2): starting
+2026-12-14 00:28:34.505 Df coreaudiod[438:2132cb6] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 70798 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AUDDEV16HB:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AUDDEV16HB:1,2): starting
+2026-12-14 00:28:44.180 Df coreaudiod[438:2132fdd] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 70833 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AUDDEV16HB:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AUDDEV16HB:1,2): starting
+2026-12-14T05:30:18.703164+00:00 r48000 done all 20 opens playback faults after opens [2]
+2026-12-14T05:30:18.703197+00:00 COMPLETE

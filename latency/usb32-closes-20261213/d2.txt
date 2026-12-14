@@ -1,0 +1,174 @@
+outputs/latency/usb32-closes-20261213/d2/r88200
+2026-12-14T13:27:06.566943+00:00 /dev/shm 1 %
+2026-12-14T13:27:11.739608+00:00 state=ok rate=6013 restarts=0 invocation=cc48dc6554194074a82c6b4b58073a86 time=2026-12-14T13:26:32Z
+2026-12-14T13:27:11.739941+00:00 switch 88200
+2026-12-14T13:27:44.785813+00:00 88.2k: 4 changed
+2026-12-14T13:28:39.927623+00:00 state=ok rate=11039 restarts=0 invocation=9bbfb50d0eda492a806846ebbd1269b0 time=2026-12-14T13:28:39Z
+2026-12-14T13:28:40.106867+00:00 owner args: --rate 88200 --rx-queue 192 --rx-slack 192 --buffer 2048 --tx-lead 256 --guard 512 --usb-period 96 --usb-buffer 960 --prime-drop 72 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32
+2026-12-14T13:28:41.427283+00:00 trace ready marker /tmp/anchorclose-ready trace-88200-132840
+2026-12-14T13:28:41.427424+00:00 stop service
+2026-12-14T13:28:41.684194+00:00 Mon 14 Dec 13:28:41 UTC 2026
+Mon 14 Dec 13:28:41 UTC 2026
+2026-12-14T13:28:44.384909+00:00 loaded /tmp/anchorclose-loaded ['BB768ABE7F31FED94A4600B', '13D601B32A9DDD7D20A3C8B']
+2026-12-14T13:29:00.033533+00:00 /dev/shm/dante-owner-20261214T132858Z.log
+2026-12-14T13:29:12.226414+00:00 USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=96 buffer=960 playback period=96 buffer=960 rate=88200 host_rate=match host_capture=88200 host_playback=88200 channels=32
+2026-12-14T13:29:12.393903+00:00 START 20261214T132858Z seconds=candidate owner=e30b5639 plugin=c6b012ae config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-14T13:29:18.268739+00:00 r88200 88200 1.0 [(14337, 1000000), (14339, 1000000), (14342, 1000000), (14343, 1000000), (14345, 1000000)]
+2026-12-14T13:29:21.279350+00:00 start r88200-1.json
+2026-12-14T13:29:27.835519+00:00 r88200-1.json [(664, 20)] 1 0 0
+2026-12-14T13:29:31.000891+00:00 open 1 playback_faults 0
+2026-12-14T13:29:31.001306+00:00 start r88200-2.json
+2026-12-14T13:29:37.536392+00:00 r88200-2.json [(663, 20)] 1 0 0
+2026-12-14T13:29:40.700062+00:00 open 2 playback_faults 0
+2026-12-14T13:29:40.700330+00:00 start r88200-3.json
+2026-12-14T13:29:47.230180+00:00 r88200-3.json [(663, 20)] 1 0 0
+2026-12-14T13:29:50.412326+00:00 open 3 playback_faults 0
+2026-12-14T13:29:50.413198+00:00 start r88200-4.json
+2026-12-14T13:29:56.959215+00:00 r88200-4.json [(663, 20)] 1 0 0
+2026-12-14T13:30:00.146210+00:00 open 4 playback_faults 0
+2026-12-14T13:30:00.146514+00:00 start r88200-5.json
+2026-12-14T13:30:06.744227+00:00 r88200-5.json [(664, 20)] 1 0 0
+2026-12-14T13:30:09.919988+00:00 open 5 playback_faults 0
+2026-12-14T13:30:09.920290+00:00 start r88200-6.json
+2026-12-14T13:30:16.449423+00:00 r88200-6.json [(664, 20)] 1 0 0
+2026-12-14T13:30:19.611958+00:00 open 6 playback_faults 0
+2026-12-14T13:30:19.612227+00:00 start r88200-7.json
+2026-12-14T13:30:26.124706+00:00 r88200-7.json [(663, 20)] 1 0 0
+2026-12-14T13:30:29.294945+00:00 open 7 playback_faults 0
+2026-12-14T13:30:29.295300+00:00 start r88200-8.json
+2026-12-14T13:30:35.795089+00:00 r88200-8.json [(663, 20)] 1 0 0
+2026-12-14T13:30:38.972957+00:00 open 8 playback_faults 0
+2026-12-14T13:30:38.973251+00:00 start r88200-9.json
+2026-12-14T13:30:45.509022+00:00 r88200-9.json [(663, 20)] 1 0 0
+2026-12-14T13:30:48.681133+00:00 open 9 playback_faults 0
+2026-12-14T13:30:48.681384+00:00 start r88200-10.json
+2026-12-14T13:30:55.208804+00:00 r88200-10.json [(664, 20)] 1 0 0
+2026-12-14T13:30:58.359767+00:00 open 10 playback_faults 0
+2026-12-14T13:30:58.360033+00:00 start r88200-11.json
+2026-12-14T13:31:04.877973+00:00 r88200-11.json [(663, 20)] 1 0 0
+2026-12-14T13:31:08.044632+00:00 open 11 playback_faults 0
+2026-12-14T13:31:08.044895+00:00 start r88200-12.json
+2026-12-14T13:31:14.546674+00:00 r88200-12.json [(663, 20)] 1 0 0
+2026-12-14T13:31:17.718163+00:00 open 12 playback_faults 0
+2026-12-14T13:31:17.718621+00:00 start r88200-13.json
+2026-12-14T13:31:24.220787+00:00 r88200-13.json [(663, 20)] 1 0 0
+2026-12-14T13:31:27.393557+00:00 open 13 playback_faults 0
+2026-12-14T13:31:27.393891+00:00 start r88200-14.json
+2026-12-14T13:31:33.889761+00:00 r88200-14.json [(663, 20)] 1 0 0
+2026-12-14T13:31:37.065350+00:00 open 14 playback_faults 0
+2026-12-14T13:31:37.065752+00:00 start r88200-15.json
+2026-12-14T13:31:43.589151+00:00 r88200-15.json [(663, 20)] 1 0 0
+2026-12-14T13:31:46.827144+00:00 open 15 playback_faults 0
+2026-12-14T13:31:46.827666+00:00 start r88200-16.json
+2026-12-14T13:31:53.372286+00:00 r88200-16.json [(663, 20)] 1 0 0
+2026-12-14T13:31:56.563596+00:00 open 16 playback_faults 0
+2026-12-14T13:31:56.563906+00:00 start r88200-17.json
+2026-12-14T13:32:03.093039+00:00 r88200-17.json [(663, 20)] 1 0 0
+2026-12-14T13:32:06.267757+00:00 open 17 playback_faults 0
+2026-12-14T13:32:06.268334+00:00 start r88200-18.json
+2026-12-14T13:32:13.023629+00:00 r88200-18.json [(663, 20)] 1 0 0
+2026-12-14T13:32:16.188620+00:00 open 18 playback_faults 0
+2026-12-14T13:32:16.188905+00:00 start r88200-19.json
+2026-12-14T13:32:22.695451+00:00 r88200-19.json [(663, 20)] 1 0 0
+2026-12-14T13:32:25.865370+00:00 open 19 playback_faults 0
+2026-12-14T13:32:25.865674+00:00 start r88200-20.json
+2026-12-14T13:32:32.387659+00:00 r88200-20.json [(663, 20)] 1 0 0
+2026-12-14T13:32:35.565059+00:00 open 20 playback_faults 0
+2026-12-14T13:32:35.565355+00:00 start r88200-21.json
+2026-12-14T13:32:42.093749+00:00 r88200-21.json [(663, 20)] 1 0 0
+2026-12-14T13:32:45.264933+00:00 open 21 playback_faults 0
+2026-12-14T13:32:45.265244+00:00 start r88200-22.json
+2026-12-14T13:32:51.765004+00:00 r88200-22.json [(663, 20)] 1 0 0
+2026-12-14T13:32:54.933406+00:00 open 22 playback_faults 0
+2026-12-14T13:32:54.934170+00:00 start r88200-23.json
+2026-12-14T13:33:01.508614+00:00 r88200-23.json [(663, 20)] 1 0 0
+2026-12-14T13:33:04.678241+00:00 open 23 playback_faults 0
+2026-12-14T13:33:04.678584+00:00 start r88200-24.json
+2026-12-14T13:33:11.191369+00:00 r88200-24.json [(663, 20)] 1 0 0
+2026-12-14T13:33:14.362257+00:00 open 24 playback_faults 0
+2026-12-14T13:33:14.362572+00:00 start r88200-25.json
+2026-12-14T13:33:20.844214+00:00 r88200-25.json [(663, 20)] 1 0 0
+2026-12-14T13:33:24.059554+00:00 open 25 playback_faults 0
+2026-12-14T13:33:24.059819+00:00 start r88200-26.json
+2026-12-14T13:33:30.531409+00:00 r88200-26.json [(663, 20)] 1 0 0
+2026-12-14T13:33:33.704113+00:00 open 26 playback_faults 0
+2026-12-14T13:33:33.704402+00:00 start r88200-27.json
+2026-12-14T13:33:40.193474+00:00 r88200-27.json [(663, 20)] 1 0 0
+2026-12-14T13:33:43.352914+00:00 open 27 playback_faults 0
+2026-12-14T13:33:43.353195+00:00 start r88200-28.json
+2026-12-14T13:33:49.831661+00:00 r88200-28.json [(663, 20)] 1 0 0
+2026-12-14T13:33:53.009213+00:00 open 28 playback_faults 0
+2026-12-14T13:33:53.009485+00:00 start r88200-29.json
+2026-12-14T13:33:59.486593+00:00 r88200-29.json [(663, 20)] 1 0 0
+2026-12-14T13:34:02.663312+00:00 open 29 playback_faults 0
+2026-12-14T13:34:02.663664+00:00 start r88200-30.json
+2026-12-14T13:34:09.195165+00:00 r88200-30.json [(663, 20)] 1 0 0
+2026-12-14T13:34:12.369987+00:00 open 30 playback_faults 0
+2026-12-14T13:34:12.370331+00:00 start r88200-31.json
+2026-12-14T13:34:18.861905+00:00 r88200-31.json [(663, 20)] 1 0 0
+2026-12-14T13:34:22.220356+00:00 open 31 playback_faults 0
+2026-12-14T13:34:22.220671+00:00 start r88200-32.json
+2026-12-14T13:34:28.741370+00:00 r88200-32.json [(663, 20)] 1 0 0
+2026-12-14T13:34:31.900938+00:00 open 32 playback_faults 0
+2026-12-14T13:34:31.901226+00:00 start r88200-33.json
+2026-12-14T13:34:38.396297+00:00 r88200-33.json [(663, 20)] 1 0 0
+2026-12-14T13:34:41.574722+00:00 open 33 playback_faults 0
+2026-12-14T13:34:41.575041+00:00 start r88200-34.json
+2026-12-14T13:34:48.089923+00:00 r88200-34.json [(662, 20)] 1 0 0
+2026-12-14T13:34:51.254069+00:00 open 34 playback_faults 0
+2026-12-14T13:34:51.254474+00:00 start r88200-35.json
+2026-12-14T13:34:57.766145+00:00 r88200-35.json [(663, 20)] 1 0 0
+2026-12-14T13:35:00.924557+00:00 open 35 playback_faults 0
+2026-12-14T13:35:00.924846+00:00 start r88200-36.json
+2026-12-14T13:35:07.428445+00:00 r88200-36.json [(663, 20)] 1 0 0
+2026-12-14T13:35:10.602456+00:00 open 36 playback_faults 0
+2026-12-14T13:35:10.602736+00:00 start r88200-37.json
+2026-12-14T13:35:17.096989+00:00 r88200-37.json [(664, 20)] 1 0 0
+2026-12-14T13:35:20.264889+00:00 open 37 playback_faults 0
+2026-12-14T13:35:20.265188+00:00 start r88200-38.json
+2026-12-14T13:35:26.777843+00:00 r88200-38.json [(662, 20)] 1 0 0
+2026-12-14T13:35:29.961253+00:00 open 38 playback_faults 0
+2026-12-14T13:35:29.961752+00:00 start r88200-39.json
+2026-12-14T13:35:36.505131+00:00 r88200-39.json [(663, 20)] 1 0 0
+2026-12-14T13:35:39.674457+00:00 open 39 playback_faults 0
+2026-12-14T13:35:39.674780+00:00 start r88200-40.json
+2026-12-14T13:35:46.177362+00:00 r88200-40.json [(663, 20)] 1 0 0
+2026-12-14T13:35:49.364537+00:00 open 40 playback_faults 0
+2026-12-14T13:35:51.966825+00:00 SUMMARY seconds=411.48 exit=0 tx_frames=36284998 rx_frames=36284742 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=36284230 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=21026013 usb_rx=21170307 tx_links=42 tx_reprimes=0 rx_primes=42 rx_overflow=1982 rx_idle_discards=15107413 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-15.01 rx_integral_ppm=15.01 out_holes=40/1694 back_holes=0/0
+2026-12-14T13:35:52.713840+00:00 trace trace.sh: loader fccccc8f changed in memory: hb624 -> /home/bdimaio/usb-16x16-work/in-close20-v7YI6m, u_audio 562792bd BB768ABE7F31FED94A4600B
+trace.sh: ready: instance anchorclose, kprobe anchorclose_8525/xrun, giveback filter 'status != 0', waiting 90s for /tmp/anchorclose-start
+trace.sh: start marker after 1s; loading hb624 with u_audio 562792bd
+USB-AoIP 32 bound: 32 in / 32 out, rates=48000,44100,88200,96000, bInterval 1 (2 x 624 bytes a microframe expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo bash rollback
+trace.sh: loaded: u_audio BB768ABE7F31FED94A4600B usb_f_uac2 13D601B32A9DDD7D20A3C8B
+trace.sh: waiting for /tmp/anchorclose-done or 1100s
+trace.sh: done marker after 429s
+      4 dropped events: 0
+      4 overrun: 0
+trace.sh: trace written
+2026-12-14T13:35:53.154256+00:00 rollback
+2026-12-14T13:35:56.597917+00:00 service gadget back: u_audio 681145C2E4636CAF77983DE, usb_f_uac2 3373101B95DBCD81E04F33F, UDC configured/high-speed, usb-16x16.service active
+usb16x16-dante is inactive; start it with: sudo systemctl start usb16x16-dante
+Mon 14 Dec 13:35:56 UTC 2026
+2026-12-14T13:37:02.592501+00:00 state=ok rate=11039 restarts=0 invocation=591e2e39ad7945caa37aca1e1b477a16 time=2026-12-14T13:37:01Z
+2026-12-14T13:37:02.593562+00:00 switch 48000
+2026-12-14T13:37:26.706477+00:00 48k: 4 changed
+2026-12-14T13:38:32.589080+00:00 state=ok rate=6012 restarts=0 invocation=d2d93e4ec6574d3b922ae254db4bcb4c time=2026-12-14T13:38:30Z
+2026-12-14T13:38:32.810941+00:00 experiment: not active
+gadget usb-aoip-32: absent (gadgets: usb-aoip )
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+2026-12-14T13:38:33.123540+00:00 r88200 651201f44e00c5427c440e1aef04fd524357130d2a82e7739c07e69b34025360
+2026-12-14T13:38:33.348712+00:00 match groups out=0 back=0
+2026-12-14T13:38:46.115051+00:00 slow stops (>50 ms): 3 ['2026-12-14 08:30:06.718 Df usbaudiod[2272:229891c] [:ioio] <- [0x18dc]:performStopIO [78654 us]', '2026-12-14 08:32:12.997 Df usbaudiod[2272:2299f16] [:ioio] <- [0x18dc]:performStopIO [259494 us]', '2026-12-14 08:33:01.482 Df usbaudiod[2272:229b183] [:ioio] <- [0x18dc]:performStopIO [77306 us]']
+2026-12-14T13:38:46.115334+00:00 coreaudio t: 85802 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2): starting
+2026-12-14 08:35:30.462 Df coreaudiod[438:229d68c] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 85837 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2): starting
+2026-12-14 08:35:40.137 Df coreaudiod[438:229da2c] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 85872 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2 (AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDDEV032:1,2): starting
+2026-12-14T13:38:46.115398+00:00 r88200 done all 40 opens playback faults after opens []
+2026-12-14T13:38:46.115413+00:00 COMPLETE

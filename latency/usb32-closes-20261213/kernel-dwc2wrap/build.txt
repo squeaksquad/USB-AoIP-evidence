@@ -1,0 +1,35 @@
+Raspberry Pi 5 kernel 6.18.34+rpt-rpi-2712 rebuild with the dwc2 frame-wrap patch
+Built 2026-12-14 in Docker (debian:trixie arm64, 12 CPUs, 8 GB), container "kbuild", tree in volume "kbuild-src".
+
+Toolchain (container = Pi's /proc/version exactly): gcc-14 14.2.0-19, binutils 2.44-3,
+compat vDSO gcc arm-linux-gnueabihf-gcc 14.2.0-19, pahole 1.30, rustc 1.85.1 (Rust not enabled).
+
+Sources: Pi ~/src/linux_6.18.34-1+rpt1.dsc + orig + debian tarballs (hashes in SHA256SUMS),
+dpkg-source -x, tree copied to debian/build/source_rpi, out-of-tree O=debian/build/build_arm64_rpi_2712.
+Environment and .kernelvariables reproduce debian/rules.real / rules.gen for arm64 rpi 2712
+(scripts/env.sh, scripts/setup.sh): KERNELRELEASE=6.18.34+rpt-rpi-2712, CC=aarch64-linux-gnu-gcc-14,
+CROSS_COMPILE_COMPAT=arm-linux-gnueabihf-, KBUILD_BUILD_TIMESTAMP=@1781013328 (changelog date),
+KBUILD_BUILD_VERSION_TIMESTAMP="Debian 1:6.18.34-1+rpt1 (2026-06-09)", KBUILD_BUILD_USER=serge,
+KBUILD_BUILD_HOST=raspberrypi.com, KCFLAGS=-fdebug-prefix-map=/src/linux-6.18.34/=,
+CONFIG_BUILD_SALT="6.18.34+rpt-rpi-2712" (Debian sets it and strips it from /boot/config).
+Image format: debian IMAGE_FILE=arch/arm64/boot/Image.gz; the Pi's kernel_2712.img is that file
+(identical to /boot/vmlinuz-6.18.34+rpt-rpi-2712).
+
+Config: Pi /boot/config + olddefconfig. Diff after stripping the lines Debian strips:
+  CONFIG_RUSTC_VERSION 108500 -> 108501 (rustc 1.85.1 vs 1.85.0; informational, CONFIG_RUST off). Nothing else.
+
+CONTROL (no patch): make -j10 Image.gz modules   407 s, 1895 modules
+  make kernelrelease = 6.18.34+rpt-rpi-2712
+  kernel_2712-control.img sha256 ccc574ea...08d5 == Pi /boot/firmware/kernel_2712.img (BYTE IDENTICAL)
+  Module.symvers byte identical to the Pi's (19188 symbols, 0 CRC differences)
+
+PATCHED: patch -p1 < dwc2-isoc-frame-wrap-6.18.34.patch (sha256 0b035edd...), make -j10 Image.gz modules   13 s
+  Rebuilt: drivers/usb/dwc2/gadget.o, init/version-timestamp.o, vmlinux*, Image, Image.gz. No .ko rebuilt.
+  Module.symvers byte identical to control and Pi. .config identical to control.
+  Banner: "Linux version 6.18.34+rpt-rpi-2712 ... #2 SMP PREEMPT Debian 1:6.18.34-1+rpt1 (2026-06-09)"
+    (running kernel says #1; the #2 is kbuild's build counter, a usable marker)
+  vmlinux GNU build ID 87458bf4580d68d7314569581b9696d23da74462 (running: 799ca5e09d719a7d80bd34128dadada5f3aa4a28)
+  kernel_2712-dwc2wrap.img sha256 1d30ad4a84b4e0d6f01d03b238e2eab618672aae29d34f4681e1a6a71ee8991a
+    gzip -9 -n, 10172075 bytes, uncompressed 25790976 (same size as the running Image; ~2.47 M bytes differ, layout shift)
+
+Logs: logs/control-build.log, logs/patched-build.log, logs/config.diff, logs/symvers-*.txt, logs/patched-relinked.txt

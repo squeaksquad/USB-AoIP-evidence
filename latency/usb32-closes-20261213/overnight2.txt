@@ -1,0 +1,13 @@
+=== 2026-12-14T04:59:34Z batch b3 rate 96000 opens 40 mode hb624
+2026-12-14 00:07:55.082 Df coreaudiod[438:212061a] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 68398 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDD
+2026-12-14T05:10:42.452456+00:00 r96000 done all 40 opens playback faults after opens [20, 37]
+2026-12-14T05:10:42.452469+00:00 COMPLETE
+=== 2026-12-14T05:11:02Z batch b4 rate 88200 opens 30 mode hb624
+2026-12-14 00:18:00.916 Df coreaudiod[438:212893d] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 69667 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDD
+2026-12-14T05:21:01.757554+00:00 r88200 done all 30 opens playback faults after opens [16, 27]
+2026-12-14T05:21:01.757567+00:00 COMPLETE
+=== 2026-12-14T05:21:21Z batch b6 rate 48000 opens 20 mode hb16
+    if r.returncode: raise RuntimeError(r.stdout[-1200:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError
+=== FAILED batch b6 rc=1

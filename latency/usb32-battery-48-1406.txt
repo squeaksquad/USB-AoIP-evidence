@@ -1,0 +1,30 @@
+  after: pcm0c state: RUNNING delay : 0 
+  after: pcm0p state: RUNNING delay : 96 
+  after: pitch values=1000000 values=1000000
+during run: xrun lines +1, lag lines +0, error lines +0
+
+exit=0
+  after: pcm0c state: RUNNING delay : 0 
+  after: pcm0p state: RUNNING delay : 96 
+  after: pitch values=1000000 values=1000000
+during run: xrun lines +3, lag lines +0, error lines +0
+
+exit=0
+  after: pcm0c state: RUNNING delay : 0 
+  after: pcm0p state: RUNNING delay : 96 
+  after: pitch values=1000000 values=1000000
+during run: xrun lines +4, lag lines +0, error lines +0
+
+exit=0
+  after: pcm0c state: RUNNING delay : 0 
+  after: pcm0p state: RUNNING delay : 96 
+  after: pitch values=1000000 values=1000000
+during run: xrun lines +3, lag lines +0, error lines +0
+
+exit=0
+  after: pcm0c state: RUNNING delay : 0 
+  after: pcm0p state: RUNNING delay : 96 
+  after: pitch values=1000000 values=1000000
+during run: xrun lines +4, lag lines +0, error lines +0
+
+exit=0

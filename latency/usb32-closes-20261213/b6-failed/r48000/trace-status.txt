@@ -1,0 +1,12 @@
+trace.sh: loader fccccc8f changed in memory: hb16 -> /home/bdimaio/usb-16x16-work/in-cancel-kOkzVZ, u_audio 0e914bed D7B1E89893344FAC5417B27
+trace.sh: ready: instance anchorclose, kprobe anchorclose_391666/xrun, giveback filter 'status != 0', waiting 90s for /tmp/anchorclose-start
+trace.sh: start marker after 2s; loading hb624 with the cancel-only u_audio
+USB-AoIP HB16 bound: 16 in / 16 out, rates=48000,44100,88200,96000, bInterval 1 (624 bytes in one transaction expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo bash rollback
+trace.sh: loaded: u_audio D7B1E89893344FAC5417B27 usb_f_uac2 13D601B32A9DDD7D20A3C8B
+trace.sh: waiting for /tmp/anchorclose-done or 700s
+trace.sh: done marker after 32s
+      4 dropped events: 0
+      4 overrun: 0
+trace.sh: trace written

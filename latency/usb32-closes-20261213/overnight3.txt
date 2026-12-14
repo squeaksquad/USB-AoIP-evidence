@@ -1,0 +1,5 @@
+=== 2026-12-14T05:22:30Z batch b6 rate 48000 opens 20 mode hb16
+    if r.returncode: raise RuntimeError(r.stdout[-1200:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError
+=== FAILED batch b6 rc=1

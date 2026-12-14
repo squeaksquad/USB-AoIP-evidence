@@ -1,0 +1,13 @@
+=== 2026-12-14T05:24:00Z batch b6 rate 48000 opens 20 mode hb16
+2026-12-14 00:28:44.180 Df coreaudiod[438:2132fdd] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 70833 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AU
+2026-12-14T05:30:18.703164+00:00 r48000 done all 20 opens playback faults after opens [2]
+2026-12-14T05:30:18.703197+00:00 COMPLETE
+=== 2026-12-14T05:30:38Z batch b7 rate 96000 opens 20 mode hb16
+2026-12-14 00:35:45.059 Df coreaudiod[438:213957f] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 71709 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AU
+2026-12-14T05:38:33.693631+00:00 r96000 done all 20 opens playback faults after opens []
+2026-12-14T05:38:33.693650+00:00 COMPLETE
+=== 2026-12-14T05:38:53Z batch b8 rate 44100 opens 40 mode hb624
+2026-12-14 00:47:26.892 Df coreaudiod[438:21433e2] (CoreAudio) HALS_IOContext_Legacy_Impl.cpp:1720   HALS_IOContext_Legacy_Impl::IOWorkLoopInit: 73328 AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP 32:AUDD
+2026-12-14T05:50:30.785166+00:00 r44100 done all 40 opens playback faults after opens [38]
+2026-12-14T05:50:30.785184+00:00 COMPLETE
+=== ALL DONE 2026-12-14T05:50:50Z

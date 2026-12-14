@@ -1,0 +1,53 @@
+outputs/latency/usb32-closes-20261213/b6/r48000
+2026-12-14T05:21:22.161889+00:00 /dev/shm 1 %
+2026-12-14T05:21:27.342918+00:00 state=ok rate=6012 restarts=0 invocation=4fb08965ba6142c5a200c3f02293b0b5 time=2026-12-14T05:20:51Z
+2026-12-14T05:21:27.527215+00:00 owner args: --rx-queue 96 --prime-drop 28 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32
+2026-12-14T05:21:28.875696+00:00 trace ready marker /tmp/anchorclose-ready trace-48000-052127
+2026-12-14T05:21:28.875917+00:00 stop service
+2026-12-14T05:21:29.127349+00:00 Mon 14 Dec 05:21:29 UTC 2026
+Mon 14 Dec 05:21:29 UTC 2026
+2026-12-14T05:21:31.775608+00:00 loaded /tmp/anchorclose-loaded ['D7B1E89893344FAC5417B27', '13D601B32A9DDD7D20A3C8B']
+2026-12-14T05:21:47.377853+00:00 /dev/shm/dante-owner-20261214T052145Z.log
+2026-12-14T05:22:02.076790+00:00 SUMMARY seconds=14.24 exit=0 tx_frames=679362 rx_frames=679235 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=678978 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=0 usb_rx=48 tx_links=0 tx_reprimes=0 rx_primes=1 rx_overflow=0 rx_idle_discards=678412 capture_faults=0 playback_faults=0 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-13.72 rx_integral_ppm=13.72 out_holes=0/0 back_holes=0/0
+2026-12-14T05:22:02.653174+00:00 trace trace.sh: loader fccccc8f changed in memory: hb16 -> /home/bdimaio/usb-16x16-work/in-cancel-kOkzVZ, u_audio 0e914bed D7B1E89893344FAC5417B27
+trace.sh: ready: instance anchorclose, kprobe anchorclose_391666/xrun, giveback filter 'status != 0', waiting 90s for /tmp/anchorclose-start
+trace.sh: start marker after 2s; loading hb624 with the cancel-only u_audio
+USB-AoIP HB16 bound: 16 in / 16 out, rates=48000,44100,88200,96000, bInterval 1 (624 bytes in one transaction expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo bash rollback
+trace.sh: loaded: u_audio D7B1E89893344FAC5417B27 usb_f_uac2 13D601B32A9DDD7D20A3C8B
+trace.sh: waiting for /tmp/anchorclose-done or 700s
+trace.sh: done marker after 32s
+      4 dropped events: 0
+      4 overrun: 0
+trace.sh: trace written
+2026-12-14T05:22:03.128377+00:00 rollback
+2026-12-14T05:22:06.555459+00:00 service gadget back: u_audio 681145C2E4636CAF77983DE, usb_f_uac2 3373101B95DBCD81E04F33F, UDC configured/high-speed, usb-16x16.service active
+usb16x16-dante is inactive; start it with: sudo systemctl start usb16x16-dante
+Mon 14 Dec 05:22:06 UTC 2026
+2026-12-14T05:22:06.775101+00:00 experiment: not active
+gadget usb-aoip-32: absent (gadgets: usb-aoip )
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+2026-12-14T05:22:07.090929+00:00 r48000 a1abf9cf162e9da3efa8a1bbc6df97080486aa17eab37d0308fbdb811f54cec3
+2026-12-14T05:22:07.331944+00:00 match groups out=0 back=0
+2026-12-14T05:22:07.332134+00:00 r48000 done all 20 opens playback faults after opens []
+Traceback (most recent call last):
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 269, in <module>
+    arm(name, rate, out, owner, st, args)
+    ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 177, in arm
+    say(ssh("grep 'USBOPEN .*rate=%d.*host_rate=match.*channels=32' " % rate + shlex.quote(log)))
+        ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 101, in ssh
+    return call(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', '-o', 'HostKeyAlias=audio-dev.local',
+                 'bdimaio@' + host, cmd], timeout)
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 94, in call
+    if r.returncode: raise RuntimeError(r.stdout[-1200:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError

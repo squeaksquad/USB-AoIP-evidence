@@ -1,0 +1,282 @@
+{
+  "capturedAt" : "2026-12-14T05:33:35.479Z",
+  "capturedPeak" : 0.25,
+  "configuration" : {
+    "bufferFrames" : 32,
+    "deviceName" : "USB-AoIP HB16",
+    "impulseAmplitude" : 0.25,
+    "impulseCount" : 20,
+    "inputChannel" : 1,
+    "intervalMilliseconds" : 250,
+    "leadInMilliseconds" : 500,
+    "maximumLagMilliseconds" : 200,
+    "otherChannelLoadAmplitude" : 0.1,
+    "outputChannel" : 1,
+    "peakSearchRadiusSamples" : 8,
+    "reserveImpulseTimes" : true,
+    "traceImpulseTiming" : true
+  },
+  "correlation" : {
+    "estimatedLagSamples" : 679,
+    "perImpulseDelaySamples" : [
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679,
+      679
+    ],
+    "score" : 1,
+    "statistics" : {
+      "count" : 20,
+      "maximumMilliseconds" : 7.072916666666666,
+      "maximumSamples" : 679,
+      "medianMilliseconds" : 7.072916666666666,
+      "medianSamples" : 679,
+      "minimumSamples" : 679,
+      "p95Milliseconds" : 7.072916666666666,
+      "p95Samples" : 679,
+      "p99Milliseconds" : 7.072916666666666,
+      "p99Samples" : 679
+    }
+  },
+  "deviceBefore" : {
+    "actualSampleRate" : 96000,
+    "bufferFrameSize" : 512,
+    "bufferFrameSizeRanges" : [
+      {
+        "maximum" : 4096,
+        "minimum" : 29
+      }
+    ],
+    "capturedAt" : "2026-12-14T05:33:29.194Z",
+    "deviceID" : 307,
+    "input" : {
+      "channelNames" : [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "channels" : 16,
+      "deviceLatencyFrames" : 146,
+      "safetyOffsetFrames" : 146,
+      "streams" : [
+        {
+          "bitsPerChannel" : 32,
+          "bytesPerFrame" : 64,
+          "channels" : 16,
+          "formatFlagsHex" : "0x00000009",
+          "formatID" : "lpcm",
+          "framesPerPacket" : 1,
+          "interleaved" : true,
+          "latencyFrames" : 0,
+          "sampleRate" : 96000,
+          "streamID" : 309
+        }
+      ]
+    },
+    "isAlive" : true,
+    "manufacturer" : "Bryan DiMaio",
+    "name" : "USB-AoIP HB16",
+    "nominalSampleRate" : 96000,
+    "output" : {
+      "channelNames" : [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "channels" : 16,
+      "deviceLatencyFrames" : 26,
+      "safetyOffsetFrames" : 26,
+      "streams" : [
+        {
+          "bitsPerChannel" : 32,
+          "bytesPerFrame" : 64,
+          "channels" : 16,
+          "formatFlagsHex" : "0x00000009",
+          "formatID" : "lpcm",
+          "framesPerPacket" : 1,
+          "interleaved" : true,
+          "latencyFrames" : 0,
+          "sampleRate" : 96000,
+          "streamID" : 308
+        }
+      ]
+    },
+    "transportType" : "usb ",
+    "uid" : "AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AUDDEV16HB:1,2"
+  },
+  "deviceDuring" : {
+    "actualSampleRate" : 96000,
+    "bufferFrameSize" : 32,
+    "bufferFrameSizeRanges" : [
+      {
+        "maximum" : 4096,
+        "minimum" : 29
+      }
+    ],
+    "capturedAt" : "2026-12-14T05:33:29.418Z",
+    "deviceID" : 307,
+    "input" : {
+      "channelNames" : [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "channels" : 16,
+      "deviceLatencyFrames" : 146,
+      "safetyOffsetFrames" : 146,
+      "streams" : [
+        {
+          "bitsPerChannel" : 32,
+          "bytesPerFrame" : 64,
+          "channels" : 16,
+          "formatFlagsHex" : "0x00000009",
+          "formatID" : "lpcm",
+          "framesPerPacket" : 1,
+          "interleaved" : true,
+          "latencyFrames" : 0,
+          "sampleRate" : 96000,
+          "streamID" : 309
+        }
+      ]
+    },
+    "isAlive" : true,
+    "manufacturer" : "Bryan DiMaio",
+    "name" : "USB-AoIP HB16",
+    "nominalSampleRate" : 96000,
+    "output" : {
+      "channelNames" : [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "13",
+        "14",
+        "15",
+        "16"
+      ],
+      "channels" : 16,
+      "deviceLatencyFrames" : 26,
+      "safetyOffsetFrames" : 26,
+      "streams" : [
+        {
+          "bitsPerChannel" : 32,
+          "bytesPerFrame" : 64,
+          "channels" : 16,
+          "formatFlagsHex" : "0x00000009",
+          "formatID" : "lpcm",
+          "framesPerPacket" : 1,
+          "interleaved" : true,
+          "latencyFrames" : 0,
+          "sampleRate" : 96000,
+          "streamID" : 308
+        }
+      ]
+    },
+    "transportType" : "usb ",
+    "uid" : "AppleUSBAudioEngine:Bryan DiMaio:USB-AoIP HB16:AUDDEV16HB:1,2"
+  },
+  "impulseOutputSampleTimes" : [
+    48904,
+    72904,
+    96904,
+    120904,
+    144904,
+    168904,
+    192904,
+    216904,
+    240904,
+    264904,
+    288904,
+    312904,
+    336904,
+    360904,
+    384904,
+    408904,
+    432904,
+    456904,
+    480904,
+    504904
+  ],
+  "impulseTiming" : {
+    "callbacks" : 17850,
+    "firstMarkerAppendNanoseconds" : 292,
+    "firstMarkerAppendSinceEntryNanoseconds" : 167,
+    "firstMarkerCallbackDurationNanoseconds" : 1792,
+    "firstMarkerCallbackIndex" : 1500,
+    "firstMarkerEntryFrame" : 48000,
+    "firstMarkerSinceFirstEntryNanoseconds" : 499940000,
+    "peakAppendMarkerIndex" : 1,
+    "peakAppendNanoseconds" : 375,
+    "peakCallbackDurationNanoseconds" : 46250,
+    "peakCallbackEntryFrame" : 0,
+    "peakCallbackIndex" : 0
+  },
+  "inputBaseSampleTime" : 668,
+  "inputDiscontinuities" : 0,
+  "ioOffsetMaximumSamples" : 236,
+  "ioOffsetMinimumSamples" : 236,
+  "outputDiscontinuities" : 0
+}

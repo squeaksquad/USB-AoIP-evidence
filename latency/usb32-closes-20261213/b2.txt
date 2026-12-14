@@ -1,0 +1,89 @@
+outputs/latency/usb32-closes-20261213/b2/r44100
+2026-12-14T04:45:39.587353+00:00 /dev/shm 1 %
+2026-12-14T04:45:44.808839+00:00 state=ok rate=6012 restarts=0 invocation=7c84da1cf2294d0d82b424453dc1b253 time=2026-12-14T04:45:24Z
+2026-12-14T04:45:44.808998+00:00 switch 44100
+2026-12-14T04:45:53.589233+00:00 44.1k: 4 changed
+2026-12-14T04:46:57.911422+00:00 state=ok rate=5526 restarts=0 invocation=3d8cfa6b400944a7aedfffbac5b42be2 time=2026-12-14T04:46:57Z
+2026-12-14T04:46:58.096592+00:00 owner args: --rate 44100 --rx-queue 96 --prime-drop 28 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32
+2026-12-14T04:46:59.488856+00:00 trace ready marker /tmp/anchorclose-ready trace-44100-044658
+2026-12-14T04:46:59.489068+00:00 stop service
+2026-12-14T04:46:59.807525+00:00 Mon 14 Dec 04:46:59 UTC 2026
+Mon 14 Dec 04:46:59 UTC 2026
+2026-12-14T04:47:01.329627+00:00 loaded /tmp/anchorclose-loaded ['D7B1E89893344FAC5417B27', '13D601B32A9DDD7D20A3C8B']
+2026-12-14T04:47:16.940087+00:00 /dev/shm/dante-owner-20261214T044714Z.log
+2026-12-14T04:47:29.097810+00:00 USBOPEN device=hw:CARD=UAC2Gadget,DEV=0 capture period=48 buffer=480 playback period=48 buffer=480 rate=44100 host_rate=match host_capture=44100 host_playback=44100 channels=32
+2026-12-14T04:47:29.257193+00:00 START 20261214T044714Z seconds=candidate owner=e30b5639 plugin=c6b012ae config=/etc/usb16x16/dante/asound-inferno-owner.conf trial=no mode=usb cpus=all user=usb16x16-dante
+2026-12-14T04:47:35.014329+00:00 r44100 44100 1.0 [(14337, 1000000), (14339, 1000000), (14342, 1000000), (14343, 1000000), (14345, 1000000)]
+2026-12-14T04:47:38.015138+00:00 start r44100-1.json
+2026-12-14T04:47:44.532546+00:00 r44100-1.json [(347, 20)] 1 0 0
+2026-12-14T04:47:47.732891+00:00 open 1 playback_faults 0
+2026-12-14T04:47:47.733656+00:00 start r44100-2.json
+2026-12-14T04:47:54.272744+00:00 r44100-2.json [(347, 20)] 1 0 0
+2026-12-14T04:47:57.471700+00:00 open 2 playback_faults 0
+2026-12-14T04:47:57.472186+00:00 start r44100-3.json
+2026-12-14T04:48:03.986801+00:00 r44100-3.json [(347, 20)] 1 0 0
+2026-12-14T04:48:07.190145+00:00 open 3 playback_faults 0
+2026-12-14T04:48:07.190667+00:00 start r44100-4.json
+2026-12-14T04:48:13.730021+00:00 r44100-4.json [(347, 20)] 1 0 0
+2026-12-14T04:48:16.945355+00:00 open 4 playback_faults 0
+2026-12-14T04:48:16.946137+00:00 start r44100-5.json
+2026-12-14T04:48:23.496516+00:00 r44100-5.json [(348, 20)] 1 0 0
+2026-12-14T04:48:26.714111+00:00 open 5 playback_faults 0
+2026-12-14T04:48:26.714884+00:00 start r44100-6.json
+2026-12-14T04:48:33.243363+00:00 r44100-6.json [(347, 20)] 1 0 0
+2026-12-14T04:48:36.444047+00:00 open 6 playback_faults 0
+2026-12-14T04:48:36.444461+00:00 start r44100-7.json
+2026-12-14T04:48:42.937391+00:00 r44100-7.json [(347, 20)] 1 0 0
+2026-12-14T04:48:46.141910+00:00 open 7 playback_faults 0
+2026-12-14T04:48:46.142757+00:00 start r44100-8.json
+2026-12-14T04:48:52.668182+00:00 r44100-8.json [(347, 20)] 1 0 0
+2026-12-14T04:48:56.123957+00:00 open 8 playback_faults 0
+2026-12-14T04:48:56.124643+00:00 start r44100-9.json
+2026-12-14T04:49:02.662520+00:00 r44100-9.json [(347, 20)] 1 0 0
+2026-12-14T04:49:05.962154+00:00 open 9 playback_faults 0
+2026-12-14T04:49:05.962916+00:00 start r44100-10.json
+2026-12-14T04:49:12.492844+00:00 r44100-10.json [(347, 20)] 1 0 0
+2026-12-14T04:49:15.754828+00:00 open 10 playback_faults 0
+2026-12-14T04:49:15.755151+00:00 start r44100-11.json
+2026-12-14T04:49:22.517751+00:00 r44100-11.json [(347, 20)] 1 0 0
+2026-12-14T04:49:25.704799+00:00 open 11 playback_faults 1
+2026-12-14T04:49:25.704979+00:00 STOP playback_faults=1 after open 11
+2026-12-14T04:49:28.320674+00:00 SUMMARY seconds=130.92 exit=0 tx_frames=5771108 rx_frames=5770980 tx_resyncs=0 tx_lost=0 rx_resyncs=0 rx_lost=0 cleared=5770724 offset_mismatches=0 net_errors=0 last_error=0 capture=RUNNING playback=RUNNING
+USBSUMMARY usb_tx=2891312 usb_rx=2911083 tx_links=11 tx_reprimes=0 rx_primes=13 rx_overflow=251 rx_idle_discards=2856199 capture_faults=0 playback_faults=1 detaches=0 pitch_write_errors=0 servo_rejected=0 tx_integral_ppm=-13.67 rx_integral_ppm=13.67 out_holes=11/551 back_holes=0/0
+2026-12-14T04:49:29.016307+00:00 trace der fccccc8f changed in memory: hb624 -> /home/bdimaio/usb-16x16-work/in-cancel-kOkzVZ, u_audio 0e914bed D7B1E89893344FAC5417B27
+trace.sh: ready: instance anchorclose, kprobe anchorclose_376000/xrun, giveback filter 'status != 0', waiting 90s for /tmp/anchorclose-start
+trace.sh: start marker after 1s; loading hb624 with the cancel-only u_audio
+USB-AoIP 32 bound: 32 in / 32 out, rates=48000,44100,88200,96000, bInterval 1 (2 x 624 bytes a microframe expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo bash rollback
+trace.sh: loaded: u_audio D7B1E89893344FAC5417B27 usb_f_uac2 13D601B32A9DDD7D20A3C8B
+trace.sh: waiting for /tmp/anchorclose-done or 1500s
+trace.sh: done marker after 147s
+trace.sh: instance was already off: xrun trigger fired
+      4 dropped events: 0
+      4 overrun: 0
+trace.sh: trace written
+2026-12-14T04:49:29.523451+00:00 rollback
+2026-12-14T04:49:32.983180+00:00 service gadget back: u_audio 681145C2E4636CAF77983DE, usb_f_uac2 3373101B95DBCD81E04F33F, UDC configured/high-speed, usb-16x16.service active
+usb16x16-dante is inactive; start it with: sudo systemctl start usb16x16-dante
+Mon 14 Dec 04:49:33 UTC 2026
+2026-12-14T04:50:38.690961+00:00 state=ok rate=5525 restarts=0 invocation=0430bf332ad447f38c14cfd7d04ea460 time=2026-12-14T04:50:38Z
+2026-12-14T04:50:38.691456+00:00 switch 48000
+2026-12-14T04:51:03.250123+00:00 48k: 4 changed
+Traceback (most recent call last):
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 272, in <module>
+    if rate != 48000: sync(48000, out)
+                      ~~~~^^^^^^^^^^^^
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 122, in sync
+    r = call(args, 100); wx(out / f'sync-{rate}.txt', r); say(r.splitlines()[-1]); check(rate)
+                                                                                   ~~~~~^^^^^^
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 107, in check
+    s = ssh('cat /run/usb16x16-dante-startcheck/status')
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 99, in ssh
+    return call(['ssh', '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=5', '-o', 'HostKeyAlias=audio-dev.local',
+                 'bdimaio@192.168.1.201', cmd], timeout)
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 94, in call
+    if r.returncode: raise RuntimeError(r.stdout[-1200:])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: ssh: connect to host 192.168.1.201 port 22: Operation timed out
+

@@ -1,0 +1,45 @@
+outputs/latency/usb32-closes-20261213/c1/r96000
+2026-12-14T11:24:01.552096+00:00 /dev/shm 23 %
+2026-12-14T11:24:06.718310+00:00 state=ok rate=6012 restarts=0 invocation=312ce98108304f68a47093690865b474 time=2026-12-14T06:06:16Z
+2026-12-14T11:24:06.718487+00:00 switch 96000
+2026-12-14T11:24:16.438603+00:00 96k: 4 changed
+2026-12-14T11:25:22.467800+00:00 state=ok rate=12014 restarts=0 invocation=e4310ca8cc6e4e22acaa2598ec4fe835 time=2026-12-14T11:25:20Z
+2026-12-14T11:25:22.646788+00:00 owner args: --rate 96000 --rx-queue 192 --rx-slack 192 --buffer 2048 --tx-lead 256 --guard 512 --usb-period 96 --usb-buffer 960 --prime-drop 96 --capture-drain --idle-phase 60 --dante-rx-channels 32 --dante-tx-channels 32
+2026-12-14T11:25:23.965632+00:00 trace ready marker /tmp/anchorclose-ready trace-96000-112522
+2026-12-14T11:25:23.965788+00:00 stop service
+2026-12-14T11:25:24.238274+00:00 Mon 14 Dec 11:25:24 UTC 2026
+Mon 14 Dec 11:25:24 UTC 2026
+2026-12-14T11:25:26.099893+00:00 loaded /tmp/anchorclose-loaded ['BB768ABE7F31FED94A4600B', '13D601B32A9DDD7D20A3C8B']
+2026-12-14T11:25:26.817381+00:00 trace trace.sh: loader fccccc8f changed in memory: hb624 -> /home/bdimaio/usb-16x16-work/in-close20-v7YI6m, u_audio 562792bd BB768ABE7F31FED94A4600B
+trace.sh: ready: instance anchorclose, kprobe anchorclose_450110/xrun, giveback filter 'status != 0', waiting 90s for /tmp/anchorclose-start
+trace.sh: start marker after 1s; loading hb624 with u_audio 562792bd
+USB-AoIP 32 bound: 32 in / 32 out, rates=48000,44100,88200,96000, bInterval 1 (2 x 624 bytes a microframe expected), req_number=4; UDC configured/high-speed
+ALSA:  2 [UAC2Gadget     ]: UAC2_Gadget - UAC2_Gadget
+back to the service's gadget: sudo bash rollback
+trace.sh: loaded: u_audio BB768ABE7F31FED94A4600B usb_f_uac2 13D601B32A9DDD7D20A3C8B
+trace.sh: waiting for /tmp/anchorclose-done or 1100s
+trace.sh: done marker after 1s
+      4 dropped events: 0
+      4 overrun: 0
+trace.sh: trace written
+2026-12-14T11:25:27.288873+00:00 rollback
+2026-12-14T11:25:30.737548+00:00 service gadget back: u_audio 681145C2E4636CAF77983DE, usb_f_uac2 3373101B95DBCD81E04F33F, UDC configured/high-speed, usb-16x16.service active
+usb16x16-dante is inactive; start it with: sudo systemctl start usb16x16-dante
+Mon 14 Dec 11:25:30 UTC 2026
+2026-12-14T11:25:30.737776+00:00 switch 48000
+2026-12-14T11:25:41.266243+00:00 48k: 4 changed
+2026-12-14T11:26:47.295299+00:00 state=ok rate=6013 restarts=0 invocation=188d074097f24b809ed65dbefdb09fe9 time=2026-12-14T11:26:45Z
+2026-12-14T11:26:47.533646+00:00 experiment: not active
+gadget usb-aoip-32: absent (gadgets: usb-aoip )
+udc=configured/high-speed
+usb_f_uac2 loaded: the installed one (3373101B95DBCD81E04F33F)
+u_audio loaded: 681145C2E4636CAF77983DE (installed 681145C2E4636CAF77983DE, hb candidate 00DC26E8687455704B1B901)
+builds: 1x usb_f_uac2 26735a99 (pinned 26735a99)   hb usb_f_uac2 9044acd0 (pinned 9044acd0) u_audio 221fbf10 (pinned 221fbf10)
+installed files: usb_f_uac2 505c6ad0 (pinned 505c6ad0) u_audio ed539ca8 (pinned ed539ca8)
+usb-16x16.service=active usb16x16-dante=active usb16x16-dante-candidate=inactive usb16x16-aes67=inactive usb16x16-apply=inactive usb16x16-dante-rate=inactive
+2026-12-14T11:26:47.533769+00:00 r96000 done all 40 opens playback faults after opens []
+Traceback (most recent call last):
+  File "/Users/bryandimaio/Development/USB-AoIP/outputs/latency/usb32-closes-20261213/run2.py", line 262, in <module>
+    if mods != [U_AUDIO_SRCVERSION, F_UAC2_SRCVERSION]: raise RuntimeError('wrong modules loaded: %s' % mods)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: wrong modules loaded: ['BB768ABE7F31FED94A4600B', '13D601B32A9DDD7D20A3C8B']

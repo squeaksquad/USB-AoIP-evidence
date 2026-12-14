@@ -1,0 +1,62 @@
+Timestamp               Ty Process[PID:TID]
+2026-12-13 23:47:44.466 Df usbaudiod[2272:20f4c84] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:47:44.466 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:47:44.480 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x82: aborting 1 requests
+2026-12-13 23:47:44.481 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:47:44.487 Df usbaudiod[2272:20f4c84] [:ioio]     [0x1270]:AUAInputTransferManager deinit
+2026-12-13 23:47:44.491 Df usbaudiod[2272:20f4c84] [:ioio] <- [0x126c]:performStopIO [24255 us]
+2026-12-13 23:47:54.206 Df usbaudiod[2272:20f4c84] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:47:54.206 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:47:54.220 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x82: aborting 1 requests
+2026-12-13 23:47:54.221 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:47:54.227 Df usbaudiod[2272:20f4c84] [:ioio]     [0x1273]:AUAInputTransferManager deinit
+2026-12-13 23:47:54.231 Df usbaudiod[2272:20f4c84] [:ioio] <- [0x126c]:performStopIO [24575 us]
+2026-12-13 23:48:03.937 Df usbaudiod[2272:20f4d9c] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:48:03.937 E  kernel[0:20f4d9c] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:48:03.944 E  kernel[0:20f4d9c] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:48:03.947 Df usbaudiod[2272:20f4d9c] [:ioio]     [0x1276]:AUAInputTransferManager deinit
+2026-12-13 23:48:03.949 Df usbaudiod[2272:20f4d9c] [:ioio] <- [0x126c]:performStopIO [11840 us]
+2026-12-13 23:48:13.662 Df usbaudiod[2272:20f4c84] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:48:13.662 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:48:13.676 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x82: aborting 1 requests
+2026-12-13 23:48:13.677 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:48:13.683 Df usbaudiod[2272:20f4c84] [:ioio]     [0x1279]:AUAInputTransferManager deinit
+2026-12-13 23:48:13.686 Df usbaudiod[2272:20f4c84] [:ioio] <- [0x126c]:performStopIO [24050 us]
+2026-12-13 23:48:23.433 Df usbaudiod[2272:20f553f] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:48:23.433 E  kernel[0:20f553f] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:48:23.442 E  kernel[0:20f553f] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:48:23.447 Df usbaudiod[2272:20f553f] [:ioio]     [0x127c]:AUAInputTransferManager deinit
+2026-12-13 23:48:23.452 Df usbaudiod[2272:20f553f] [:ioio] <- [0x126c]:performStopIO [18775 us]
+2026-12-13 23:48:33.189 Df usbaudiod[2272:20f4c84] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:48:33.189 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:48:33.196 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 31 requests
+2026-12-13 23:48:33.203 Df usbaudiod[2272:20f4c84] [:ioio]     [0x127f]:AUAInputTransferManager deinit
+2026-12-13 23:48:33.205 Df usbaudiod[2272:20f4c84] [:ioio] <- [0x126c]:performStopIO [15426 us]
+2026-12-13 23:48:42.881 Df usbaudiod[2272:20f4c84] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:48:42.881 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:48:42.889 E  kernel[0:20f4c84] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:48:42.895 Df usbaudiod[2272:20f4c84] [:ioio]     [0x1282]:AUAInputTransferManager deinit
+2026-12-13 23:48:42.899 Df usbaudiod[2272:20f4c84] [:ioio] <- [0x126c]:performStopIO [17391 us]
+2026-12-13 23:48:52.602 Df usbaudiod[2272:20f56e2] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:48:52.602 E  kernel[0:20f56e2] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:48:52.616 E  kernel[0:20f56e2] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x82: aborting 1 requests
+2026-12-13 23:48:52.616 E  kernel[0:20f56e2] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:48:52.619 Df usbaudiod[2272:20f56e2] [:ioio]     [0x1285]:AUAInputTransferManager deinit
+2026-12-13 23:48:52.622 Df usbaudiod[2272:20f56e2] [:ioio] <- [0x126c]:performStopIO [19647 us]
+2026-12-13 23:49:02.594 Df usbaudiod[2272:20f56e2] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:49:02.594 E  kernel[0:20f56e2] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:49:02.608 E  kernel[0:20f56e2] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x82: aborting 1 requests
+2026-12-13 23:49:02.609 E  kernel[0:20f56e2] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:49:02.616 Df usbaudiod[2272:20f56e2] [:ioio]     [0x1288]:AUAInputTransferManager deinit
+2026-12-13 23:49:02.620 Df usbaudiod[2272:20f56e2] [:ioio] <- [0x126c]:performStopIO [26413 us]
+2026-12-13 23:49:12.421 Df usbaudiod[2272:20f6131] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:49:12.421 E  kernel[0:20f6131] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:49:12.436 E  kernel[0:20f6131] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x82: aborting 1 requests
+2026-12-13 23:49:12.437 E  kernel[0:20f6131] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 30 requests
+2026-12-13 23:49:12.444 Df usbaudiod[2272:20f6131] [:ioio]     [0x128b]:AUAInputTransferManager deinit
+2026-12-13 23:49:12.447 Df usbaudiod[2272:20f6131] [:ioio] <- [0x126c]:performStopIO [25436 us]
+2026-12-13 23:49:22.217 Df usbaudiod[2272:20f6132] [:ioio] -> [0x126c]:performStopIO stopIO
+2026-12-13 23:49:22.217 E  kernel[0:20f6132] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x01: aborting 8 requests
+2026-12-13 23:49:22.224 E  kernel[0:20f6132] (IOUSBHostFamily) AppleUSBXHCIPipe: IOUSBHostPipe::abortGated: device 18 (USB-AoIP 32@02112000) endpoint 0x83: aborting 29 requests
+2026-12-13 23:49:22.468 Df usbaudiod[2272:20f6132] [:ioio]     [0x128e]:AUAInputTransferManager deinit
+2026-12-13 23:49:22.472 Df usbaudiod[2272:20f6132] [:ioio] <- [0x126c]:performStopIO [254740 us]

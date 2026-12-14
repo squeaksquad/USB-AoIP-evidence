@@ -1,0 +1,5 @@
+=== 2026-12-14T11:24:01Z batch c1 rate 96000 opens 40 mode hb624
+    if mods != [U_AUDIO_SRCVERSION, F_UAC2_SRCVERSION]: raise RuntimeError('wrong modules loaded: %s' % mods)
+                                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: wrong modules loaded: ['BB768ABE7F31FED94A4600B', '13D601B32A9DDD7D20A3C8B']
+=== FAILED batch c1 rc=1

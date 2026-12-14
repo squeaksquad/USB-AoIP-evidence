@@ -16,3 +16,6 @@ __pycache__/
 
 # Local reference replay executables; source and bounded evidence are retained.
 /dsp-service/**/reference-export
+
+# Kernel images: reproducible from kernel-dwc2wrap/scripts, hashes in its SHA256SUMS (2026-12-14)
+latency/usb32-closes-20261213/kernel-dwc2wrap/*.img

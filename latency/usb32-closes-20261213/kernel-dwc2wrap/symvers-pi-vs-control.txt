@@ -1,0 +1,2 @@
+/private/tmp/claude-501/-Users-bryandimaio-Development-USB-AoIP/feadee1d-f0fe-477a-adab-25ce4bb83f7c/scratchpad/kbuild/pi/Module.symvers: 19188 symbols; /private/tmp/claude-501/-Users-bryandimaio-Development-USB-AoIP/feadee1d-f0fe-477a-adab-25ce4bb83f7c/scratchpad/kbuild/Module.symvers.control: 19188 symbols
+only in first: 0  only in second: 0  CRC differ: 0  other-field differ: 0
